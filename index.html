@@ -156,6 +156,10 @@ ul.tips li{margin-bottom:6px}
 .gear{display:inline-flex;vertical-align:middle;margin-left:6px;padding:3px;border:0;background:none;color:var(--mute);opacity:.55;cursor:pointer;border-radius:6px}
 .gear:hover,.gear:focus-visible{opacity:1;color:var(--ink)}
 .gear svg{width:15px;height:15px}
+.fblink{margin-left:4px;padding:2px 10px;border:1.5px solid var(--title);border-radius:8px;background:#fff;color:var(--title);font:inherit;font-weight:700;cursor:pointer}
+.fblink:hover{background:var(--soft)}
+.fbrow{margin-top:14px}
+.fbrow .btn{min-height:48px;font-size:16px}
 
 /* 목록 카드(간단히) */
 .game.compact{grid-template-columns:1fr;gap:14px}
@@ -317,6 +321,7 @@ ul.tips li{margin-bottom:6px}
     <div><b>이용 안내</b> · 출처를 밝히면 수업에 자유롭게 쓰고 고쳐 쓸 수 있어요. 상업적 이용은 안 돼요. (<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko" target="_blank" rel="noopener license">CC BY-NC 4.0</a>)</div>
     <div><b>학생 정보 안내</b> · 이 게임들은 학생이 입력한 이름이나 결과를 어디에도 보내거나 저장하지 않아요. 결과는 학생 화면에만 나타나요.</div>
     <div><b>권장 환경</b> · 태블릿 가로 화면, 크롬 또는 삼성 인터넷</div>
+    <div><b>의견 보내기</b> · 써 보신 소감, 고칠 점, 있었으면 하는 자료를 알려 주세요. 로그인 없이 1분이면 끝나요. <button type="button" class="fblink feedback-btn" data-name="사이트 전체">의견 보내기</button></div>
     <div>만든 곳 · 명지중학교 미술과 · <a href="mailto:joyhanju@naver.com">joyhanju@naver.com</a></div>
     <div>계속 업데이트되고 있습니다. 이 주소로 들어오시면 늘 최신판이 열려요. · <b>마지막 업데이트</b> <span id="updated"></span><button type="button" class="gear" id="gear" aria-label="관리" title="관리"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   </footer>
@@ -411,6 +416,7 @@ ul.tips li{margin-bottom:6px}
             return '<div class="mats"><div class="mhead"><div class="mt">'+(g.type==='festival'?'게임 내려받기':'수업 자료 받기')+'</div>'+top+'</div>'
               +(rest?'<div class="ml">'+rest+'</div>':'')+'</div>';
           })():'')
+        +'<div class="fbrow"><button type="button" class="btn feedback-btn" data-name="'+esc(g.title)+'"><span aria-hidden="true">💬</span>이 자료에 대한 의견 보내기</button></div>'
       +'</div>'
       +((g.steps&&g.steps.length)?'<details class="guide" open><summary>수업 안내</summary><div class="gbody">'+(g.url?HOW:'')
         +'<div><h4>수업 진행 순서</h4><ol class="flow">'+(g.steps||[]).map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol></div>'
@@ -650,5 +656,6 @@ ul.tips li{margin-bottom:6px}
 })();
 </script>
 <script data-goatcounter="https://joyhanju.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/feedback.js?v=1"></script>
 </body>
 </html>
