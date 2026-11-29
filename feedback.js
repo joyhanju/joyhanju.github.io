@@ -79,5 +79,21 @@
   fl.addEventListener('click', function () { open(); });
   document.body.appendChild(fl);
 
+  // 화면에 다른 의견 버튼(자료 목록 옆, 수업 안내, 푸터)이 보이는 동안에는 둥근 버튼을 숨긴다
+  if ('IntersectionObserver' in window) {
+    var seen = new Set();
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (en) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+      fl.style.display = seen.size ? 'none' : '';
+    });
+    var watch = function () {
+      io.disconnect(); seen.clear();
+      document.querySelectorAll('.feedback-btn').forEach(function (b) { io.observe(b); });
+    };
+    watch();
+    new MutationObserver(function () { clearTimeout(watch.t); watch.t = setTimeout(watch, 100); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+
   window.openFeedback = open;
 })();

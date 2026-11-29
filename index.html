@@ -59,6 +59,9 @@ h1,h2,h3,.jua{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;letter
 .sec-title{display:flex;align-items:baseline;gap:12px;margin:0 0 16px}
 .sec-title h2{margin:0;font-size:28px;color:var(--title)}
 .sec-title span{color:var(--mute);font-size:16px}
+.sec-title{flex-wrap:wrap}
+.sec-title .fbbig{margin-left:auto;align-self:center;min-height:56px;padding:0 26px;font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:22px}
+.sec-title .fbbig span{color:inherit;font-size:inherit}
 
 /* 게임 카드 */
 .game{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:26px;border:3px solid var(--line);border-radius:18px;padding:22px;margin-bottom:26px;background:#fff}
@@ -313,7 +316,7 @@ ul.tips li{margin-bottom:6px}
   </aside>
 
   <section aria-labelledby="gamesTitle">
-    <div class="sec-title"><h2 id="gamesTitle">자료 목록</h2><span id="count"></span></div>
+    <div class="sec-title"><h2 id="gamesTitle">자료 목록</h2><span id="count"></span><button type="button" class="btn main fbbig feedback-btn" data-name="사이트 전체"><span aria-hidden="true">💬</span>의견 보내기</button></div>
     <div id="list"></div>
   </section>
 
@@ -656,6 +659,6 @@ ul.tips li{margin-bottom:6px}
 })();
 </script>
 <script data-goatcounter="https://joyhanju.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/feedback.js?v=1"></script>
+<script src="/feedback.js?v=2"></script>
 </body>
 </html>
