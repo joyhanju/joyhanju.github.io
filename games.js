@@ -22,7 +22,7 @@
 window.GAMES = [
   {
     id: "ceramics-museum",
-    release: "2026-11",
+    release: "2026-12",
     isNew: true,
     title: "도자기 박물관",
     subtitle: "고려청자에서 조선 백자까지, 나만의 박물관을 열며 배우는 한국 도자기",
@@ -71,7 +71,6 @@ window.GAMES = [
   {
     id: "art-time-adventure2",
     release: "2026-11",
-    isNew: true,
     title: "아트타임 어드벤처 2",
     subtitle: "조선의 6명의 화가를 만나서 문제를 푸는 한국 미술사 게임",
     images: [
