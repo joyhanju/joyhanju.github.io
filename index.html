@@ -348,7 +348,7 @@ ul.tips li{margin-bottom:6px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="lib/qrcode.js"></script>
-<script src="games.js?v=202611291330"></script>
+<script src="games.js?v=202611291345"></script>
 <script>
 (function(){
   var games = (window.GAMES || []).slice().sort(function(a,b){return String(b.sort||b.release||'').localeCompare(String(a.sort||a.release||''));});
@@ -391,7 +391,7 @@ ul.tips li{margin-bottom:6px}
         +'<ul class="tags" aria-label="배우는 내용">'+(g.learn||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'
         +(g.url
           ?'<div class="btns">'
-            +'<a class="btn main" href="'+esc(abs(g.url))+'" target="_blank" rel="noopener">'+ICO.play+'게임 시작</a>'
+            +'<a class="btn main" href="'+esc(abs(g.url))+'" target="_blank" rel="noopener" data-go="'+i+'">'+ICO.play+'게임 시작</a>'
             +'<button class="btn" type="button" data-qr="'+i+'">'+ICO.qr+'학생에게 QR 보여 주기</button>'
           +'</div>'
           :g.offline?'<div class="soon">'+ICO.pen+'<div><b>'+esc(g.offline[0])+'</b>'+esc(g.offline[1])+'</div></div>'
@@ -585,10 +585,13 @@ ul.tips li{margin-bottom:6px}
     else { if(!wasDetail) listScroll = window.scrollY; render(); }
   });
 
-  var box=document.getElementById('qr'), cur='', lastFocus=null;
+  var box=document.getElementById('qr'), cur='', curG=null, lastFocus=null;
+  /* 방문 통계(GoatCounter): 수업 안내 화면의 버튼을 누르면 '클릭/게임 이름 - 버튼 이름'으로 기록 */
+  function countClick(g,n){try{var t=g.title+' - '+n;if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'클릭/'+t,title:t,event:true});}catch(x){}}
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(a)countClick(games[+a.getAttribute('data-go')],'게임 시작');});
   function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on');},2200);}
   function openQR(g){
-    cur=abs(g.url); lastFocus=document.activeElement;
+    cur=abs(g.url); curG=g; lastFocus=document.activeElement;
     document.getElementById('qrTitle').textContent=g.title;
     document.getElementById('qrUrl').textContent=cur;
     try{var q=qrcode(0,'M');q.addData(cur+(cur.indexOf('?')<0?'?qr':'&qr'));q.make();document.getElementById('qrImg').innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});}
@@ -596,12 +599,13 @@ ul.tips li{margin-bottom:6px}
     box.classList.add('on'); document.getElementById('qrClose').focus();
   }
   function closeQR(){box.classList.remove('on');if(lastFocus)lastFocus.focus();}
-  document.addEventListener('click',function(e){var b=e.target.closest('[data-qr]');if(b)openQR(games[+b.getAttribute('data-qr')]);});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-qr]');if(b){openQR(games[+b.getAttribute('data-qr')]);countClick(games[+b.getAttribute('data-qr')],'QR 보여 주기');}});
   document.getElementById('qrClose').onclick=closeQR;
   box.addEventListener('click',function(e){if(e.target===box)closeQR();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))closeQR();});
   document.getElementById('qrCopy').onclick=function(){
     var done=function(){toast('주소를 복사했어요');};
+    if(curG)countClick(curG,'주소 복사');
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(cur).then(done,function(){toast('주소를 길게 눌러 복사해 주세요');});}
     else{var t=document.createElement('textarea');t.value=cur;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){toast('주소를 길게 눌러 복사해 주세요');}t.remove();}
   };
