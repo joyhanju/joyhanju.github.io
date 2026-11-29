@@ -41,7 +41,7 @@ window.GAMES = [
     materials: [
       ["활동지 · 학생용", "materials/ceramics-museum/도자기의모든것_활동지_학생용.pdf", "학생용"],
       ["활동지 · 교사용(정답)", "materials/ceramics-museum/teacher-worksheet.enc", "교사용", "도자기의모든것_활동지_교사용(정답).pdf"],
-      ["수업 PPT", "materials/ceramics-museum/teacher-ppt.enc", "교사용", "도자기의모든것_수업PPT.pptx"]
+      ["수업 PPT", "materials/ceramics-museum/도자기의모든것_수업PPT.pptx", "학생용"]
     ],
     color: "#2F5D50",
     summary: "학생이 작은 박물관의 관장이 되어 고려청자관, 분청사기관, 조선 백자관을 하나씩 열어 가는 게임이에요. 작품을 모으고, 이름표를 붙이고, 주제에 맞게 전시하면서 도자기 이름 짓는 법(시대·종류·기법·문양·기형)과 청자, 분청사기, 조선 백자의 형태와 특징을 익히도록 만들었어요. 세 전시관을 마치면 인증 카드가 나오고, 일찍 끝난 학생은 도자기 기억력 게임을 이어서 할 수 있어요.",
