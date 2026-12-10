@@ -692,6 +692,7 @@ window.GAMES = [
     id: "white-box-project",
     sort: "2026-11-5",
     badge: "12월 전용 수업",
+    badgeLeft: true,
     title: "화이트박스 프로젝트",
     subtitle: "작은 흰 상자에 사탕과 손편지를 담아 고마운 마음 전하기",
     images: [
