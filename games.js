@@ -598,13 +598,13 @@ window.GAMES = [
     subtitle: "옛 산수화의 붓질과 구도에 지금의 풍경을 더해 그리기",
     images: [
       ["img/modern-sansu-title.jpg", ""],
-      ["img/modern-sansu-works1.jpg", "학생 작품 예시 · 색을 많이 쓴 그림"],
-      ["img/modern-sansu-works2.jpg", "학생 작품 예시 · 흑백 위주로 그린 그림"]
+      ["img/modern-sansu-works1.jpg?v=2", "학생 작품 예시 · 색을 많이 쓴 그림 (헬리콥터)"],
+      ["img/modern-sansu-works2.jpg?v=2", "학생 작품 예시 · 흑백 위주로 그린 그림 (아파트)"]
     ],
     // 목록 카드에 마우스를 올리면 차례로 넘어가는 장면
     slides: [
-      "img/modern-sansu-works1.jpg",
-      "img/modern-sansu-works2.jpg"
+      "img/modern-sansu-works1.jpg?v=2",
+      "img/modern-sansu-works2.jpg?v=2"
     ],
     offline: ["디벗 없이 하는 손 수업", "준비물은 도화지, 연필, 붓펜(어려우면 네임펜), 색연필과 활동지(A4 2쪽)예요. 현대 민화 수업과 재료가 같아요."],
     materials: [
