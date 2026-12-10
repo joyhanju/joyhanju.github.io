@@ -358,7 +358,7 @@ ul.tips li{margin-bottom:6px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="lib/qrcode.js"></script>
-<script src="games.js?v=202611291355"></script>
+<script src="games.js?v=202612102120"></script>
 <script>
 (function(){
   var games = (window.GAMES || []).slice().sort(function(a,b){return String(b.sort||b.release||'').localeCompare(String(a.sort||a.release||''));});
@@ -633,7 +633,7 @@ ul.tips li{margin-bottom:6px}
     else{var t=document.createElement('textarea');t.value=cur;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){toast('주소를 길게 눌러 복사해 주세요');}t.remove();}
   };
   /* 방문 통계(GoatCounter): 수업 자료를 내려받으면 '자료/게임 이름 - 자료 이름'으로 기록 */
-  function countDl(g,m){try{var n=g.title+' - '+m[0];if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'자료/'+n,title:n,event:true});}catch(x){}}
+  function countDl(g,m){try{var n=g.title+' - '+m[0]+(/\.hwpx?$/i.test(m[1])?' (한글)':'');if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'자료/'+n,title:n,event:true});}catch(x){}}
   document.addEventListener('click',function(e){var a=e.target.closest('[data-dl]');if(!a)return;var p=a.getAttribute('data-dl').split('-');countDl(games[+p[0]],games[+p[0]].materials[+p[1]]);});
   /* 교사용 자료: 비밀번호로 잠근 파일을 브라우저에서 풀어 내려받기 */
   var pw=document.getElementById('pw'),pwM=null,pwG=null,pwFocus=null,msg=document.getElementById('pwMsg');
