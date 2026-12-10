@@ -609,9 +609,7 @@ window.GAMES = [
     offline: ["디벗 없이 하는 손 수업", "준비물은 도화지, 연필, 붓펜(어려우면 네임펜), 색연필과 활동지(A4 2쪽)예요. 현대 민화 수업과 재료가 같아요."],
     materials: [
       ["수업 PPT", "materials/modern-sansu/현대산수화_수업PPT.pptx", "학생용"],
-      ["활동지 (A4 2쪽)", "materials/modern-sansu/현대산수화_활동지.pdf", "학생용"],
       ["활동지 (A4 2쪽)", "materials/modern-sansu/현대산수화_활동지.hwpx", "학생용"],
-      ["평가 루브릭 (채점 기준표)", "materials/modern-sansu/현대산수화_평가루브릭.pdf", "인쇄용"],
       ["평가 루브릭 (채점 기준표)", "materials/modern-sansu/현대산수화_평가루브릭.hwpx", "인쇄용"]
     ],
     color: "#2F5E55",
@@ -662,9 +660,7 @@ window.GAMES = [
     offline: ["디벗 없이 하는 손 수업", "준비물은 도화지, 연필, 붓펜(어려우면 네임펜), 색연필과 활동지(A4 2쪽)예요. 현대 산수화 수업과 재료가 같아요."],
     materials: [
       ["수업 PPT", "materials/modern-minhwa/현대민화_수업PPT.pptx", "학생용"],
-      ["활동지 (A4 2쪽)", "materials/modern-minhwa/현대민화_활동지.pdf", "학생용"],
       ["활동지 (A4 2쪽)", "materials/modern-minhwa/현대민화_활동지.hwpx", "학생용"],
-      ["평가 루브릭 (채점 기준표)", "materials/modern-minhwa/현대민화_평가루브릭.pdf", "인쇄용"],
       ["평가 루브릭 (채점 기준표)", "materials/modern-minhwa/현대민화_평가루브릭.hwpx", "인쇄용"]
     ],
     color: "#B03F2A",
