@@ -19,6 +19,7 @@
   - 실기 수업(offline)은 group 칸으로 하위 메뉴를 나눠요: "box"(박스 프로젝트, group이 없을 때 기본), "korean"(간단한 재료의 한국화), "paint"(회화: 아크릴화·파스텔화 등). 하위 메뉴 이름은 index.html의 SUBS에 있어요.
   - 새로 올리거나 크게 업데이트한 자료는 isNew: true를 넣으면 제목 옆에 반짝이는 NEW 표시가 붙어요. (빼려면 그 줄을 지우세요.)
   - NEW 대신 다른 글자를 붙이려면 badge: "12월 전용 수업"처럼 넣으세요. 같은 자리에 그 글자로 표시돼요. (빼려면 그 줄을 지우세요.)
+    표시를 사진 왼쪽 위로 옮기려면 badgeLeft: true를 함께 넣으세요.
 */
 window.GAMES = [
   {
@@ -592,6 +593,7 @@ window.GAMES = [
     group: "korean",
     release: "2026-12",
     badge: "평가 루브릭 포함",
+    badgeLeft: true,
     title: "현대 산수화",
     subtitle: "옛 산수화의 붓질과 구도에 지금의 풍경을 더해 그리기",
     images: [
@@ -644,6 +646,7 @@ window.GAMES = [
     release: "2026-12",
     sort: "2026-12-0",
     badge: "평가 루브릭 포함",
+    badgeLeft: true,
     title: "현대 민화",
     subtitle: "옛 민화의 상징에 지금 나의 소망을 더해 그리기",
     images: [
