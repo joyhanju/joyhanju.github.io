@@ -591,7 +591,7 @@ window.GAMES = [
   {
     id: "modern-sansu",
     group: "korean",
-    release: "2026-12",
+    sort: "2026-12",
     badge: "평가 루브릭 포함",
     badgeLeft: true,
     title: "현대 산수화",
@@ -641,7 +641,6 @@ window.GAMES = [
   {
     id: "modern-minhwa",
     group: "korean",
-    release: "2026-12",
     sort: "2026-12-0",
     badge: "평가 루브릭 포함",
     badgeLeft: true,
