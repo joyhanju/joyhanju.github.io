@@ -412,7 +412,7 @@ ul.tips li{margin-bottom:6px}
               var t=m[2]==='교사용';
               if(m[2]==='예정') return '<span class="mat s" aria-disabled="true">'+ICO.clock+'<span>'+esc(m[0])+'</span><em>'+esc(m[3]||'공개 예정')+'</em></span>';
               return t?'<button type="button" class="mat t" data-lock="'+i+'-'+k+'">'+ICO.lock+'<span>'+esc(m[0])+'</span><em>비밀번호</em></button>'
-                      :'<a class="mat" data-dl="'+i+'-'+k+'" href="'+esc(m[1])+'" download>'+ICO.doc+'<span>'+esc(m[0])+'</span><em>'+(isPpt(m)?'PPT':/\.zip$/i.test(m[1])?'ZIP':'PDF')+'</em></a>';
+                      :'<a class="mat" data-dl="'+i+'-'+k+'" href="'+esc(m[1])+'" download>'+ICO.doc+'<span>'+esc(m[0])+'</span><em>'+(isPpt(m)?'PPT':/\.zip$/i.test(m[1])?'ZIP':/\.hwpx?$/i.test(m[1])?'한글':'PDF')+'</em></a>';
             };
             var top='', rest='';
             g.materials.forEach(function(m,k){ if(isTop(m)) top+=btn(m,k); else rest+=btn(m,k); });
