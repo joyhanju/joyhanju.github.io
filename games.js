@@ -592,8 +592,6 @@ window.GAMES = [
     id: "modern-sansu",
     group: "korean",
     sort: "2026-12",
-    badge: "평가 루브릭 포함",
-    badgeLeft: true,
     title: "현대 산수화",
     subtitle: "옛 산수화의 붓질과 구도에 지금의 풍경을 더해 그리기",
     images: [
@@ -642,8 +640,6 @@ window.GAMES = [
     id: "modern-minhwa",
     group: "korean",
     sort: "2026-12-0",
-    badge: "평가 루브릭 포함",
-    badgeLeft: true,
     title: "현대 민화",
     subtitle: "옛 민화의 상징에 지금 나의 소망을 더해 그리기",
     images: [
