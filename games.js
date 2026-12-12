@@ -691,7 +691,7 @@ window.GAMES = [
     title: "우드박스 프로젝트",
     subtitle: "나만의 얼굴무늬 수막새를 빚어 나무 상자에 유물처럼 담기",
     images: [
-      ["img/wood-box-project-title.jpg", ""],
+      ["img/wood-box-project-title.jpg?v=2", ""],
       ["img/slides/wood-box-project-1.jpg", "신라의 미소에서 우리의 얼굴 수막새로"],
       ["img/wood-box-project-works.jpg", "완성 작품 전시 예시"]
     ],
