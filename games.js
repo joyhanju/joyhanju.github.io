@@ -16,7 +16,7 @@
   - 질문하고 이야기 나누는 수업(물음표 시리즈)은 type: "question"을 넣으면 '감상·토의 수업' 탭에 나와요.
   - 수업 없이 학생들이 혼자서 바로 할 수 있는 게임은 type: "self"를 넣으면 '자기주도 게임' 탭의 '전환기'에 나와요.
   - 축제 부스용 게임은 type: "festival"을 넣으면 '자기주도 게임' 탭의 '축제용 게임'에 나와요.
-  - 실기 수업(offline)은 group 칸으로 하위 메뉴를 나눠요: "box"(박스 프로젝트, group이 없을 때 기본), "korean"(준비물이 적은 수업), "paint"(회화: 아크릴화·파스텔화 등). 하위 메뉴 이름은 index.html의 SUBS에 있어요.
+  - 실기 수업(offline)은 group 칸으로 하위 메뉴를 나눠요: "box"(박스 프로젝트, group이 없을 때 기본), "korean"(드로잉), "paint"(회화·콜라주: 아크릴화·파스텔화·색상지 콜라주 등), "ai"(AI 활용 수업). 하위 메뉴 이름은 index.html의 SUBS에 있어요.
   - 새로 올리거나 크게 업데이트한 자료는 isNew: true를 넣으면 제목 옆에 반짝이는 NEW 표시가 붙어요. (빼려면 그 줄을 지우세요.)
   - NEW 대신 다른 글자를 붙이려면 badge: "12월 전용 수업"처럼 넣으세요. 같은 자리에 그 글자로 표시돼요. (빼려면 그 줄을 지우세요.)
     표시를 사진 왼쪽 위로 옮기려면 badgeLeft: true를 함께 넣으세요.
@@ -744,7 +744,7 @@ window.GAMES = [
     title: "패션 일러스트레이션",
     subtitle: "마네킹 위에 옷을 입혀 주제가 있는 두 사람을 완성하기",
     images: [
-      ["img/fashion-illustration-title.jpg", ""],
+      ["img/fashion-illustration-title.jpg?v=2", ""],
       ["img/fashion-illustration-process.jpg", "PPT 장면 · 연필 먹지로 마네킹 옮기기"],
       ["img/fashion-illustration-works.jpg", "학생 작품 예시 · 데일리룩"]
     ],
@@ -795,7 +795,7 @@ window.GAMES = [
     title: "보태니컬 일러스트레이션",
     subtitle: "학교에서 찾은 꽃 한 송이를 식물 세밀화로 기록하기",
     images: [
-      ["img/botanical-illustration-title.jpg", ""],
+      ["img/botanical-illustration-title.jpg?v=2", ""],
       ["img/botanical-illustration-process.jpg", "PPT 장면 · 철쭉 한 가지가 완성되기까지"],
       ["img/botanical-illustration-works.jpg", "학생 작품 예시 · 장미와 도라지꽃 (2023)"]
     ],

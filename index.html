@@ -358,7 +358,7 @@ ul.tips li{margin-bottom:6px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="lib/qrcode.js"></script>
-<script src="games.js?v=202612132300"></script>
+<script src="games.js?v=202612132310"></script>
 <script>
 (function(){
   var games = (window.GAMES || []).slice().sort(function(a,b){return String(b.sort||b.release||'').localeCompare(String(a.sort||a.release||''));});
@@ -465,8 +465,9 @@ ul.tips li{margin-bottom:6px}
     ],
     hand: [
       ['box','박스 프로젝트','상자 하나로 시작하는 실기 수업이에요. 꾸미고, 담고, 전시해요.'],
-      ['korean','준비물이 적은 수업','붓펜, 색연필, 종이처럼 교실에 있는 재료로 바로 할 수 있는 실기 수업이에요.'],
-      ['paint','회화','아크릴화, 파스텔화처럼 칠하고 그리는 실기 수업이에요.']
+      ['korean','드로잉','붓펜, 색연필, 연필로 관찰하고 그리는 실기 수업이에요.'],
+      ['paint','회화·콜라주','아크릴 물감, 파스텔, 색상지처럼 여러 재료로 칠하고 오려 붙이는 실기 수업이에요.'],
+      ['ai','AI 활용 수업','AI를 도구로 쓰면서 손으로 완성하는 실기 수업이에요.']
     ]
   };
   function kindOf(g){ return g.type==='question'?'ask':(g.type==='self'||g.type==='festival')?'self':g.offline?'hand':'play'; }
