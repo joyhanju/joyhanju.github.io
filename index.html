@@ -207,6 +207,7 @@ ul.tips li{margin-bottom:6px}
 .dtabs{display:flex;gap:2px;overflow-x:auto;min-width:0;flex:1 1 0;scrollbar-width:none}
 .dtabs::-webkit-scrollbar{display:none}
 .dtabs button{flex:none;font:inherit;font-family:"Jua","Noto Sans KR",sans-serif;font-size:22px;border:0;background:none;color:var(--mute);padding:10px 14px 10px;border-bottom:4px solid transparent;cursor:pointer;white-space:nowrap}
+.dtabs button .tnew{display:inline-block;vertical-align:4px;margin-left:5px;padding:1px 6px;border-radius:999px;background:#E0414F;color:#fff;font-family:"Noto Sans KR",sans-serif;font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1.4}
 .dtabs button small{font-family:"Noto Sans KR",sans-serif;font-size:13px;margin-left:5px;font-variant-numeric:tabular-nums}
 .dtabs button:hover{color:var(--title)}
 .dtabs button[aria-pressed="true"]{color:var(--title);border-bottom-color:var(--title)}
@@ -359,7 +360,7 @@ ul.tips li{margin-bottom:6px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="lib/qrcode.js"></script>
-<script src="games.js?v=202612132410"></script>
+<script src="games.js?v=202612132420"></script>
 <script>
 (function(){
   var games = (window.GAMES || []).slice().sort(function(a,b){return String(b.sort||b.release||'').localeCompare(String(a.sort||a.release||''));});
@@ -472,6 +473,8 @@ ul.tips li{margin-bottom:6px}
       ['ai','AI 활용 수업','AI를 도구로 쓰면서 손으로 완성하는 실기 수업이에요.']
     ]
   };
+  // 위쪽 탭 이름 옆에 작은 NEW를 붙일 탭 id (예: 'ask' = 감상·토의 수업). 빼려면 목록에서 지우세요.
+  var TAB_NEW = ['ask'];
   function kindOf(g){ return g.type==='question'?'ask':(g.type==='self'||g.type==='festival')?'self':g.offline?'hand':'play'; }
   function subOf(g){ return kindOf(g)==='hand' ? (g.group||'box') : g.type==='festival'?'fest':'trans'; }
   // 실기 수업은 자료가 아직 없는 하위 메뉴도 보여요(눌렀을 때 '준비 중' 안내). 다른 탭은 자료가 있는 하위 메뉴만 보여요.
@@ -490,7 +493,7 @@ ul.tips li{margin-bottom:6px}
   function drawTabs(){
     document.getElementById('dtabs').innerHTML = [['','전체']].concat(CATS).map(function(c){
       var n = games.filter(function(g){ return !c[0] || kindOf(g)===c[0]; }).length;
-      return '<button type="button" data-dk="'+c[0]+'" aria-pressed="'+(view.k===c[0])+'">'+c[1]+'<small>'+n+'</small></button>';
+      return '<button type="button" data-dk="'+c[0]+'" aria-pressed="'+(view.k===c[0])+'">'+c[1]+'<small>'+n+'</small>'+(TAB_NEW.indexOf(c[0])>=0?'<span class="tnew" aria-label="새 자료">NEW</span>':'')+'</button>';
     }).join('');
     var sub = document.getElementById('dsub');
     var subs = subsOf(view.k);

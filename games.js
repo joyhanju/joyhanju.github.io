@@ -817,7 +817,6 @@ window.GAMES = [
     id: "fashion-illustration",
     group: "korean",
     sort: "2026-12-7",
-    isNew: true,
     title: "패션 일러스트레이션",
     subtitle: "마네킹 위에 옷을 입혀 주제가 있는 두 사람을 완성하기",
     images: [
@@ -868,7 +867,6 @@ window.GAMES = [
     id: "botanical-illustration",
     group: "korean",
     sort: "2026-12-6",
-    isNew: true,
     title: "보태니컬 일러스트레이션",
     subtitle: "학교에서 찾은 꽃 한 송이를 식물 세밀화로 기록하기",
     images: [
