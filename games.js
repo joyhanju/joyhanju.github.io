@@ -641,7 +641,7 @@ window.GAMES = [
   {
     id: "acrylic-self-portrait",
     group: "paint",
-    sort: "2026-12-93",
+    sort: "0001-04",
     badge: "업로드 예정",
     title: "아크릴 자화상",
     subtitle: "나를 설명하는 사물과 장면을 함께 담아 그리는 아크릴 자화상",
@@ -661,7 +661,7 @@ window.GAMES = [
   {
     id: "paper-childhood",
     group: "paint",
-    sort: "2026-12-92",
+    sort: "0001-03",
     badge: "업로드 예정",
     title: "Cut & Paste",
     subtitle: "나의 어린 날 · 색상지를 오리고 겹쳐 붙여 어린 시절 추억의 한 장면 만들기",
@@ -680,7 +680,7 @@ window.GAMES = [
   {
     id: "masterpiece-ad",
     group: "ai",
-    sort: "2026-12-91",
+    sort: "0001-02",
     badge: "업로드 예정",
     title: "명화로 만드는 광고",
     subtitle: "생성형 AI로 명화 속 인물을 광고 모델로 바꾸고 광고 문구까지 디자인하기",
@@ -698,7 +698,7 @@ window.GAMES = [
   {
     id: "ai-product-design",
     group: "ai",
-    sort: "2026-12-90",
+    sort: "0001-01",
     badge: "업로드 예정",
     title: "손으로 그리고 AI로 만들다",
     subtitle: "누군가의 불편을 덜어 줄 제품을 아이디어 보드로 디자인하고, 생성형 AI로 실물처럼 만들어 보기",
