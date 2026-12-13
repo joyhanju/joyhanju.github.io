@@ -756,7 +756,7 @@ window.GAMES = [
     offline: ["디벗과 색연필로 하는 손 수업", "준비물은 켄트지, 연필(HB·4B), 지우개, 유성 색연필, 디벗, 활동지(A4 3쪽)예요. 학교의 꽃을 관찰하는 수업이라 꽃이 피는 봄과 초여름에 하기 좋아요. 계절이 맞지 않으면 네이버나 구글에서 고해상도 사진을 받아 보고 그려 식물 세밀화 수행평가로 진행해도 돼요."],
     materials: [
       ["수업 PPT", "materials/botanical-illustration/보태니컬일러스트레이션_수업PPT.pptx", "학생용"],
-      ["활동지 (A4 3쪽)", "materials/botanical-illustration/보태니컬일러스트레이션_활동지.pdf", "학생용"],
+      ["학생용 활동지 (A4 3쪽)", "materials/botanical-illustration/보태니컬일러스트레이션_활동지.pdf", "학생용"],
       ["평가 루브릭 (중)", "materials/botanical-illustration/보태니컬일러스트레이션_평가루브릭(중).hwpx", "인쇄용"],
       ["평가 루브릭 (고)", "materials/botanical-illustration/보태니컬일러스트레이션_평가루브릭(고).hwpx", "인쇄용"]
     ],
