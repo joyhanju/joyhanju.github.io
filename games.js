@@ -663,8 +663,8 @@ window.GAMES = [
     group: "paint",
     sort: "2026-12-92",
     badge: "업로드 예정",
-    title: "오려 붙인 어린 날",
-    subtitle: "색상지를 오리고 겹쳐 붙여 어린 시절 추억의 한 장면 만들기",
+    title: "Cut & Paste",
+    subtitle: "나의 어린 날 · 색상지를 오리고 겹쳐 붙여 어린 시절 추억의 한 장면 만들기",
     images: [
       ["img/paper-childhood-title.jpg", ""],
       ["img/paper-childhood-works.jpg", "학생 작품 예시"]
