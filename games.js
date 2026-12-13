@@ -839,8 +839,7 @@ window.GAMES = [
   },
   {
     id: "wood-box-project",
-    sort: "2026-12-5",
-    isNew: true,
+    sort: "2026-07-9",
     title: "우드박스 프로젝트",
     subtitle: "나만의 얼굴무늬 수막새를 빚어 나무 상자에 귀하게 담기",
     images: [
