@@ -706,7 +706,7 @@ window.GAMES = [
     offline: ["마네킹 도안과 색연필로 하는 손 수업", "준비물은 마네킹 도안(패션일러스트용 인체바디), 4B 연필, 켄트지, 볼펜, 검은 펜, 색연필, 가위, 색지, 활동지(A4 3쪽)예요. 마네킹 도안 뒷면을 4B 연필로 칠해 먹지처럼 쓰기 때문에 인체를 그리기 어려워하는 학생도 바로 옷 입히기에 집중할 수 있어요."],
     materials: [
       ["수업 PPT", "materials/fashion-illustration/패션일러스트레이션_수업PPT.pptx", "학생용"],
-      ["활동지 (A4 3쪽)", "materials/fashion-illustration/패션일러스트레이션_활동지.pdf", "학생용"],
+      ["학생용 활동지 (A4 3쪽)", "materials/fashion-illustration/패션일러스트레이션_활동지.pdf", "학생용"],
       ["패션일러스트용 인체바디 (A4 4쪽)", "materials/fashion-illustration/패션일러스트용_인체바디.pdf", "학생용"],
       ["평가 루브릭 (중)", "materials/fashion-illustration/패션일러스트레이션_평가루브릭(중).hwpx", "인쇄용"],
       ["평가 루브릭 (고)", "materials/fashion-illustration/패션일러스트레이션_평가루브릭(고).hwpx", "인쇄용"]
