@@ -646,8 +646,8 @@ window.GAMES = [
     title: "아크릴 자화상",
     subtitle: "나를 설명하는 사물과 장면을 함께 담아 그리는 아크릴 자화상",
     images: [
-      ["img/acrylic-self-portrait-title.jpg", ""],
-      ["img/acrylic-self-portrait-works.jpg", "학생 작품 예시"]
+      ["img/acrylic-self-portrait-title.jpg?v=2", ""],
+      ["img/acrylic-self-portrait-works.jpg?v=2", "학생 작품 예시"]
     ],
     offline: ["아크릴 물감으로 하는 손 수업", "수업 PPT와 활동지는 정리해서 곧 올릴 예정이에요."],
     color: "#3E5BA9",
