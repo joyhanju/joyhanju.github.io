@@ -639,6 +639,56 @@ window.GAMES = [
     ]
   },
   {
+    id: "acrylic-self-portrait",
+    group: "paint",
+    sort: "2026-12-93",
+    badge: "업로드 예정",
+    title: "아크릴 자화상",
+    subtitle: "나를 설명하는 사물과 장면을 함께 담아 그리는 아크릴 자화상",
+    images: [
+      ["img/acrylic-self-portrait-title.jpg", ""],
+      ["img/acrylic-self-portrait-works.jpg", "학생 작품 예시"]
+    ],
+    offline: ["아크릴 물감으로 하는 손 수업", "수업 PPT와 활동지는 정리해서 곧 올릴 예정이에요."],
+    color: "#3E5BA9",
+    summary: "얼굴만 닮게 그리는 자화상이 아니라, 나를 설명하는 사물과 장면을 함께 화면에 담는 아크릴화 수업이에요. 좋아하는 것, 꿈, 기억을 골라 배치하고 칠하면서 나라는 이야기를 한 장의 그림으로 만들어요. 수업 자료는 곧 올릴 예정이에요.",
+    facts: [
+      ["대상", "중학생"],
+      ["수업 시간", "8~10차시"],
+      ["준비물", "아크릴 물감"]
+    ]
+  },
+  {
+    id: "paper-childhood",
+    group: "paint",
+    sort: "2026-12-92",
+    badge: "업로드 예정",
+    title: "오려 붙인 어린 날",
+    subtitle: "색상지를 오리고 겹쳐 붙여 어린 시절 추억의 한 장면 만들기",
+    images: [
+      ["img/paper-childhood-title.jpg", ""],
+      ["img/paper-childhood-works.jpg", "학생 작품 예시"]
+    ],
+    offline: ["색상지로 하는 손 수업", "수업 PPT와 활동지는 정리해서 곧 올릴 예정이에요."],
+    color: "#C2453B",
+    summary: "여러 색의 색상지를 오리고 겹쳐 붙여, 나의 어린 시절 추억 한 장면을 입체감 있는 종이 그림으로 만드는 수업이에요. 붓 없이 가위와 풀만으로 색과 모양, 겹침을 생각하며 화면을 구성해요. 수업 자료는 곧 올릴 예정이에요."
+  },
+  {
+    id: "masterpiece-ad",
+    group: "ai",
+    sort: "2026-12-91",
+    badge: "업로드 예정",
+    title: "명화로 만드는 광고",
+    subtitle: "생성형 AI로 명화 속 인물을 광고 모델로 바꾸고 광고 문구까지 디자인하기",
+    images: [
+      ["img/masterpiece-ad-title.jpg", ""],
+      ["img/masterpiece-ad-works.jpg", "학생 작품 예시"]
+    ],
+    offline: ["생성형 AI를 활용하는 수업", "수업 PPT와 활동지는 정리해서 곧 올릴 예정이에요."],
+    color: "#2F7D5B",
+    summary: "명화 한 점을 골라 생성형 AI로 이미지를 다시 만들고, 그 명화가 광고할 상품과 문구를 정해 한 장의 광고로 디자인하는 수업이에요. 원작이 가진 분위기와 이야기를 어떻게 광고의 메시지로 바꿀지 생각해요. 수업 자료는 곧 올릴 예정이에요."
+  },
+  {
     id: "modern-sansu",
     group: "korean",
     sort: "2026-12",
