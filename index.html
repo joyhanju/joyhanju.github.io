@@ -472,7 +472,8 @@ ul.tips li{margin-bottom:6px}
   };
   function kindOf(g){ return g.type==='question'?'ask':(g.type==='self'||g.type==='festival')?'self':g.offline?'hand':'play'; }
   function subOf(g){ return kindOf(g)==='hand' ? (g.group||'box') : g.type==='festival'?'fest':'trans'; }
-  function subsOf(k){ return (SUBS[k]||[]).filter(function(s){ return games.some(function(g){ return kindOf(g)===k && subOf(g)===s[0]; }); }); }
+  // 실기 수업은 자료가 아직 없는 하위 메뉴도 보여요(눌렀을 때 '준비 중' 안내). 다른 탭은 자료가 있는 하위 메뉴만 보여요.
+  function subsOf(k){ return (SUBS[k]||[]).filter(function(s){ return k==='hand' || games.some(function(g){ return kindOf(g)===k && subOf(g)===s[0]; }); }); }
   function subInfo(k,id){ var l=SUBS[k]||[]; for(var j=0;j<l.length;j++) if(l[j][0]===id) return l[j]; return ['','',''];}
   function catName(k){ for(var j=0;j<CATS.length;j++) if(CATS[j][0]===k) return CATS[j]; return ['','전체','모든 자료를 네 묶음으로 보여 드려요.']; }
   var view = {k:'', sub:'', q:''};
@@ -535,7 +536,7 @@ ul.tips li{margin-bottom:6px}
         html += '<div class="dsec">'+(view.k?'':head(c[1], list.length, true, c[0]))+'<div class="dgrid">'+idx(list)+'</div></div>';
       });
     }
-    if(!any) html += '<p class="dempty">찾는 자료가 없어요. 다른 낱말로 찾아보세요.</p>';
+    if(!any) html += '<p class="dempty">'+(view.sub && !q ? '이 묶음의 수업은 준비 중이에요. 곧 올릴게요.' : '찾는 자료가 없어요. 다른 낱말로 찾아보세요.')+'</p>';
     document.getElementById('dbody').innerHTML = '<p class="dhint">'+hint+'</p>'+html;
   }
   function render(){
