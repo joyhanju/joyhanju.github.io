@@ -608,8 +608,8 @@ window.GAMES = [
     materials: [
       ["수업 PPT", "materials/modern-sansu/현대산수화_수업PPT.pptx", "학생용"],
       ["활동지 (A4 2쪽)", "materials/modern-sansu/현대산수화_활동지.pdf", "학생용"],
-      ["평가 루브릭 (중) · 중학교", "materials/modern-sansu/현대산수화_평가루브릭(중).hwpx", "인쇄용"],
-      ["평가 루브릭 (고) · 고1·2", "materials/modern-sansu/현대산수화_평가루브릭(고).hwpx", "인쇄용"]
+      ["평가 루브릭 (중)", "materials/modern-sansu/현대산수화_평가루브릭(중).hwpx", "인쇄용"],
+      ["평가 루브릭 (고)", "materials/modern-sansu/현대산수화_평가루브릭(고).hwpx", "인쇄용"]
     ],
     color: "#2F5E55",
     summary: "김홍도의 〈사인암도〉, 정선의 〈인왕제색도〉, 심사정의 〈촉잔도권〉을 먼저 감상하고, 마음에 드는 산수화 한 점을 골라 조사해요. 그다음 옛 산수화의 준법과 여백, 구도를 빌려 와 그 안에 헬리콥터, 고속열차, 아파트처럼 지금의 소재를 넣어 그려요. 무엇을 넣었는지보다 왜 넣었는지를 활동지에 쓰게 하는 것이 이 수업의 중심이에요.",
@@ -657,8 +657,8 @@ window.GAMES = [
     materials: [
       ["수업 PPT", "materials/modern-minhwa/현대민화_수업PPT.pptx", "학생용"],
       ["활동지 (A4 2쪽)", "materials/modern-minhwa/현대민화_활동지.pdf", "학생용"],
-      ["평가 루브릭 (중) · 중학교", "materials/modern-minhwa/현대민화_평가루브릭(중).hwpx", "인쇄용"],
-      ["평가 루브릭 (고) · 고1·2", "materials/modern-minhwa/현대민화_평가루브릭(고).hwpx", "인쇄용"]
+      ["평가 루브릭 (중)", "materials/modern-minhwa/현대민화_평가루브릭(중).hwpx", "인쇄용"],
+      ["평가 루브릭 (고)", "materials/modern-minhwa/현대민화_평가루브릭(고).hwpx", "인쇄용"]
     ],
     color: "#B03F2A",
     summary: "옛사람들은 방 안 그림에 바라는 것을 담았어요. 까치호랑이, 책거리, 모란도, 문자도를 보며 민화 속 소재와 상징을 찾아 적고, 그 상징에 지금 나에게 의미 있는 소재 3가지 이상을 더해 나만의 현대 민화를 그려요. 붓펜으로 굵기가 살아 있는 테두리를 긋고, 색연필을 겹쳐 칠해 완성해요.",
