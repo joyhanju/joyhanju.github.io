@@ -195,6 +195,7 @@ ul.tips li{margin-bottom:6px}
 .pic.flip .dots i.on{background:var(--gc,var(--title))}
 @media (prefers-reduced-motion:reduce){.pic.flip img{transition:none}}
 .shot .pic{position:relative}
+.game.upcoming .pic img{opacity:.3}
 .new{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;padding:3px 14px;pointer-events:none;border-radius:999px;background:linear-gradient(135deg,#ff4d6d,#ffb703);color:#fff;font-family:"Noto Sans KR",sans-serif;font-size:19px;font-weight:900;letter-spacing:.06em;line-height:1.5;box-shadow:0 3px 12px rgba(255,77,109,.45);animation:blink 1.2s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.new{animation:none}}
@@ -433,7 +434,8 @@ ul.tips li{margin-bottom:6px}
   }
   // 목록 카드: 사진 1장(세부 페이지에서는 전부), 제목, 한 줄 설명, 세부 페이지 버튼
   function card(g,i){
-    return '<article class="game compact" style="--gc:'+esc(g.color||'')+'" aria-labelledby="t'+i+'">'
+    // 업로드 예정 자료는 목록 카드 사진만 흐리게(투명도 70%) 보여요. 수업 안내 페이지 사진은 그대로예요.
+    return '<article class="game compact'+(/예정/.test(g.badge||'')?' upcoming':'')+'" style="--gc:'+esc(g.color||'')+'" aria-labelledby="t'+i+'">'
       +'<a class="shots" href="#/'+esc(g.id)+'" tabindex="-1" aria-hidden="true">'+(g.images||[]).slice(0,1).map(function(m){
         var sl=g.slides||[];
         if(!sl.length) return '<figure class="shot"><div class="pic"><img src="'+esc(m[0])+'" alt="" loading="lazy">'+NEWB(g)+'</div></figure>';
