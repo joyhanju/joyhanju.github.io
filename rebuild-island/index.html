@@ -581,7 +581,7 @@ const tod=$('tod');applySky(+tod.value);tod.addEventListener('input',()=>applySk
 /* ---------- 카메라와 입력 ---------- */
 /* 굶지 마식 카메라: 높은 고정 각도, 45도씩 돌리기, 확대하면 조금 낮아짐 */
 const STEP=Math.PI/4;let yawT=0,yaw=0,dist=23,shake=0,dragYaw=0;
-const pitchOf=d=>lerp(.6,.86,clamp((d-12)/18,0,1));
+const pitchOf=d=>lerp(.25,.51,clamp((d-12)/18,0,1)); /* 20도 낮춤 (예전 .6~.86) */
 function turn(k){yawT+=k*STEP}
 $('bL').onclick=()=>turn(-1);$('bR').onclick=()=>turn(1);
 addEventListener('keydown',e=>{if(e.key==='q'||e.key==='Q')turn(-1);if(e.key==='e'||e.key==='E')turn(1)});const camT=new T.Vector3(P.x,height(P.x,P.z)+.8,P.z);
