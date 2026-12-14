@@ -395,7 +395,9 @@ const axe=new T.Group();limbs[1].hand.add(axe);
 const CH_H=2.25,SPEED=2.6;
 const CH={},MD={};let chKey=null;
 const gl=new GLTFLoader();gl.setMeshoptDecoder(MeshoptDecoder);
-function loadModel(name){return gl.loadAsync('models/'+name+'.glb')}
+/* 질감 조각이 촘촘해서, 작게 볼 때 이웃 조각 색이 섞여 줄이 생기지 않게 줄인 질감(밉맵)을 쓰지 않는다 */
+function noMip(g){g.scene.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))if(m.map){m.map.generateMipmaps=false;m.map.minFilter=T.LinearFilter;m.map.needsUpdate=true}});return g}
+function loadModel(name){return gl.loadAsync('models/'+name+'.glb').then(noMip)}
 /* 크기를 맞추고 밑면 가운데가 원점이 되게 감싼다 (h: 높이, byW: 가로 폭 기준) */
 function norm(obj,h,byW){const b=new T.Box3().setFromObject(obj),s=b.getSize(new T.Vector3());obj.scale.multiplyScalar(h/(byW?Math.max(s.x,s.z):s.y));
  const b2=new T.Box3().setFromObject(obj);obj.position.set(-(b2.min.x+b2.max.x)/2,-b2.min.y,-(b2.min.z+b2.max.z)/2);const w=new T.Group();w.add(obj);return w}
