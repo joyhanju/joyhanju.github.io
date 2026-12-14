@@ -45,7 +45,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #e8913a;outline-offse
 </style>
 <div id="res" class="panel" aria-label="가방"><div class="slot" id="rWood" title="목재"><img src="images/wood.webp" alt="목재"><b>0</b></div><div class="slot" id="rStone" title="돌"><img src="images/stone.webp" alt="돌"><b>0</b></div><div class="slot" id="rGrass" title="풀"><img src="images/straw.webp" alt="풀"><b>0</b></div><div class="slot txt" id="rGold"><span class="nm">금</span><b>0</b></div><div class="slot txt" id="rTrash"><span class="nm">쓰레기</span><b>0</b></div></div>
 <div id="tag" class="panel">그래픽 시제품 · 짓기와 비바람 시험은 아직 없어요</div>
-<div id="tools" class="panel"><span id="fps">— fps</span><button id="bC">사람: 청자켓</button><button id="bN" disabled>친구 20명</button><button id="bQ">화질: 선명</button><button id="bS">소리 켜짐</button><button id="bF">전체화면</button></div>
+<div id="tools" class="panel"><span id="fps">— fps</span><button id="bC">사람: 남자아이</button><button id="bN" disabled>친구 20명</button><button id="bQ">화질: 선명</button><button id="bS">소리 켜짐</button><button id="bF">전체화면</button></div>
 <div id="sky" class="panel"><span>오후</span><input id="tod" type="range" min="0" max="1" step="0.01" value="0.2" aria-label="하늘 시간"><span>노을</span></div>
 <div id="rot" class="panel"><button id="bL" aria-label="왼쪽으로 돌리기">⟲</button><button id="bR" aria-label="오른쪽으로 돌리기">⟳</button></div>
 <div id="hint" class="panel">땅을 누르면 걸어가요. 나무, 돌, 풀, 바닷가 쓰레기를 눌러 보세요. 화면을 옆으로 끌거나 ⟲ ⟳를 누르면 45도씩 돌아가고, 두 손가락이나 휠로 가까이 볼 수 있어요.</div>
@@ -96,7 +96,7 @@ function height(x,z){
 }
 const landD=(x,z)=>shoreR(Math.atan2(z,x))-Math.hypot(x,z);
 const C=h=>new T.Color(h);
-const cWet=C(0xe6d4b6),cSand=C(0xf6e8cf),cG1=C(0x9ccb8a),cG2=C(0x86be7c),cG3=C(0xb8d9a0),cYard=C(0xf3e6cf);
+const cWet=C(0xe2c99c),cSand=C(0xf3deb0),cG1=C(0x9ccb8a),cG2=C(0x86be7c),cG3=C(0xb8d9a0),cYard=C(0xf3e6cf);
 const tc=new T.Color();
 function groundColor(x,z,h,out){
  if(h<0.5){out.copy(cWet).lerp(cSand,SS(h,-0.7,0.25));return out}
@@ -334,7 +334,7 @@ const P={g:new T.Group(),x:1,z:6.5,face:Math.PI,state:'idle',goal:null,act:null,
 function rbox(w,h,d,r){const g=new T.BoxGeometry(w,h,d,4,4,4),a=g.attributes.position,n=g.attributes.normal,p=new T.Vector3(),q=new T.Vector3(),nn=new T.Vector3();
  const ix=w/2-r,iy=h/2-r,iz=d/2-r;
  for(let i=0;i<a.count;i++){p.fromBufferAttribute(a,i);q.set(clamp(p.x,-ix,ix),clamp(p.y,-iy,iy),clamp(p.z,-iz,iz));nn.subVectors(p,q).normalize();p.copy(q).addScaledVector(nn,r);a.setXYZ(i,p.x,p.y,p.z);n.setXYZ(i,nn.x,nn.y,nn.z)}return g}
-const LOOKS=[{name:'청자켓',body:0x9cc0e2,parts:{skin:0xf2cfb4,top:0x6b98c6,bottom:0xbad3ec,cuff:0xdbe8f5,shoe:0xf4f1ea,shirt:0xfbf8f2,hair:0x6b4a35},glasses:0,w:1,cheek:1},{name:'빨강',body:0xee6a64,glasses:0,w:1},{name:'민트',body:0x45bfb1,glasses:1,w:.95},{name:'회색',body:0x8e8e93,glasses:0,w:1.15},{name:'남자아이',ch:'boy'},{name:'여자아이',ch:'girl'}];
+const LOOKS=[{name:'청자켓',body:0x9cc0e2,parts:{skin:0xf2cfb4,top:0x6b98c6,bottom:0xbad3ec,cuff:0xdbe8f5,shoe:0xf4f1ea,shirt:0xfbf8f2,hair:0x6b4a35},glasses:0,w:1,cheek:1},{name:'남자아이',ch:'boy'},{name:'여자아이',ch:'girl'}];
 let look=0;
 /* 머리: 머리카락, 눈, 입, 안경 */
 const fig=new T.Group();P.g.add(fig);
@@ -445,7 +445,7 @@ function setLook(i){look=i;const L0=LOOKS[i],pp=L0.parts;
  for(const k in PM)PM[k].color.set(pp?pp[k]:L0.body);
  teeM.visible=collar.visible=!!pp;glasses.visible=!!L0.glasses;cheeks.visible=!!L0.cheek;const hi=pp?0:i-1;hairs.forEach((g,k)=>g.visible=k===hi);hairMats[hi].color.set(pp?pp.hair:L0.body);
  bodyM.scale.set(L0.w,1,L0.w)}
-setLook(0);
+setLook(0);fig.visible=false;
 scene.add(P.g);P.sh=addShadow(P.x,P.z,1.2);
 /* 풀: 뽑으면 풀 재료가 된다 */
 const grassList=[];
@@ -458,7 +458,7 @@ function pullGrass(o,keep){const i=targets.indexOf(o.hit);if(i>=0)targets.splice
  emit(o.x,y+.1,o.z,4,{type:'puff',colors:[0xe6d4b6,0xf2ebdf],sp:1,up:1,size:.25,life:.6,g:.4,drag:3,grow:1});
  scene.remove(o.holder);shadows[o.sh].k=0;gain('grass');if(!keep){P.act=null;P.state='idle'}}
 /* 모델 불러오기: 섬이 먼저 뜨고, 모델은 받아지는 대로 바꿔 넣는다 */
-{const onErr=e=>{console.warn('모델',e);$('bC').title='트리포 모델을 불러오지 못했어요'};
+{const onErr=e=>{console.warn('모델',e);$('bC').title='트리포 모델을 불러오지 못했어요';setLook(0);$('bC').textContent='사람: '+LOOKS[0].name};
  const names=['boy','girl','pine','broadleaf','rock','gold_rock','grass','axe','pickaxe'];
  Promise.all(names.map(n=>loadModel(n).then(g=>[n,g]))).then(list=>{const G=Object.fromEntries(list);
   MD.axe=G.axe.scene;MD.pickaxe=G.pickaxe.scene;
@@ -506,11 +506,15 @@ function poseDough(dt,t){
 }
 
 /* ---------- 쓰레기 (밀려옴) ---------- */
-const trashKinds=[[new T.CylinderGeometry(.08,.08,.34,9),0x9cc9d6],[new T.CylinderGeometry(.07,.07,.2,10),0xc8675a],[new T.CylinderGeometry(.08,.08,.34,9),0x7aa585],[new T.BoxGeometry(.3,.06,.22),0xf3efe6]];
+function bagGeo(sd){/* 구겨진 비닐봉지: 울퉁불퉁 납작한 덩어리 + 묶은 손잡이 */
+ const body=noisy(new T.IcosahedronGeometry(.2,3),.75,3.4,sd);body.scale(1.25,.5,1);
+ const knot=noisy(new T.IcosahedronGeometry(.06,1),.5,6,sd+3);knot.translate(.2,.05,.02);
+ const g=mergeGeometries([prep(body),prep(knot)]);g.computeVertexNormals();return g}
+const trashKinds=[[new T.CylinderGeometry(.08,.08,.34,9),0x9cc9d6],[new T.CylinderGeometry(.07,.07,.2,10),0xc8675a],[new T.CylinderGeometry(.08,.08,.34,9),0x7aa585],[new T.BoxGeometry(.3,.06,.22),0xf3efe6],[bagGeo(31),0xf7f6f1],[bagGeo(47),0xf2f1ec],[bagGeo(59),0xdcebef]];
 const trashMats=trashKinds.map(k=>lam({color:k[1]}));const hitTrashG=new T.SphereGeometry(.6,8,6);
 function spawnTrash(fromSea,far){
  if(trash.length>=20)return;
- const a=rnd()*6.283,S=shoreR(a);const k=rnd()*4|0;
+ const a=rnd()*6.283,S=shoreR(a);const k=rnd()<.4?4+(rnd()*3|0):rnd()*4|0;
  const m=new T.Mesh(trashKinds[k][0],trashMats[k]);if(k<3)m.rotation.z=Math.PI/2;m.rotation.y=rnd()*6.3;
  const holder=new T.Group();holder.add(m);scene.add(holder);
  const hit=new T.Mesh(hitTrashG,hitMat);holder.add(hit);
