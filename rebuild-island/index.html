@@ -24,10 +24,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #e8913a;outline-offse
 <canvas id="c"></canvas>
 
 <style>
-#res{top:max(12px,env(safe-area-inset-top));left:12px;display:flex;gap:14px;align-items:center}
-#res span{display:flex;align-items:center;gap:6px;transition:transform .15s}
-#res i{width:14px;height:14px;border-radius:50%;display:inline-block}
-#res .bump{transform:scale(1.35)}
+/* 가방: 크림색 판 위에 칸. 그림이 있는 재료는 그림 + 개수, 없는 것은 이름 + 개수 */
+#res{top:max(12px,env(safe-area-inset-top));left:12px;display:flex;gap:8px;padding:8px;background:#f8f0e1;border:2px solid #e3d3b8;border-radius:16px;box-shadow:0 4px 0 #d9c6a5,0 6px 18px rgba(60,40,20,.15)}
+#res .slot{position:relative;width:68px;height:68px;border-radius:12px;background:#fffaf1;box-shadow:inset 0 -3px 0 #eadcc4;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .15s}
+#res .slot img{width:54px;height:54px;object-fit:contain;pointer-events:none}
+#res .slot b{position:absolute;right:5px;bottom:2px;font-size:19px;font-weight:800;color:#3a2c22;text-shadow:0 0 3px #fffaf1,0 0 3px #fffaf1,0 0 3px #fffaf1}
+#res .slot.txt .nm{font-size:16px;font-weight:700;color:#6b5240}
+#res .slot.txt b{position:static;font-size:21px;text-shadow:none}
+#res .bump{transform:scale(1.15)}
 #tools{top:max(12px,env(safe-area-inset-top));right:12px;display:flex;gap:8px;align-items:center}
 #fps{min-width:5.5em;text-align:right;font-variant-numeric:tabular-nums}
 #sky{bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center}
@@ -35,11 +39,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #e8913a;outline-offse
 #hint{bottom:14px;left:12px;max-width:min(34vw,360px);font-weight:500;transition:opacity .6s}
 #rot{bottom:14px;right:12px;display:flex;gap:8px}
 #rot button{min-width:48px;min-height:48px;font-size:1.3em;padding:0}
-#tag{top:62px;left:12px;padding:4px 10px;font-size:.8em;font-weight:500;opacity:.85}
+#tag{top:110px;left:12px;padding:4px 10px;font-size:.8em;font-weight:500;opacity:.85}
 #boot{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#8fc6ee,#f2e6cf);font-size:1.3em;z-index:9}
 @media(max-width:700px){#hint{display:none}}
 </style>
-<div id="res" class="panel"><span id="rWood"><i style="background:#a8703f"></i>목재 <b>0</b></span><span id="rStone"><i style="background:#9a958e"></i>돌 <b>0</b></span><span id="rGrass"><i style="background:#5fa35a"></i>풀 <b>0</b></span><span id="rGold"><i style="background:#f2c94c"></i>금 <b>0</b></span><span id="rTrash"><i style="background:#58b6d0"></i>쓰레기 <b>0</b></span></div>
+<div id="res" class="panel" aria-label="가방"><div class="slot" id="rWood" title="목재"><img src="images/wood.webp" alt="목재"><b>0</b></div><div class="slot" id="rStone" title="돌"><img src="images/stone.webp" alt="돌"><b>0</b></div><div class="slot" id="rGrass" title="풀"><img src="images/straw.webp" alt="풀"><b>0</b></div><div class="slot txt" id="rGold"><span class="nm">금</span><b>0</b></div><div class="slot txt" id="rTrash"><span class="nm">쓰레기</span><b>0</b></div></div>
 <div id="tag" class="panel">그래픽 시제품 · 짓기와 비바람 시험은 아직 없어요</div>
 <div id="tools" class="panel"><span id="fps">— fps</span><button id="bC">사람: 청자켓</button><button id="bN" disabled>친구 20명</button><button id="bQ">화질: 선명</button><button id="bS">소리 켜짐</button><button id="bF">전체화면</button></div>
 <div id="sky" class="panel"><span>오후</span><input id="tod" type="range" min="0" max="1" step="0.01" value="0.2" aria-label="하늘 시간"><span>노을</span></div>
@@ -209,8 +213,8 @@ const hitTreeG=new T.CylinderGeometry(1.1,1.1,3.6,8);hitTreeG.translate(0,1.8,0)
 const trees=[],rocks=[],trash=[];
 function farEnough(x,z,list,dd){return list.every(o=>Math.hypot(o.x-x,o.z-z)>dd)}
 const placed=[];
-function makeTree(x,z){
- const pine=rnd()<.3,ci=pine?4+(rnd()*2|0):(rnd()*4|0);
+function makeTree(x,z,pp=.3){
+ const pine=rnd()<pp,ci=pine?4+(rnd()*2|0):(rnd()*4|0);
  const g=new T.Group(),y=height(x,z)-.08;g.position.set(x,y,z);
  const sc=rr(.85,1.2);g.scale.setScalar(sc);
  const trunk=new T.Mesh(trunkG,barkMat);g.add(trunk);
@@ -231,8 +235,13 @@ function makeRock(x,z){
  const hit=new T.Mesh(hitRockG,hitMat);hit.position.copy(m.position);hit.scale.setScalar(s);scene.add(hit);
  const r={kind:'rock',x,z,m,hit,s,hp:3,sq:0,sh:addShadow(x,z,2*s)};hit.userData.ref=r;targets.push(hit);rocks.push(r);placed.push(r);
 }
-for(let i=0,tries=0;i<26&&tries<4000;tries++){const a=rnd()*6.283,r=rr(0,14),x=Math.cos(a)*r,z=Math.sin(a)*r;
- if(landD(x,z)>3.5&&Math.hypot(x-HX,z-HZ)>7.2&&Math.hypot(x-1,z-6.5)>3.5&&farEnough(x,z,placed,2.7)){makeTree(x,z);i++}}
+/* 나무: 군데군데 모여 있는 숲 5곳(숲마다 소나무 숲·활엽수 숲) + 띄엄띄엄 선 나무 */
+{const groves=[];for(let g=0,tr=0;g<5&&tr<600;tr++){const a=rnd()*6.283,r=rr(4,12),x=Math.cos(a)*r,z=Math.sin(a)*r;
+  if(landD(x,z)>4&&Math.hypot(x-HX,z-HZ)>8.5&&Math.hypot(x-1,z-6.5)>5&&groves.every(q=>Math.hypot(q.x-x,q.z-z)>6.5)){groves.push({x,z,pp:rnd()<.4?.85:.1});g++}}
+ for(const q of groves){const n=4+(rnd()*3|0);for(let i=0,tr=0;i<n&&tr<300;tr++){const a=rnd()*6.283,r=rr(0,2.6),x=q.x+Math.cos(a)*r,z=q.z+Math.sin(a)*r;
+  if(landD(x,z)>3&&Math.hypot(x-HX,z-HZ)>7.2&&Math.hypot(x-1,z-6.5)>3.5&&farEnough(x,z,placed,1.6)){makeTree(x,z,q.pp);i++}}}
+ for(let i=0,tries=0;i<7&&tries<3000;tries++){const a=rnd()*6.283,r=rr(0,14),x=Math.cos(a)*r,z=Math.sin(a)*r;
+  if(landD(x,z)>3.5&&Math.hypot(x-HX,z-HZ)>7.2&&Math.hypot(x-1,z-6.5)>3.5&&farEnough(x,z,placed,3.2)){makeTree(x,z);i++}}}
 for(let i=0,tries=0;i<9&&tries<4000;tries++){const a=rnd()*6.283,r=rr(0,14),x=Math.cos(a)*r,z=Math.sin(a)*r;
  if(landD(x,z)>2.2&&Math.hypot(x-HX,z-HZ)>6.6&&Math.hypot(x-1,z-6.5)>2.5&&farEnough(x,z,placed,2.2)){makeRock(x,z);i++}}
 
@@ -441,7 +450,7 @@ scene.add(P.g);P.sh=addShadow(P.x,P.z,1.2);
 /* 풀: 뽑으면 풀 재료가 된다 */
 const grassList=[];
 function makeGrass(x,z){const holder=new T.Group();holder.position.set(x,height(x,z)-.02,z);holder.rotation.y=rnd()*6.3;scene.add(holder);
- const s=rr(.5,.7),m=MD.grassN.clone();m.scale.setScalar(s);holder.add(m);
+ const s=rr(.5,.7)*(rnd()<.3?1.3:1),m=MD.grassN.clone();m.scale.setScalar(s);holder.add(m);
  const hit=new T.Mesh(hitRockG,hitMat);hit.scale.setScalar(1);hit.position.y=.4;holder.add(hit);
  const o={kind:'grass',x,z,holder,hit,sh:addShadow(x,z,2.2*s)};hit.userData.ref=o;targets.push(hit);grassList.push(o);placed.push(o)}
 function pullGrass(o,keep){const i=targets.indexOf(o.hit);if(i>=0)targets.splice(i,1);const j=grassList.indexOf(o);if(j>=0)grassList.splice(j,1);
@@ -459,7 +468,7 @@ function pullGrass(o,keep){const i=targets.indexOf(o.hit);if(i>=0)targets.splice
   /* 나무: 코드 나무를 모델로 바꾸고, 흔들림은 그대로 (밑동을 축으로 살랑살랑) */
   for(const t of trees){if(t.fall)continue;t.g.children[0].visible=false;shadows[t.sh].s*=.7;t.crown.clear();t.crown.position.y=0;const m=(t.pine?MD.pineN:MD.leafN).clone();m.rotation.y=rnd()*6.3;t.crown.add(m)}
   /* 돌: 두 개는 금돌 */
-  rocks.forEach((r,i)=>{if(r.hp<=0)return;r.gold=i===1||i===5;const m=(r.gold?MD.goldN:MD.rockN).clone();m.position.set(r.x,height(r.x,r.z)-.08,r.z);m.rotation.y=r.m.rotation.y;m.scale.setScalar(r.s*.9);scene.remove(r.m);r.m=m;scene.add(m)});
+  rocks.forEach((r,i)=>{if(r.hp<=0)return;r.gold=i===1||i===5;if(!r.gold&&i%3===0){r.s*=1.3;r.hit.scale.setScalar(r.s);shadows[r.sh].s*=1.3}const m=(r.gold?MD.goldN:MD.rockN).clone();m.position.set(r.x,height(r.x,r.z)-.08,r.z);m.rotation.y=r.m.rotation.y;m.scale.setScalar(r.s*.9);scene.remove(r.m);r.m=m;scene.add(m)});
   for(let i=0,tr=0;i<22&&tr<3000;tr++){const a=rnd()*6.283,rad=rr(0,13.5),x=Math.cos(a)*rad,z=Math.sin(a)*rad;
    if(landD(x,z)>2&&Math.hypot(x-HX,z-HZ)>6&&Math.hypot(x-P.x,z-P.z)>1.5&&farEnough(x,z,placed,2.2)){makeGrass(x,z);i++}}
   bushes.visible=false;
@@ -468,7 +477,7 @@ function pullGrass(o,keep){const i=targets.indexOf(o.hit);if(i>=0)targets.splice
  }).catch(onErr);}
 /* 친구 20명 시험: 남자아이·여자아이 19명이 섬을 돌아다님(성능 확인용) */
 const crowd=[];let crowdSh=null;
-function randLand(){for(let i=0;i<200;i++){const a=rnd()*6.283,r=rr(0,13),x=Math.cos(a)*r,z=Math.sin(a)*r;if(landD(x,z)>2.5&&Math.hypot(x-HX,z-HZ)>5.6)return{x,z}}return{x:1,z:5}}
+function randLand(){const ob=obstacles();for(let i=0;i<200;i++){const a=rnd()*6.283,r=rr(0,13),x=Math.cos(a)*r,z=Math.sin(a)*r;if(landD(x,z)>2.5&&Math.hypot(x-HX,z-HZ)>5.6&&ob.every(o=>Math.hypot(o.x-x,o.z-z)>o.r+.7))return{x,z}}return{x:1,z:5}}
 function toggleCrowd(){
  if(crowd.length){for(const c of crowd){scene.remove(c.g);shadows[c.sh].k=0}crowd.length=0;$('bN').textContent='친구 20명';return}
  if(!CH.boy)return;
@@ -481,7 +490,7 @@ function toggleCrowd(){
 $('bN').onclick=toggleCrowd;
 function updCrowd(dt){for(const c of crowd){let mv=false;
  if(c.wait>0)c.wait-=dt;else{const dx=c.goal.x-c.x,dz=c.goal.z-c.z,d=Math.hypot(dx,dz);
-  if(d<.1){c.goal=randLand();c.wait=rr(.5,3)}else{const sp=c.C.vel*c.C.ts*dt;c.x+=dx/d*Math.min(sp,d);c.z+=dz/d*Math.min(sp,d);let fd=Math.atan2(dx,dz)-c.g.rotation.y;fd=Math.atan2(Math.sin(fd),Math.cos(fd));c.g.rotation.y+=fd*Math.min(1,dt*10);mv=true}}
+  if(d<.1){c.goal=randLand();c.wait=rr(.5,3)}else{const sp=c.C.vel*c.C.ts*dt;const n=stepAround(c.x,c.z,c.goal.x,c.goal.z,Math.min(sp,d)),mvd=Math.hypot(n.x-c.x,n.z-c.z);const fx=n.x-c.x,fz=n.z-c.z;c.x=n.x;c.z=n.z;if(mvd<sp*.15){c.stuck=(c.stuck||0)+dt;if(c.stuck>1){c.stuck=0;c.goal=randLand()}}else c.stuck=0;let fd=Math.atan2(fx,fz)-c.g.rotation.y;fd=Math.atan2(Math.sin(fd),Math.cos(fd));c.g.rotation.y+=fd*Math.min(1,dt*10);mv=true}}
  blendTo(c.a,mv?'walk':'idle',dt);c.mx.update(dt*c.C.ts);
  c.g.position.set(c.x,height(c.x,c.z),c.z);const s=shadows[c.sh];s.x=c.x;s.z=c.z}}
 function chopAngle(s){if(s<.3)return lerp(0,-2.5,SS(s,0,.3));if(s<.4)return lerp(-2.5,-.5,(s-.3)/.1);return lerp(-.5,0,(s-.4)/.22)}
@@ -499,16 +508,16 @@ function poseDough(dt,t){
 /* ---------- 쓰레기 (밀려옴) ---------- */
 const trashKinds=[[new T.CylinderGeometry(.08,.08,.34,9),0x9cc9d6],[new T.CylinderGeometry(.07,.07,.2,10),0xc8675a],[new T.CylinderGeometry(.08,.08,.34,9),0x7aa585],[new T.BoxGeometry(.3,.06,.22),0xf3efe6]];
 const trashMats=trashKinds.map(k=>lam({color:k[1]}));const hitTrashG=new T.SphereGeometry(.6,8,6);
-function spawnTrash(fromSea){
- if(trash.length>=12)return;
+function spawnTrash(fromSea,far){
+ if(trash.length>=20)return;
  const a=rnd()*6.283,S=shoreR(a);const k=rnd()*4|0;
  const m=new T.Mesh(trashKinds[k][0],trashMats[k]);if(k<3)m.rotation.z=Math.PI/2;m.rotation.y=rnd()*6.3;
  const holder=new T.Group();holder.add(m);scene.add(holder);
  const hit=new T.Mesh(hitTrashG,hitMat);holder.add(hit);
- const o={kind:'trash',a,r:fromSea?S+7:S-.4,rGoal:S-rr(.2,.9),holder,hit,ph:rnd()*9,x:0,z:0};
+ const o={kind:'trash',a,r:fromSea?S+(far?rr(12,18):rr(3,14)):S-.4,rGoal:S-rr(.2,.9),holder,hit,ph:rnd()*9,x:0,z:0};
  hit.userData.ref=o;targets.push(hit);trash.push(o);
 }
-for(let i=0;i<7;i++)spawnTrash(false);
+for(let i=0;i<6;i++)spawnTrash(false);for(let i=0;i<6;i++)spawnTrash(true,false);
 
 /* ---------- 파티클 (돌 조각, 나무 조각, 잎, 먼지) ---------- */
 const pebbleG=noisy(new T.IcosahedronGeometry(.5,1),.55,2.2,3);
@@ -636,15 +645,32 @@ $('bQ').onclick=()=>{quality=quality>1.2?1:1.5;$('bQ').textContent='화질: '+(q
 $('bS').onclick=()=>{sound=!sound;$('bS').textContent=sound?'소리 켜짐':'소리 꺼짐';if(master)master.gain.value=sound?.8:0};
 $('bF').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 
+/* ---------- 부딪힘: 나무·돌·집을 뚫지 않고 비켜 간다 ---------- */
+const PR=.32; /* 사람 몸 반지름 */
+function obstacles(){const L=[];for(const t of trees)if(!t.fall)L.push({x:t.x,z:t.z,r:.5*t.g.scale.x});
+ for(const r of rocks)if(r.hp>0)L.push({x:r.x,z:r.z,r:.72*r.s});return L}
+let OB=[];
+function pushOut(x,z){for(const o of OB){const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz),m=o.r+PR;if(d<m){const k=d>1e-4?m/d:0;x=d>1e-4?o.x+dx*k:o.x+m;z=d>1e-4?o.z+dz*k:z}}
+ /* 집(기단 + 장독대)은 네모로 */
+ const hx0=HX-3.8-PR,hx1=HX+6.1+PR,hz0=HZ-2.55-PR,hz1=HZ+2.55+PR;
+ if(x>hx0&&x<hx1&&z>hz0&&z<hz1){const e=[x-hx0,hx1-x,z-hz0,hz1-z],m=Math.min(...e);if(m===e[0])x=hx0;else if(m===e[1])x=hx1;else if(m===e[2])z=hz0;else z=hz1}
+ return{x,z}}
+function stepAround(x,z,gx,gz,sp){let dx=gx-x,dz=gz-z;const d=Math.hypot(dx,dz)||1;let ux=dx/d,uz=dz/d;
+ /* 앞을 막은 것이 있으면 옆으로 비켜 가는 방향을 더한다 */
+ const look=[...OB,{x:HX+1.15,z:HZ,r:4.6}];
+ for(const o of look){const ox=o.x-x,oz=o.z-z,proj=ox*ux+oz*uz;if(proj<=0||proj>o.r+2.2)continue;if(Math.hypot(o.x-gx,o.z-gz)<o.r+PR+.1)continue;
+  const lat=ox*uz-oz*ux,m=o.r+PR+.2;if(Math.abs(lat)<m){const w=(m-Math.abs(lat))/m*1.8,sg=lat>=0?1:-1;const px=uz*sg,pz=-ux*sg;ux-=px*w;uz-=pz*w;const n=Math.hypot(ux,uz)||1;ux/=n;uz/=n}}
+ return pushOut(x+ux*sp,z+uz*sp)}
 /* ---------- 루프 ---------- */
 const clock=new T.Clock();let fpsN=0,fpsT=0,trashT=0,stepT=0;
 function frame(){
  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  uT.value=t;waterU.t.value=t;clouds.rotation.y=t*.004;
  /* 사람 */
- const g=P.g;let moving=false;
+ const g=P.g;let moving=false;OB=obstacles();
  if(P.state==='walk'&&P.goal){const dx=P.goal.x-P.x,dz=P.goal.z-P.z,d=Math.hypot(dx,dz);
-  if(d<.08){P.state=P.act?'work':'idle';P.goal=null}else{const C0=chKey&&CH[chKey];const sp=(C0?C0.vel*C0.ts:3.4)*dt;P.x+=dx/d*Math.min(sp,d);P.z+=dz/d*Math.min(sp,d);P.face=Math.atan2(dx,dz);moving=true}}
+  if(d<.08){P.state=P.act?'work':'idle';P.goal=null}else{const C0=chKey&&CH[chKey];const sp=(C0?C0.vel*C0.ts:3.4)*dt,n=stepAround(P.x,P.z,P.goal.x,P.goal.z,Math.min(sp,d)),mv=Math.hypot(n.x-P.x,n.z-P.z);if(mv>1e-4)P.face=Math.atan2(n.x-P.x,n.z-P.z);P.x=n.x;P.z=n.z;moving=true;
+   P.stuck=mv<sp*.15?(P.stuck||0)+dt:0;if(P.stuck>.7){P.stuck=0;P.goal=null;P.state=P.act?'work':'idle'}}}
  if(P.state==='work'&&P.act){const o=P.act;P.face=Math.atan2(o.x-P.x,o.z-P.z);const C=chKey&&CH[chKey];
   if(o.kind==='trash'||o.kind==='grass'){
    if(!C){o.kind==='trash'?pickTrash(o):pullGrass(o)}
@@ -682,8 +708,8 @@ function frame(){
  /* 돌 */
  for(const r of rocks){if(r.sq>0){r.sq=Math.max(0,r.sq-dt*5);const k=1+Math.sin(r.sq*12)*.06*r.sq;r.m.scale.y=r.m.scale.x*k}}
  /* 쓰레기 */
- trashT+=dt;if(trashT>9){trashT=0;spawnTrash(true)}
- for(const o of trash){o.r+=(o.rGoal-o.r)*Math.min(1,dt*.35);o.x=Math.cos(o.a)*o.r;o.z=Math.sin(o.a)*o.r;
+ trashT+=dt;if(trashT>3.5){trashT=0;spawnTrash(true,true)}
+ for(const o of trash){if(o.r>o.rGoal){o.r=Math.max(o.rGoal,o.r-dt*(o.r-o.rGoal>1.5?.75:.35));o.a+=Math.sin(t*.5+o.ph)*dt*.012}o.x=Math.cos(o.a)*o.r;o.z=Math.sin(o.a)*o.r;
   const h=height(o.x,o.z),fl=h<.02;o.holder.position.set(o.x,(fl?Math.sin(t*1.8+o.ph)*.06:h)+.06,o.z);o.holder.rotation.z=fl?Math.sin(t*1.3+o.ph)*.15:0}
  updParts(dt,t);updItems(dt);syncShadows();
  /* 카메라 */
