@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>이상한 시각 연구소</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="어느 쪽이 더 길까? 먼저 찍고, 확인하며 우리 눈이 어떻게 속는지 배우는 착시 수업 게임">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --iv:#E6D8C3; --or:#C9442A; --bk:#141317;
+  /* 2도 인쇄 농도 (아이보리 위 100·60·30·10%) */
+  --or60:#D57F67; --or30:#DDAC95; --or10:#E3C9B4;
+  --bk60:#68625C; --bk30:#A79D8F; --bk10:#D1C4B2;
+  --serif:'Noto Serif KR','Nanum Myeongjo','Batang',serif;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --spd:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2a2826;overflow:hidden;font-family:var(--sans);color:var(--bk);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;background:var(--bk60);transform-origin:0 0;overflow:hidden;perspective:2600px}
+.screen{position:absolute;inset:0;animation:enter .38s ease both}
+.screen.noanim{animation:none}
+@keyframes enter{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}}
+button{font-family:var(--sans);cursor:pointer;border:none;background:none;color:inherit}
+.serif{font-family:var(--serif)}
+#boot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--iv);font-size:24px;font-weight:700}
+
+/* ---------- 버튼 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:80px;padding:0 34px;
+  background:var(--or);color:var(--iv);font-size:27px;font-weight:700;border-radius:6px;letter-spacing:-.01em;
+  transition:transform .08s, background .15s}
+.btn:active{transform:translateY(2px);background:#B23B24}
+.btn[disabled]{background:var(--bk30);color:var(--iv);cursor:default}
+.btn.ghost{background:transparent;color:var(--bk);border:2px solid var(--bk);height:62px;font-size:21px;padding:0 22px}
+.btn.ghost:active{background:var(--bk10)}
+.link{font-size:20px;color:var(--bk60);text-decoration:underline;text-underline-offset:4px;padding:10px}
+
+/* ---------- 펼침면 (왼쪽 쪽 + 오른쪽 쪽) ---------- */
+.pageL,.pageR{position:absolute;top:16px;width:616px;height:768px;background:var(--iv);overflow:hidden}
+.pageL{left:24px} .pageR{left:640px}
+.pageL::after,.pageR::before{content:"";position:absolute;top:0;bottom:0;pointer-events:none;z-index:3}
+.pageL::after{right:0;width:38px;background:linear-gradient(90deg,rgba(20,19,23,0),rgba(20,19,23,.18))}
+.pageR::before{left:0;width:30px;background:linear-gradient(270deg,rgba(20,19,23,0),rgba(20,19,23,.14))}
+.pno{position:absolute;bottom:20px;font-family:var(--serif);font-weight:700;font-size:16px}
+.pageL .pno{left:40px} .pageR .pno{right:40px}
+.rhead{position:absolute;top:34px;right:40px;font-family:var(--serif);font-weight:700;font-size:16px;color:var(--bk60)}
+.secTab{position:absolute;left:0;top:26px;height:50px;padding:0 24px 0 40px;background:var(--or);color:var(--iv);
+  font-family:var(--serif);font-size:23px;font-weight:700;display:flex;align-items:center}
+.prog{position:absolute;right:48px;top:40px;display:flex;gap:7px}
+.prog i{width:19px;height:19px;border:2.5px solid var(--or);display:block}
+.prog i.on{background:var(--or)}
+.lcol{position:absolute;left:40px;top:104px;width:536px}
+.figlabel{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--or);letter-spacing:.02em}
+.ptitle{font-family:var(--serif);font-size:38px;font-weight:900;margin-top:4px;letter-spacing:-.02em}
+.ptitle.sub{font-size:26px;letter-spacing:-.01em}   /* 실험 화면: 질문이 주인공, 실험 이름은 소제목 */
+.qtext{font-size:34px;font-weight:700;line-height:1.3;margin-top:18px;letter-spacing:-.02em;padding-top:18px;border-top:2px solid var(--bk)}
+.qtext .ln{display:block;white-space:nowrap}
+.help{font-size:20px;line-height:1.55;margin-top:14px;color:var(--bk60);word-break:keep-all}
+.frame{position:absolute;left:93px;top:76px;width:430px;height:430px;background:#fff;outline:2px solid var(--bk);transition:left calc(.5s*var(--spd)) ease}
+.frame svg{display:block;width:430px;height:430px}
+.frame.withEq{left:44px}
+.band{position:absolute;left:36px;right:36px;top:536px;height:190px;border-top:2px solid var(--bk);padding-top:14px;
+  display:flex;flex-direction:column;justify-content:center;gap:12px}
+.row{display:flex;align-items:center;gap:12px}
+.spacer{flex:1}
+
+/* 검사지 체크 칸 */
+.choice{width:100%;height:52px;border:2.5px solid var(--bk);border-radius:6px;display:flex;align-items:center;gap:14px;
+  padding:0 18px;font-size:21px;font-weight:700;background:var(--iv);text-align:left}
+.choice:active{background:var(--bk10)}
+.band .choice + .choice{margin-top:0}
+/* 잔상 실험: 20초 막대 */
+.timebar{height:22px;border:2.5px solid var(--bk);background:#fff;position:relative;overflow:hidden;flex:1}
+.timebar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--bk60)}
+/* 결과지 도장 */
+.stamp{animation:stampIn calc(.35s*var(--spd)) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stampIn{from{opacity:0;transform:scale(1.5) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-14deg)}}
+.rt td{border-top:2px solid var(--bk);padding:4px 4px;vertical-align:middle}
+.box{width:32px;height:32px;border:3px solid var(--bk);flex:none;position:relative;background:#fff}
+.box.x::before,.box.x::after{content:"";position:absolute;left:50%;top:50%;width:36px;height:5px;background:var(--bk);border-radius:3px}
+.box.x::before{transform:translate(-50%,-50%) rotate(45deg)}
+.box.x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.myans{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:700}
+.myans small{display:block;font-size:17px;font-weight:500;color:var(--bk60)}
+
+/* ＝ 같아 보여 */
+.eqbtn{position:absolute;width:96px;height:130px;border:3px solid var(--bk);border-radius:8px;background:var(--iv);z-index:5;padding:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .25s}
+.eqbtn:active{background:var(--bk10)}
+.eqbtn .eq{display:block;width:44px;height:30px;border-top:7px solid var(--bk);border-bottom:7px solid var(--bk);box-sizing:border-box}
+.eqbtn .eqlb{display:block;width:100%;text-align:center;font-size:16px;font-weight:700;white-space:nowrap;letter-spacing:-.02em}
+.eqbtn.sel{outline:5px dashed var(--or);outline-offset:5px}
+.eqbtn.off{opacity:0;pointer-events:none}
+.hit rect.z{cursor:pointer}
+
+/* 슬라이더 (공용) */
+.sl{position:relative;height:84px;margin:0 32px;touch-action:none;cursor:pointer;flex:1}
+.sl .track{position:absolute;left:0;right:0;top:50%;height:16px;margin-top:-8px;background:var(--bk30);border-radius:8px}
+.sl .thumb{position:absolute;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:var(--bk);
+  border:6px solid var(--iv);box-shadow:0 0 0 3px var(--bk);transition:transform .1s}
+.sl.drag .thumb{transform:scale(1.08)}
+.stepbtn{width:76px;height:76px;flex:none;border:2.5px solid var(--bk);border-radius:50%;font-size:40px;font-weight:500;line-height:1;background:var(--iv)}
+.stepbtn:active{background:var(--bk10)}
+
+/* 왼쪽 쪽: 내 눈 vs 실제 */
+.cmp{opacity:0;transform:translateY(10px);transition:all .5s;margin-top:20px}
+.cmp.show{opacity:1;transform:none}
+.cmp .two{display:flex;border-top:2px solid var(--bk)}
+.cmp .two > div{flex:1;padding:12px 14px 14px 0}
+.cmp .two > div + div{border-left:1px solid var(--bk);padding-left:16px}
+.cmp .k{font-size:17px;font-weight:700;color:var(--bk60)}
+.cmp .v{font-size:20px;font-weight:700;margin-top:4px;line-height:1.35;word-break:keep-all}
+.cmp .v.or{color:var(--or)}
+.note{font-size:17px;line-height:1.6;color:var(--bk60);word-break:keep-all}
+.note b{color:var(--bk)}
+.cmp .ed{border-top:1px solid var(--bk);border-bottom:2px solid var(--bk);padding:10px 0}
+
+/* 원리 카드 (잡지 부록 카드) — 왼쪽 쪽 아래 */
+.pcard{position:absolute;left:40px;right:40px;bottom:52px;height:172px;background:var(--iv);border:3px solid var(--bk);
+  display:flex;opacity:0;transform:translateY(24px);transition:all calc(.55s*var(--spd)) cubic-bezier(.2,.8,.2,1)}
+.pcard:not(.show){pointer-events:none}   /* 숨은 카드가 아래 버튼을 가리지 않게 */
+.pcard.show{opacity:1;transform:none}
+.pcard .tab{width:140px;background:var(--or);color:var(--iv);padding:18px;display:flex;flex-direction:column;justify-content:center}
+.pcard .tab .a{font-size:17px;font-weight:700;line-height:1.3}
+.pcard .tab .b{font-family:var(--serif);font-size:34px;font-weight:900;line-height:1.1;margin-top:4px}
+.pcard .body{flex:1;padding:14px 20px;display:flex;flex-direction:column;justify-content:center}
+.pcard .body .t{font-family:var(--serif);font-size:26px;font-weight:900}
+.pcard .body .l{font-size:20px;font-weight:500;margin-top:4px;word-break:keep-all;line-height:1.4}
+.pcard .body .d{font-size:17px;color:var(--bk60);margin-top:6px;word-break:keep-all}
+
+/* 참가 신청 칸 */
+.idrow{display:flex;gap:16px}
+.idrow > div{flex:1}
+.idrow label,.flab{display:block;font-size:18px;font-weight:700;color:var(--bk60);margin-bottom:6px}
+.fld{width:100%;height:64px;font-size:30px;font-family:var(--sans);font-weight:700;border:none;border-bottom:4px solid var(--bk);background:#fff;padding:0 14px;outline:none;color:var(--bk);text-align:center;border-radius:0}
+#nm.fld{text-align:left}
+
+/* 부 정리: 점선 잇기 */
+.th,.lb{cursor:pointer;z-index:3}
+.lb{border:2.5px solid var(--bk);border-radius:6px;background:var(--iv);font-size:19px;line-height:1.3;font-weight:700;text-align:left;padding:0 16px;word-break:keep-all}
+.th.pick{outline:5px solid var(--or) !important}
+.lb.pick{background:var(--or10);border-color:var(--or)}
+.lb.ok{border-color:var(--or);color:var(--or)}
+.th.ok{outline-color:var(--or) !important}
+.lb.no{animation:no .4s}
+@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--bk);z-index:3}
+.hcard{border-top:2px solid var(--bk);padding:10px 0 12px;animation:enter .5s ease both}
+
+/* 책장 넘기기 */
+.leaf{position:absolute;left:640px;top:16px;width:616px;height:768px;transform-origin:0 50%;transform-style:preserve-3d;z-index:40;
+  transition:transform calc(.9s*var(--spd)) cubic-bezier(.45,.05,.3,1)}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.leaf .face > *{left:0 !important;top:0 !important}
+.leaf .back{transform:rotateY(180deg)}
+.leaf .shade{position:absolute;inset:0;background:var(--bk);opacity:0;pointer-events:none;transition:opacity calc(.45s*var(--spd)) ease}
+.turnBase{position:absolute;inset:0;z-index:30;pointer-events:none}
+.blocker{position:absolute;inset:0;z-index:60}
+
+/* 다음 부 받는 중: 책장이 천천히 넘어감 */
+.wleaf{position:absolute;left:640px;top:16px;width:616px;height:768px;background:var(--iv);transform-origin:0 50%;z-index:5;
+  animation:wflip calc(3.4s*var(--spd)) ease-in-out infinite;padding:120px 56px 0}
+.wleaf i{display:block;height:12px;background:var(--bk10);margin-bottom:22px}
+@keyframes wflip{
+  0%{transform:perspective(2600px) rotateY(0);opacity:1}
+  50%{transform:perspective(2600px) rotateY(-180deg);opacity:1}
+  64%{transform:perspective(2600px) rotateY(-180deg);opacity:0}
+  65%{transform:perspective(2600px) rotateY(0);opacity:0}
+  100%{transform:perspective(2600px) rotateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.wleaf{animation:none}}
+
+/* ---------- 오프닝: 어깨 너머로 잡지 보기 ---------- */
+.intro{background:var(--bk10)}
+.intro .mag{position:absolute;left:640px;top:16px;width:616px;height:768px;transform-origin:0 0;z-index:10;
+  transform-style:preserve-3d;box-shadow:14px 18px 0 rgba(20,19,23,.25);
+  transition:transform calc(1s*var(--spd)) cubic-bezier(.5,0,.25,1), box-shadow .6s}
+.intro .mag .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--iv)}
+.intro .mag .back{transform:rotateY(180deg)}
+.intro .mag .back > *{left:0 !important;top:0 !important}
+.intro .mag .under{position:absolute;inset:0;background:var(--bk10);padding:620px 40px 0}
+.intro .mag .under .ul{height:12px;background:var(--bk30);margin:0 0 16px auto;width:30%}
+.intro .mag .front.curled{clip-path:polygon(0 0,100% 0,100% calc(100% - 120px),calc(100% - 120px) 100%,0 100%)}
+.intro .mag .flap{position:absolute;right:0;bottom:0;width:120px;height:120px;z-index:4;filter:drop-shadow(-6px -6px 7px rgba(20,19,23,.35))}
+.intro .mag .flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(135deg,var(--bk10) 0%,#F3EBDD 78%)}
+.intro .mag .corner{position:absolute;right:0;bottom:0;width:220px;height:220px;z-index:6;background:transparent}
+.intro .fade{transition:opacity calc(.6s*var(--spd)) ease, transform calc(.8s*var(--spd)) ease}
+.intro.opening .fade{opacity:0}
+.intro.opening .sinkL{transform:translate(-80px,260px)}
+.intro.opening .sinkR{transform:translate(80px,260px)}
+.introText{position:absolute;left:818px;top:58px;width:430px;z-index:12}
+.hint{position:absolute;z-index:12;background:var(--iv);outline:2.5px solid var(--bk);padding:8px 14px;font-size:20px;font-weight:900;white-space:nowrap;
+  animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}}
+#glasses{transform-box:fill-box;transform-origin:0% 50%}
+.glint #glasses{animation:lift calc(1s*var(--spd)) ease}
+@keyframes lift{0%{transform:none}25%{transform:translateY(-9px) rotate(-4deg)}60%{transform:translateY(-9px) rotate(-4deg)}100%{transform:none}}
+#star{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0)}
+.glint #star{animation:star calc(1s*var(--spd)) ease}
+@keyframes star{0%,20%{transform:scale(0) rotate(0)}45%{transform:scale(1.25) rotate(45deg)}75%,100%{transform:scale(0) rotate(90deg)}}
+
+/* 오른쪽 쪽 위 톱니바퀴 → 비밀번호 → 화면 바로 가기 메뉴 */
+.rhead{display:flex;align-items:center}
+.rhead .gear{position:relative;width:16px;height:16px;margin-left:6px;padding:0;color:var(--bk60);display:flex}
+.rhead .gear::after{content:"";position:absolute;inset:-14px}   /* 누르는 범위는 넉넉하게 */
+.rhead .gear:active{color:var(--bk)}
+/* 꽝! 맞다 / 아니지롱 도장 */
+.bang{position:absolute;z-index:8;pointer-events:none;transform:translate(-50%,-50%) scale(1);
+  transition:left calc(.55s*var(--spd)) ease, top calc(.55s*var(--spd)) ease, transform calc(.55s*var(--spd)) ease, opacity .4s}
+.bang.docked{transform:translate(-50%,-50%) scale(.42)}
+.bang .in{border:6px solid var(--or);box-shadow:inset 0 0 0 4px var(--iv),inset 0 0 0 7px var(--or);background:rgba(230,216,195,.95);
+  color:var(--or);text-align:center;padding:16px 34px 18px;white-space:nowrap;transform:rotate(-10deg);
+  animation:bangIn calc(.32s*var(--spd)) cubic-bezier(.3,1.6,.5,1) both}
+.bang .big{font-family:var(--serif);font-weight:900;font-size:86px;line-height:1;letter-spacing:-.03em}
+.bang .sub{font-size:23px;font-weight:900;margin-top:8px;color:var(--bk)}
+@keyframes bangIn{from{opacity:0;transform:rotate(-10deg) scale(1.9)}to{opacity:1;transform:rotate(-10deg) scale(1)}}
+.frame.jolt{animation:jolt .3s ease}
+@keyframes jolt{30%{transform:translateY(6px)}65%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.bang .in,.frame.jolt{animation:none}}
+/* 확인 퀴즈 · 마지막 미션 */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qgrid .choice{height:62px;font-size:18px;padding:0 12px;gap:10px;line-height:1.25;word-break:keep-all}
+.qgrid .choice.dis{opacity:.35;pointer-events:none}
+.qgrid .choice.okc{border-color:var(--or);color:var(--or)}
+.segb{flex:1;height:56px;border:2.5px solid var(--bk);border-radius:6px;font-size:17px;font-weight:700;background:var(--iv);word-break:keep-all;line-height:1.2}
+.segb.on{background:var(--bk);color:var(--iv)}
+.shake{animation:no .4s}
+#pwWrap{position:fixed;inset:0;z-index:95;display:none;align-items:flex-start;justify-content:center;background:rgba(20,19,23,.35)}
+#pwWrap.open{display:flex}
+#pwBox{margin-top:12vh;background:#fff;border:2px solid var(--bk);border-radius:8px;padding:16px 20px;width:220px}
+#pwBox label{display:block;font-size:15px;font-weight:700;margin-bottom:8px}
+#pwBox input{width:100%;height:48px;font-size:26px;letter-spacing:.4em;text-align:center;border:2px solid var(--bk);border-radius:4px;outline:none;font-family:var(--sans)}
+#pwBox.no{animation:no .4s}
+
+/* 화면 바로 가기 메뉴 (표지 톱니바퀴 + 비밀번호로 열림) */
+#testPanel{position:fixed;right:10px;top:10px;z-index:90;width:310px;background:#fff;border:2px solid var(--bk);border-radius:8px;
+  padding:14px 16px;font-size:15px;display:none;box-shadow:0 8px 24px rgba(0,0,0,.25);max-height:calc(100vh - 20px);overflow:auto}
+#testPanel.open{display:block}
+#testPanel h4{font-size:13px;color:var(--bk60);margin:12px 0 6px;letter-spacing:.04em}
+#testPanel h4:first-child{margin-top:0}
+#testPanel .seg{display:flex;gap:6px;flex-wrap:wrap}
+#testPanel .seg button{border:1.5px solid var(--bk);border-radius:5px;padding:7px 10px;font-size:14px;font-weight:700;background:#fff}
+#testPanel .seg button.on{background:var(--bk);color:#fff}
+#testPanel .jump{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#testPanel .jump button{border:1.5px solid var(--bk30);border-radius:5px;padding:7px 6px;font-size:13.5px;text-align:left;background:var(--iv)}
+#testPanel p{font-size:12.5px;color:var(--bk60);line-height:1.5;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="stage"><div id="boot">잡지를 펼치는 중…</div></div>
+
+<div id="testPanel">
+  <h4>교사용 메뉴</h4>
+  <div class="seg"><button id="tpClose">닫기</button><button id="fsBtn">전체 화면</button></div>
+  <h4>확인 연출 · 책장 속도</h4>
+  <div class="seg" id="segSpd"><button data-v="1.6">느리게</button><button data-v="1">보통</button><button data-v="0.55">빠르게</button></div>
+  <h4>화면 바로 가기</h4>
+  <div class="jump" id="jump"></div>
+  <p>이름·답·측정값은 이 화면에만 있고, 새로고침하면 사라집니다. 이름표 구간(6% · 16%)은 임시입니다.</p>
+</div>
+<div id="pwWrap"><div id="pwBox"><label for="pw">비밀번호</label><input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div></div>
+
+<noscript><p style="color:#fff;padding:40px;font-size:22px">이 게임은 자바스크립트가 켜져 있어야 해요.</p></noscript>
+
+<script>
+/* ===== 단계마다 여기만 고치면 됩니다 =====
+   version     : 파일을 새로 올릴 때마다 숫자를 바꾸면 학생 태블릿이 옛 파일을 쓰지 않아요.
+   readyParts  : 올려 둔 부 번호. 1~3부 + 4(확인 퀴즈·마지막 미션·결과지). 특별호는 5.
+   openingImage: images/opening.webp 를 올린 뒤 true 로 바꾸면 오프닝 그림이 이미지로 바뀌어요. */
+window.SVL_CONFIG = { version:'4.6', readyParts:[1,2,3,4], openingImage:false };
+(function(){ var s = document.createElement('script'); s.src = 'js/engine.js?v=' + window.SVL_CONFIG.version; document.body.appendChild(s); })();
+</script>
+<!-- GoatCounter: 페이지 방문 · QR 입장 (사이트 공통. 학생 이름·점수는 보내지 않음) -->
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://joyhanju.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>/* QR로 들어온 학생 수 세기: 같은 기기는 새로고침해도 한 번만 */
+(function(){if(!/[?&]qr(=|&|$)/.test(location.search))return;var k='gc-qr:'+location.pathname;try{if(sessionStorage.getItem(k))return;}catch(e){}
+var n=0,iv=setInterval(function(){var g=window.goatcounter;if(g&&g.count){clearInterval(iv);g.count({path:'QR 입장/'+document.title,title:document.title,event:true});try{sessionStorage.setItem(k,'1');}catch(e){}}else if(++n>60)clearInterval(iv);},250);})();
+</script>
+</body>
+</html>
