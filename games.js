@@ -639,6 +639,33 @@ window.GAMES = [
     ]
   },
   {
+    id: "meaningful-still-life",
+    group: "paint",
+    sort: "0001-06",
+    badge: "업로드 예정",
+    title: "나의 물건 정물화",
+    subtitle: "나에게 의미 있는 물건을 모아 구도를 고민하고 오일 파스텔로 그리는 정물화",
+    images: [
+      ["img/still-life-title.jpg", ""],
+      ["img/still-life-works1.jpg", "학생 작품 예시"],
+      ["img/still-life-works2.jpg", "학생 작품 예시"]
+    ],
+    // 목록 카드에 마우스를 올리면 차례로 넘어가는 장면
+    slides: [
+      "img/still-life-works1.jpg",
+      "img/still-life-works2.jpg"
+    ],
+    offline: ["오일 파스텔로 하는 손 수업", "수업 PPT와 활동지는 정리해서 곧 올릴 예정이에요."],
+    color: "#3E5BA9",
+    summary: "나에게 의미 있는 물건을 직접 가져와 정물화로 그리는 수업이에요. 첫 시간에는 모둠별로 각자 가져온 물건을 소개하며 서로를 알아 가요. 길쭉한 것, 납작한 것, 부피가 있는 것, 작은 것처럼 크기와 높이가 다른 물건을 모아 여러 구도로 스케치하고 정물화 구도를 연습한 뒤, 가장 보기 좋은 배치를 골라 오일 파스텔로 그려요. 새 학년 3월 첫 수업으로 좋아요. 수업 자료는 곧 올릴 예정이에요.",
+    facts: [
+      ["대상", "중학생"],
+      ["추천 시기", "3월 첫 수업"],
+      ["진행 방식", "개인"],
+      ["준비물", "오일 파스텔"]
+    ]
+  },
+  {
     id: "wire-drawing",
     group: "korean",
     sort: "0001-05",
