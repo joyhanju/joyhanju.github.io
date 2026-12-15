@@ -512,7 +512,7 @@ ul.tips li{margin-bottom:6px}
   // 베스트 수업: 방문 통계(GoatCounter) 순위대로 자료 id를 적어요. 맨 앞이 1위예요.
   // '전체' 첫 화면 맨 위와 '베스트' 탭에 나오고, 누르면 원래 그 수업 안내 페이지로 가요. 순위가 바뀌면 순서만 바꾸세요.
   var BEST = ['lost-masterpiece','color-alchemist','korea-treasure-trip','white-box-project'];
-  var BEST_HINT = '선생님들이 가장 많이 찾으신 수업이에요. 누르면 수업 안내와 자료 받기로 가요.';
+  var BEST_HINT = '베스트는 방문 통계로 정해요. 선생님들이 수업 안내를 가장 많이 열어 보고, 자료를 많이 내려받고, 게임을 직접 열어 실제 수업에 쓰신 순서예요. 누르면 수업 안내와 자료 받기로 가요.';
   function bestList(){ return BEST.map(function(id){ for(var j=0;j<games.length;j++) if(games[j].id===id) return games[j]; return null; }).filter(Boolean); }
   function bestHtml(list, withHead){
     return '<div class="dsec best">'+(withHead?head('베스트 수업', list.length, true, 'best'):'')
@@ -586,6 +586,8 @@ ul.tips li{margin-bottom:6px}
         if(view.k && view.k!==c[0]) return;
         var list = games.filter(function(g){ return kindOf(g)===c[0] && match(g); });
         if(!list.length) return; any = true;
+        // 실기 수업은 하위 메뉴 순서(박스 프로젝트 → 드로잉 → 회화·콜라주 → AI 활용)대로 보여요
+        if(c[0]==='hand') list = list.map(function(g,n){return [g,n];}).sort(function(a,b){ return subsOf('hand').map(function(s){return s[0];}).indexOf(subOf(a[0]))-subsOf('hand').map(function(s){return s[0];}).indexOf(subOf(b[0])) || a[1]-b[1]; }).map(function(x){return x[0];});
         html += '<div class="dsec">'+(view.k?'':head(c[1], list.length, true, c[0]))+'<div class="dgrid">'+idx(list)+'</div></div>';
       });
     }

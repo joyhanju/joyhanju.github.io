@@ -1044,7 +1044,7 @@ window.GAMES = [
   },
   {
     id: "white-box-project",
-    sort: "2026-11-5",
+    sort: "2026-07-8",
     badge: "12월 전용 수업",
     badgeLeft: true,
     title: "화이트박스 프로젝트",
