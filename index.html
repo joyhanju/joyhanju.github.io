@@ -201,6 +201,14 @@ ul.tips li{margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){.new{animation:none}}
 .new.badge{background:linear-gradient(135deg,#C2453B,#2F7D5B);box-shadow:0 3px 12px rgba(47,125,91,.4);letter-spacing:0}
 .new.left{right:auto;left:10px;font-size:14px;padding:2px 10px}
+/* 베스트 수업: 사진 왼쪽 아래 순위 표시 */
+.rank{position:absolute;left:10px;bottom:10px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:3px 12px 3px 8px;border-radius:999px;background:#fff;border:2px solid #C9A227;color:#6B4E00;font-family:"Jua","Noto Sans KR",sans-serif;font-size:18px;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
+.rank i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#E3B21B;color:#fff;font-family:"Noto Sans KR",sans-serif;font-size:14px;font-weight:900}
+.rank.r2{border-color:#9AA4AE;color:#3E4852}.rank.r2 i{background:#9AA4AE}
+.rank.r3{border-color:#B9784A;color:#5C3416}.rank.r3 i{background:#B9784A}
+.rank.r4{border-color:var(--line);color:var(--title)}.rank.r4 i{background:var(--accent)}
+.dsec.best .dhead .dot{display:none}
+.dsec.best .dhead::before{content:"🏆";margin-right:8px}
 /* 목록: 위쪽 탭 + 묶음별 카드 그리드 */
 .dtop{position:sticky;top:0;z-index:5;background:#fff;margin:0 0 6px;border-bottom:2px dashed var(--line)}
 .dbar{display:flex;align-items:flex-end;gap:12px}
@@ -236,8 +244,10 @@ ul.tips li{margin-bottom:6px}
 .dside .dgrid{grid-template-columns:repeat(auto-fill,290px)}
 .dside .dhead{flex-wrap:nowrap;white-space:nowrap}
 @media (max-width:640px){.dside .dsec{width:100%}.dside .dgrid{grid-template-columns:1fr}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dempty{padding:30px 0;text-align:center;color:var(--mute)}
 @media (max-width:1100px){.dtabs button{font-size:20px;padding:10px 10px}.dsrch{flex-basis:190px;min-width:130px}}
+@media (max-width:640px){.rank{left:5px;bottom:5px;font-size:12px;padding:1px 7px 1px 4px;gap:2px}.rank i{width:16px;height:16px;font-size:10px}}
 @media (max-width:640px){.dtop{display:flex;flex-direction:column}.dbar{display:contents}.dtabs{order:1;flex:none}.dsub{order:2}.dsrch{order:3;flex:none;width:100%;margin:6px 0 12px}.dsub .sm button{font-size:15px;padding:4px 8px}.dtabs button{font-size:19px;padding:8px 10px}.dgrid{grid-template-columns:1fr}}
 /* 휴대폰: 옆으로 밀지 않아도 탭과 자료가 한눈에 보이게 */
 @media (max-width:640px){
@@ -434,21 +444,24 @@ ul.tips li{margin-bottom:6px}
       +'<a class="back" href="#">'+ICO.back+'목록으로</a>';
   }
   // 목록 카드: 사진 1장(세부 페이지에서는 전부), 제목, 한 줄 설명, 세부 페이지 버튼
-  function card(g,i){
+  // rank가 있으면 베스트 수업 카드: 사진 왼쪽 아래에 순위를 붙이고, 같은 화면의 원래 카드와 id가 겹치지 않게 해요
+  function card(g,i,rank){
+    var tid = (rank?'b':'t')+i, bt = rank?' data-best="'+i+'"':'';
+    var RK = rank?'<span class="rank r'+rank+'"><i>'+rank+'</i>위</span>':'';
     // 업로드 예정 자료는 목록 카드 사진만 흐리게(투명도 70%) 보여요. 수업 안내 페이지 사진은 그대로예요.
-    return '<article class="game compact'+(/예정/.test(g.badge||'')?' upcoming':'')+'" style="--gc:'+esc(g.color||'')+'" aria-labelledby="t'+i+'">'
-      +'<a class="shots" href="#/'+esc(g.id)+'" tabindex="-1" aria-hidden="true">'+(g.images||[]).slice(0,1).map(function(m){
+    return '<article class="game compact'+(/예정/.test(g.badge||'')?' upcoming':'')+'" style="--gc:'+esc(g.color||'')+'" aria-labelledby="'+tid+'">'
+      +'<a class="shots" href="#/'+esc(g.id)+'"'+bt+' tabindex="-1" aria-hidden="true">'+(g.images||[]).slice(0,1).map(function(m){
         var sl=g.slides||[];
-        if(!sl.length) return '<figure class="shot"><div class="pic"><img src="'+esc(m[0])+'" alt="" loading="lazy">'+NEWB(g)+'</div></figure>';
+        if(!sl.length) return '<figure class="shot"><div class="pic"><img src="'+esc(m[0])+'" alt="" loading="lazy">'+NEWB(g)+RK+'</div></figure>';
         return '<figure class="shot"><div class="pic flip"><img src="'+esc(m[0])+'" alt="" loading="lazy">'
           +sl.map(function(u){return '<img data-src="'+esc(u)+'" alt="">';}).join('')
-          +'<span class="dots"><i class="on"></i>'+sl.map(function(){return '<i></i>';}).join('')+'</span>'+NEWB(g)+'</div></figure>';
+          +'<span class="dots"><i class="on"></i>'+sl.map(function(){return '<i></i>';}).join('')+'</span>'+NEWB(g)+RK+'</div></figure>';
       }).join('')+'</a>'
       +'<div class="cbody">'
-        +'<h3 class="gt" id="t'+i+'"><span class="tt">'+esc(g.title)+'</span>'
+        +'<h3 class="gt" id="'+tid+'"><span class="tt">'+(rank?'<span class="sr-only">베스트 '+rank+'위 </span>':'')+esc(g.title)+'</span>'
           +(relLabel(g.release)?'<span class="rel">'+esc(relLabel(g.release)+(g.url||g.offline?'':' 예정'))+'</span>':'')+'</h3>'
         +'<div class="gs">'+esc(g.subtitle)+'</div>'
-        +'<a class="btn main" href="#/'+esc(g.id)+'">'+ICO.doc+'수업 안내 및 자료 받기</a>'
+        +'<a class="btn main" href="#/'+esc(g.id)+'"'+bt+'>'+ICO.doc+'수업 안내 및 자료 받기</a>'
       +'</div>'
     +'</article>';
   }
@@ -475,12 +488,21 @@ ul.tips li{margin-bottom:6px}
   };
   // 위쪽 탭 이름 옆에 작은 NEW를 붙일 탭 id (예: 'ask' = 감상·토의 수업). 빼려면 목록에서 지우세요.
   var TAB_NEW = ['ask'];
+  // 베스트 수업: 방문 통계(GoatCounter) 순위대로 자료 id를 적어요. 맨 앞이 1위예요.
+  // '전체' 첫 화면 맨 위와 '베스트' 탭에 나오고, 누르면 원래 그 수업 안내 페이지로 가요. 순위가 바뀌면 순서만 바꾸세요.
+  var BEST = ['lost-masterpiece','color-alchemist','korea-treasure-trip','white-box-project'];
+  var BEST_HINT = '선생님들이 가장 많이 찾으신 수업이에요. 누르면 수업 안내와 자료 받기로 가요.';
+  function bestList(){ return BEST.map(function(id){ for(var j=0;j<games.length;j++) if(games[j].id===id) return games[j]; return null; }).filter(Boolean); }
+  function bestHtml(list, withHead){
+    return '<div class="dsec best">'+(withHead?head('베스트 수업', list.length, true, 'best'):'')
+      +'<div class="dgrid">'+list.map(function(g){ return card(g, games.indexOf(g), BEST.indexOf(g.id)+1); }).join('')+'</div></div>';
+  }
   function kindOf(g){ return g.type==='question'?'ask':(g.type==='self'||g.type==='festival')?'self':g.offline?'hand':'play'; }
   function subOf(g){ return kindOf(g)==='hand' ? (g.group||'box') : g.type==='festival'?'fest':'trans'; }
   // 실기 수업은 자료가 아직 없는 하위 메뉴도 보여요(눌렀을 때 '준비 중' 안내). 다른 탭은 자료가 있는 하위 메뉴만 보여요.
   function subsOf(k){ return (SUBS[k]||[]).filter(function(s){ return k==='hand' || games.some(function(g){ return kindOf(g)===k && subOf(g)===s[0]; }); }); }
   function subInfo(k,id){ var l=SUBS[k]||[]; for(var j=0;j<l.length;j++) if(l[j][0]===id) return l[j]; return ['','',''];}
-  function catName(k){ for(var j=0;j<CATS.length;j++) if(CATS[j][0]===k) return CATS[j]; return ['','전체','모든 자료를 네 묶음으로 보여 드려요.']; }
+  function catName(k){ for(var j=0;j<CATS.length;j++) if(CATS[j][0]===k) return CATS[j]; return ['','전체','베스트 수업과 모든 자료를 묶음별로 보여 드려요.']; }
   var view = {k:'', sub:'', q:''};
   var mq = window.matchMedia('(min-width:1240px)');
   var listScroll = 0;
@@ -491,8 +513,8 @@ ul.tips li{margin-bottom:6px}
       +(more?'<button type="button" class="dmore" '+(dk?'data-dk="'+dk+'"':'data-sub="'+ds+'"')+'>이것만 보기</button>':'')+'</h3>';
   }
   function drawTabs(){
-    document.getElementById('dtabs').innerHTML = [['','전체']].concat(CATS).map(function(c){
-      var n = games.filter(function(g){ return !c[0] || kindOf(g)===c[0]; }).length;
+    document.getElementById('dtabs').innerHTML = [['','전체'],['best','베스트']].concat(CATS).map(function(c){
+      var n = c[0]==='best' ? bestList().length : games.filter(function(g){ return !c[0] || kindOf(g)===c[0]; }).length;
       return '<button type="button" data-dk="'+c[0]+'" aria-pressed="'+(view.k===c[0])+'">'+c[1]+'<small>'+n+'</small>'+(TAB_NEW.indexOf(c[0])>=0?'<span class="tnew" aria-label="새 자료">NEW</span>':'')+'</button>';
     }).join('');
     var sub = document.getElementById('dsub');
@@ -517,8 +539,11 @@ ul.tips li{margin-bottom:6px}
   window.addEventListener('resize', placeSub);
   function drawBody(){
     var html = '', any = false, q = view.q.trim();
-    var hint = q ? '‘'+esc(q)+'’ 검색 결과예요.' : esc(view.sub ? subInfo(view.k, view.sub)[2] : catName(view.k)[2]);
-    if(view.k && subsOf(view.k).length > 1){
+    var hint = q ? '‘'+esc(q)+'’ 검색 결과예요.' : view.k==='best' ? BEST_HINT : esc(view.sub ? subInfo(view.k, view.sub)[2] : catName(view.k)[2]);
+    if(view.k==='best'){
+      var bl = bestList().filter(match);
+      if(bl.length){ any = true; html += bestHtml(bl, false); }
+    } else if(view.k && subsOf(view.k).length > 1){
       subsOf(view.k).forEach(function(s){
         if(view.sub && view.sub!==s[0]) return;
         var list = games.filter(function(g){ return kindOf(g)===view.k && subOf(g)===s[0] && match(g); });
@@ -529,6 +554,8 @@ ul.tips li{margin-bottom:6px}
       if(!view.sub) html = '<div class="dside">'+html+'</div>';
     } else {
       // '전체' 첫 화면: 새로 업데이트한 자료(NEW)가 있는 묶음을 맨 위로 (탭 순서는 그대로)
+      // '전체' 첫 화면 맨 위에는 베스트 수업 (검색할 때는 같은 카드가 두 번 나오지 않게 빼요)
+      if(!view.k && !q && bestList().length){ any = true; html += bestHtml(bestList(), true); }
       var order = CATS.slice();
       if(!view.k) order.sort(function(a,b){
         var na = games.some(function(g){ return (g.isNew||g.badge) && kindOf(g)===a[0]; }), nb = games.some(function(g){ return (g.isNew||g.badge) && kindOf(g)===b[0]; });
@@ -618,6 +645,7 @@ ul.tips li{margin-bottom:6px}
   var box=document.getElementById('qr'), cur='', curG=null, lastFocus=null;
   /* 방문 통계(GoatCounter): 수업 안내 화면의 버튼을 누르면 '클릭/게임 이름 - 버튼 이름'으로 기록 */
   function countClick(g,n){try{var t=g.title+' - '+n;if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'클릭/'+t,title:t,event:true});}catch(x){}}
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-best]');if(a)countClick(games[+a.getAttribute('data-best')],'베스트에서 열기');});
   document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(a)countClick(games[+a.getAttribute('data-go')],'게임 시작');});
   function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on');},2200);}
   function openQR(g){
