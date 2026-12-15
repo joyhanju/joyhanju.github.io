@@ -639,6 +639,32 @@ window.GAMES = [
     ]
   },
   {
+    id: "wire-drawing",
+    group: "korean",
+    sort: "0001-05",
+    badge: "업로드 예정",
+    title: "와이어 드로잉",
+    subtitle: "한 선으로 그리는 컨투어 드로잉을 연습하고, 그 선을 철사로 세워 나무판 위에 올리기",
+    images: [
+      ["img/wire-drawing-title.jpg", ""],
+      ["img/wire-drawing-works1.jpg", "학생 작품 예시 · 기타, 연필을 쥔 손, 진짜 신발 끈을 엮은 운동화"],
+      ["img/wire-drawing-works2.jpg", "학생 작품 예시 · 독수리, 진짜 나뭇가지를 함께 붙인 새"]
+    ],
+    // 목록 카드에 마우스를 올리면 차례로 넘어가는 장면
+    slides: [
+      "img/wire-drawing-works1.jpg",
+      "img/wire-drawing-works2.jpg"
+    ],
+    offline: ["철사로 하는 손 수업", "수업 PPT와 활동지는 정리해서 곧 올릴 예정이에요."],
+    color: "#C8501E",
+    summary: "연필을 종이에서 떼지 않고 대상의 윤곽을 한 선으로 따라 그리는 컨투어 드로잉을 먼저 연습해요. 그다음 그 선을 철사로 구부리고 감아 나무판 위에 2~3mm 띄워 붙이면, 종이 위의 드로잉이 그림자를 드리우는 입체 드로잉이 돼요. 신발 끈이나 나뭇가지처럼 진짜 재료를 함께 엮어도 좋아요. 수업 자료는 곧 올릴 예정이에요.",
+    facts: [
+      ["대상", "중학생"],
+      ["진행 방식", "개인"],
+      ["준비물", "철사 · 나무판"]
+    ]
+  },
+  {
     id: "acrylic-self-portrait",
     group: "paint",
     sort: "0001-04",
