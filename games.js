@@ -639,6 +639,33 @@ window.GAMES = [
     ]
   },
   {
+    id: "money-design",
+    group: "paint",
+    sort: "0001-07",
+    badge: "업로드 예정",
+    title: "가치를 담은 지폐 디자인",
+    subtitle: "여러 나라 지폐를 탐색하고, 내가 가장 중요하게 여기는 가치를 담아 아크릴로 그리는 십만 원권 지폐",
+    images: [
+      ["img/money-design-title.jpg", ""],
+      ["img/money-design-works1.jpg", "학생 작품 예시 · 앞면과 뒷면"],
+      ["img/money-design-works2.jpg", "학생 작품 예시 · 앞면과 뒷면"],
+      ["img/money-design-writing.jpg", "학생 글쓰기 예시 · 인물을 고른 까닭과 함께 그린 상징"]
+    ],
+    // 목록 카드에 마우스를 올리면 차례로 넘어가는 장면
+    slides: [
+      "img/money-design-works1.jpg",
+      "img/money-design-works2.jpg"
+    ],
+    offline: ["아크릴 물감으로 하는 손 수업", "수업 PPT와 활동지는 정리해서 곧 올릴 예정이에요."],
+    color: "#2E7D5A",
+    summary: "여러 나라의 지폐를 살펴보며 지폐마다 그 나라의 어떤 인물, 문화, 자연을 담았는지 탐색해요. 그다음 내가 가장 중요하다고 생각하는 가치를 정하고, 그 가치를 보여 주는 인물이나 문화유산과 상징을 골라 십만 원권 지폐의 앞면과 뒷면을 아크릴로 디자인해요. 그림을 그리기 전에 왜 이 인물을 골랐는지, 함께 그린 물건과 장면에는 어떤 뜻이 있는지 활동지에 글로 정리해요. 2026 생각을 쓰는 교실 예산을 지원받아 글쓰기 수업과 함께 운영했어요. 수업 자료는 곧 올릴 예정이에요.",
+    facts: [
+      ["대상", "중학생"],
+      ["진행 방식", "개인"],
+      ["준비물", "아크릴 물감 · 지폐 활동지"]
+    ]
+  },
+  {
     id: "meaningful-still-life",
     group: "paint",
     sort: "0001-06",
