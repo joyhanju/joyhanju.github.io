@@ -38,11 +38,24 @@ h1,h2,h3,.jua{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;letter
 .deco.oct{left:6px;top:14px;width:64px;height:64px}
 
 /* 이용 안내 */
-.notice{position:relative;display:flex;gap:16px;align-items:flex-start;margin:0 0 30px;padding:20px 24px;border-radius:18px;background:var(--warm);border:2px solid var(--warm-line);overflow:hidden}
+.notice{position:relative;display:flex;gap:14px;align-items:flex-start;margin:0 0 24px;padding:4px 18px 4px 20px;border-radius:18px;background:var(--warm);border:2px solid var(--warm-line);overflow:hidden}
 .notice::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-100%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
-.notice .spark{flex:none;width:40px;height:40px;color:#E0A21B;animation:twinkle 1.8s ease-in-out infinite}
-.notice h2{margin:0 0 4px;font-size:24px;background:linear-gradient(90deg,#B5651D,#E0A21B,#2353A8,#E0A21B,#B5651D);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
-.notice p{margin:0;font-size:17px;word-break:keep-all}
+.notice .spark{flex:none;width:32px;height:32px;margin-top:10px;color:#E0A21B;animation:twinkle 1.8s ease-in-out infinite}
+.notice h2{margin:0;font-size:24px;background:linear-gradient(90deg,#B5651D,#E0A21B,#2353A8,#E0A21B,#B5651D);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+.notice p{margin:0;padding:0 0 14px;font-size:17px;word-break:keep-all}
+/* 이용 안내: 제목줄만 보이고, 눌러서 펼치고 접어요 */
+.notice .nd{position:relative;z-index:1;flex:1;min-width:0}
+.notice summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:52px;padding:4px 0;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.notice summary::-webkit-details-marker{display:none}
+.notice summary:focus-visible{outline:4px solid var(--warm-line);outline-offset:2px;border-radius:10px}
+.notice .nmust{padding:2px 12px;border-radius:8px;background:#E0414F;color:#fff;font-size:16px;font-weight:700;line-height:1.5;word-break:keep-all}
+.notice .ntog{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:6px 6px 6px 12px;border-radius:999px;font-size:16px;font-weight:700;color:var(--title)}
+.notice .ntog svg{width:22px;height:22px;transition:transform .2s}
+.notice .nd[open] .ntog svg{transform:rotate(180deg)}
+.notice .ntog .t-close,.notice .nd[open] .ntog .t-open{display:none}
+.notice .nd[open] .ntog .t-close{display:inline}
+@media (prefers-reduced-motion:reduce){.notice .ntog svg{transition:none}}
+@media (max-width:480px){.notice{padding:2px 12px 2px 14px;gap:10px}.notice summary{flex-wrap:nowrap;gap:8px}.notice h2{font-size:22px;white-space:nowrap}.notice .nmust{padding:2px 9px;font-size:14px;white-space:nowrap}.notice .ntog{padding:6px 2px}.notice .ntog .t-open,.notice .nd[open] .ntog .t-close{display:none}.notice .spark{width:28px;height:28px}}
 .notice .cc{display:inline-block;margin-left:4px;padding:0 8px;border-radius:6px;background:#fff;border:1px solid var(--warm-line);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
 @keyframes shine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 @keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.8) rotate(20deg);opacity:.6}}
@@ -195,18 +208,20 @@ ul.tips li{margin-bottom:6px}
 .pic.flip .dots i.on{background:var(--gc,var(--title))}
 @media (prefers-reduced-motion:reduce){.pic.flip img{transition:none}}
 .shot .pic{position:relative}
-.game.upcoming .pic img{opacity:.3}
+.game.upcoming .pic::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(234,243,249,.7);pointer-events:none}
+.game.upcoming .pic .dots{z-index:2}
 .new{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;padding:3px 14px;pointer-events:none;border-radius:999px;background:linear-gradient(135deg,#ff4d6d,#ffb703);color:#fff;font-family:"Noto Sans KR",sans-serif;font-size:19px;font-weight:900;letter-spacing:.06em;line-height:1.5;box-shadow:0 3px 12px rgba(255,77,109,.45);animation:blink 1.2s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.new{animation:none}}
 .new.badge{background:linear-gradient(135deg,#C2453B,#2F7D5B);box-shadow:0 3px 12px rgba(47,125,91,.4);letter-spacing:0}
 .new.left{right:auto;left:10px;font-size:14px;padding:2px 10px}
 /* 베스트 수업: 사진 왼쪽 아래 순위 표시 */
-.rank{position:absolute;left:10px;bottom:10px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:3px 12px 3px 8px;border-radius:999px;background:#fff;border:2px solid #C9A227;color:#6B4E00;font-family:"Jua","Noto Sans KR",sans-serif;font-size:18px;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
-.rank i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#E3B21B;color:#fff;font-family:"Noto Sans KR",sans-serif;font-size:14px;font-weight:900}
-.rank.r2{border-color:#9AA4AE;color:#3E4852}.rank.r2 i{background:#9AA4AE}
-.rank.r3{border-color:#B9784A;color:#5C3416}.rank.r3 i{background:#B9784A}
-.rank.r4{border-color:var(--line);color:var(--title)}.rank.r4 i{background:var(--accent)}
+.rank{position:absolute;left:10px;bottom:10px;z-index:3;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#E3B21B;border:3px solid #fff;color:#3F2E00;font-family:"Jua","Noto Sans KR",sans-serif;font-size:30px;line-height:1;box-shadow:0 3px 0 rgba(0,0,0,.25);transform:rotate(-6deg);pointer-events:none;animation:rankpop .45s cubic-bezier(.3,1.6,.5,1) both}
+.rank.r2{background:#B9C1C9;color:#28313A}
+.rank.r3{background:#C98558;color:#3A1D08}
+.rank.r4{background:var(--accent);color:var(--ink)}
+@keyframes rankpop{from{transform:rotate(-6deg) scale(.3);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.rank{animation:none}}
 .dsec.best .dhead .dot{display:none}
 /* 베스트 탭: 빨간 둥근 사각형 + 흰 글씨 (눌렀을 때는 더 진한 빨강 + 아래 테두리) */
 .dtabs button[data-dk="best"]{align-self:center;margin:0 6px;padding:6px 16px;border-radius:12px;background:#E0414F;color:#fff;border-bottom:0;box-shadow:0 3px 0 #A82633}
@@ -253,7 +268,7 @@ ul.tips li{margin-bottom:6px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dempty{padding:30px 0;text-align:center;color:var(--mute)}
 @media (max-width:1100px){.dtabs button{font-size:20px;padding:10px 10px}.dsrch{flex-basis:190px;min-width:130px}}
-@media (max-width:640px){.rank{left:5px;bottom:5px;font-size:12px;padding:1px 7px 1px 4px;gap:2px}.rank i{width:16px;height:16px;font-size:10px}}
+@media (max-width:640px){.rank{left:6px;bottom:6px;width:38px;height:38px;border-width:2px;font-size:24px}}
 @media (max-width:640px){.dtop{display:flex;flex-direction:column}.dbar{display:contents}.dtabs{order:1;flex:none}.dsub{order:2}.dsrch{order:3;flex:none;width:100%;margin:6px 0 12px}.dsub .sm button{font-size:15px;padding:4px 8px}.dtabs button{font-size:19px;padding:8px 10px}.dgrid{grid-template-columns:1fr}}
 /* 휴대폰: 옆으로 밀지 않아도 탭과 자료가 한눈에 보이게 */
 @media (max-width:640px){
@@ -329,10 +344,10 @@ ul.tips li{margin-bottom:6px}
 
   <aside class="notice" aria-labelledby="noticeTitle">
     <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/><path fill="currentColor" d="M20 16l.9 2.1L23 19l-2.1.9L20 22l-.9-2.1L17 19l2.1-.9z" opacity=".7"/></svg>
-    <div>
-      <h2 id="noticeTitle">이용 안내</h2>
+    <details class="nd">
+      <summary><h2 id="noticeTitle">이용 안내</h2><span class="nmust">꼭 확인해 주세요</span><span class="ntog" aria-hidden="true"><span class="t-open">펼치기</span><span class="t-close">접기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <p>모든 게임과 수업 자료는 직접 만들었어요. 수업에는 자유롭게 쓰시고 고쳐 쓰셔도 좋아요. 다른 곳에 공유하실 때는 출처(joyhanju.github.io)를 밝혀 주시고, 판매·유료 강의·유료 플랫폼 업로드 같은 상업적 용도로는 사용하지 말아 주세요. <a class="cc" href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko" target="_blank" rel="noopener license">CC BY-NC 4.0</a></p>
-    </div>
+    </details>
   </aside>
 
   <section aria-labelledby="gamesTitle">
@@ -453,8 +468,8 @@ ul.tips li{margin-bottom:6px}
   // rank가 있으면 베스트 수업 카드: 사진 왼쪽 아래에 순위를 붙이고, 같은 화면의 원래 카드와 id가 겹치지 않게 해요
   function card(g,i,rank){
     var tid = (rank?'b':'t')+i, bt = rank?' data-best="'+i+'"':'';
-    var RK = rank?'<span class="rank r'+rank+'"><i>'+rank+'</i>위</span>':'';
-    // 업로드 예정 자료는 목록 카드 사진만 흐리게(투명도 70%) 보여요. 수업 안내 페이지 사진은 그대로예요.
+    var RK = rank?'<span class="rank r'+rank+'" aria-hidden="true">'+rank+'</span>':'';
+    // 업로드 예정 자료는 목록 카드 사진 위에 옅은 막을 덮어 흐리게 보여요(사진 겹침 방지). 수업 안내 페이지 사진은 그대로예요.
     return '<article class="game compact'+(/예정/.test(g.badge||'')?' upcoming':'')+'" style="--gc:'+esc(g.color||'')+'" aria-labelledby="'+tid+'">'
       +'<a class="shots" href="#/'+esc(g.id)+'"'+bt+' tabindex="-1" aria-hidden="true">'+(g.images||[]).slice(0,1).map(function(m){
         var sl=g.slides||[];
@@ -471,10 +486,10 @@ ul.tips li{margin-bottom:6px}
       +'</div>'
     +'</article>';
   }
-  // 목록: 위쪽 탭(전체 · 게임 활용 수업 · 실기 수업 · 자기주도 게임 · 감상·토의 수업) + 묶음별 카드 그리드
+  // 목록: 위쪽 탭(전체 · 베스트 · 실기 수업 · 게임 활용 수업 · 자기주도 게임 · 감상·토의 수업) + 묶음별 카드 그리드
   var CATS = [
-    ['play','게임 활용 수업','수업 중에 교구로 띄워 함께 하는 게임이에요. 선생님이 진행해요.'],
     ['hand','실기 수업','손으로 그리고 만드는 수업이에요.'],
+    ['play','게임 활용 수업','수업 중에 교구로 띄워 함께 하는 게임이에요. 선생님이 진행해요.'],
     ['self','자기주도 게임','설명 없이 학생이 혼자 풀 수 있는 게임이에요.'],
     ['ask','감상·토의 수업','물음표 시리즈 · 작품을 깊이 보고 질문하며 이야기 나누는 수업이에요.']
   ];
