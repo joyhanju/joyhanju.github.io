@@ -646,14 +646,14 @@ window.GAMES = [
     title: "와이어 드로잉",
     subtitle: "한 선으로 그리는 컨투어 드로잉을 연습하고, 그 선을 철사로 세워 나무판 위에 올리기",
     images: [
-      ["img/wire-drawing-title.jpg", ""],
-      ["img/wire-drawing-works1.jpg?v=2", "학생 작품 예시 · 기타, 진짜 신발 끈을 엮은 운동화"],
-      ["img/wire-drawing-works2.jpg?v=2", "학생 작품 예시 · 연필을 쥔 손, 진짜 나뭇가지를 함께 붙인 새"]
+      ["img/wire-drawing-title.jpg?v=2", ""],
+      ["img/wire-drawing-works1.jpg?v=3", "학생 작품 예시 · 기타, 진짜 신발 끈을 엮은 운동화"],
+      ["img/wire-drawing-works2.jpg?v=3", "학생 작품 예시 · 연필을 쥔 손, 진짜 나뭇가지를 함께 붙인 새"]
     ],
     // 목록 카드에 마우스를 올리면 차례로 넘어가는 장면
     slides: [
-      "img/wire-drawing-works1.jpg?v=2",
-      "img/wire-drawing-works2.jpg?v=2"
+      "img/wire-drawing-works1.jpg?v=3",
+      "img/wire-drawing-works2.jpg?v=3"
     ],
     offline: ["철사로 하는 손 수업", "수업 PPT와 활동지는 정리해서 곧 올릴 예정이에요."],
     color: "#C8501E",
