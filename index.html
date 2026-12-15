@@ -208,6 +208,12 @@ ul.tips li{margin-bottom:6px}
 .rank.r3{border-color:#B9784A;color:#5C3416}.rank.r3 i{background:#B9784A}
 .rank.r4{border-color:var(--line);color:var(--title)}.rank.r4 i{background:var(--accent)}
 .dsec.best .dhead .dot{display:none}
+/* 베스트 탭: 빨간 둥근 사각형 + 흰 글씨 (눌렀을 때는 더 진한 빨강 + 아래 테두리) */
+.dtabs button[data-dk="best"]{align-self:center;margin:0 6px;padding:6px 16px;border-radius:12px;background:#E0414F;color:#fff;border-bottom:0;box-shadow:0 3px 0 #A82633}
+.dtabs button[data-dk="best"] small{color:#fff;opacity:.9}
+.dtabs button[data-dk="best"]:hover{background:#C9303E;color:#fff}
+.dtabs button[data-dk="best"][aria-pressed="true"]{background:#B8202F;color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px #B8202F}
+@media (max-width:640px){.dtabs button[data-dk="best"]{margin:0;padding:6px 11px;border:1.5px solid #E0414F;border-radius:10px;box-shadow:none}.dtabs button[data-dk="best"][aria-pressed="true"]{background:#B8202F;border-color:#B8202F;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #B8202F}}
 .dsec.best .dhead::before{content:"🏆";margin-right:8px}
 /* 목록: 위쪽 탭 + 묶음별 카드 그리드 */
 .dtop{position:sticky;top:0;z-index:5;background:#fff;margin:0 0 6px;border-bottom:2px dashed var(--line)}
