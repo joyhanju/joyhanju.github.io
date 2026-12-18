@@ -221,7 +221,8 @@ main{max-width:1100px;margin:0 auto;padding:16px 12px 110px}
 /* ── 새 답이 들어올 때 움직임 ── */
 .cloud span{padding:0 8px;border-radius:10px}
 /* 새 답: 가운데서 크게 "짠" → 제자리로 "슝" → 통통 */
-.cloud span.new,.note.new{position:relative;z-index:5;opacity:0;animation:fly 1.35s cubic-bezier(.3,.7,.25,1) both}
+.cloud span.new,.note.new{position:relative;z-index:5;animation:fly 1.35s cubic-bezier(.3,.7,.25,1) both}
+@media (prefers-reduced-motion:reduce){.new,.popin,.nudge,.slide.enter{opacity:1!important;transform:none!important}}
 .cloud span.new{animation:fly 1.35s cubic-bezier(.3,.7,.25,1) both,hl 3.4s ease-out both}
 @keyframes fly{
   0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}
@@ -572,7 +573,7 @@ function tally(list) {
 }
 
 const PAGE_NAMES = ["1 좋았던 점", "2 아쉬웠던 점", "3 2027 목표와 다짐", "4 감사의 마음", "5·6 선호·불호 메뉴"];
-let page = 0, lastPage = -1, pageCounts = [0, 0, 0, 0, 0], openNow = "0";
+let lastSig = "", page = 0, lastPage = -1, pageCounts = [0, 0, 0, 0, 0], openNow = "0";
 try { page = Math.min(4, Math.max(0, Number(sessionStorage.getItem("yearReview_page")) || 0)); } catch (e) {}
 function showPage(n) {
   const from = page;
@@ -601,6 +602,7 @@ addEventListener("keydown", e => {
 /* 새로 들어온 답을 하나씩 리듬 있게: 칸 가운데서 크게 나타났다가 제자리로 날아감 */
 function animateNew() {
   const vis = document.querySelector("#slides .slide:not([hidden])");
+  const nNew = vis ? vis.querySelectorAll(".new").length : 0, gap = nNew > 1 ? Math.min(0.55, 4 / nNew) : 0;
   let k = 0;
   document.querySelectorAll("#slides .new").forEach(el => {
     if (!vis || !vis.contains(el)) { el.classList.replace("new", "popin"); return; }
@@ -609,7 +611,7 @@ function animateNew() {
     const dy = br.top + Math.min(br.height, innerHeight - br.top) / 2 - (er.top + er.height / 2);
     const s = Math.max(1.2, Math.min(2.4, br.width * .8 / er.width, br.height * .5 / er.height));
     el.style.setProperty("--dx", dx + "px"); el.style.setProperty("--dy", dy + "px"); el.style.setProperty("--s", s.toFixed(2));
-    const t = k * 0.55;   // 여러 개가 들어오면 0.55초 간격으로 슝, 슝
+    const t = k * gap;   // 여러 개가 들어오면 차례로 슝, 슝 (많으면 간격을 좁혀 4초 안에 끝)
     el.style.animationDelay = el.matches(".cloud span") ? `${t}s, ${t + 0.9}s` : `${t}s`;
     k++;
   });
@@ -617,7 +619,7 @@ function animateNew() {
   // 먼저 있던 답들은 새 답이 내려앉을 때마다 살짝 움찔하며 자리를 내줌
   const others = vis.querySelectorAll(".cloud span:not(.new), .note:not(.new)");
   for (let i = 0; i < k; i++) setTimeout(() => others.forEach(o => {
-    o.classList.remove("nudge"); void o.offsetWidth; o.classList.add("nudge"); }), (i * 0.55 + 1.0) * 1000);
+    o.classList.remove("nudge"); void o.offsetWidth; o.classList.add("nudge"); }), (i * gap + 1.0) * 1000);
 }
 function growBars() {
   const bars = document.querySelectorAll("#slides .lbl i[data-w]");
@@ -653,7 +655,8 @@ async function loadBoard() {
         if (d.open === undefined) { alertOld(); drawBoard(tally(Array.isArray(d) ? d : d.list || [])); return; }
         if (!ctrlBusy) { openNow = String(d.open); drawCtrl(); }
         $("bnote").style.color = ""; $("bnote").style.fontSize = "";
-        drawBoard(tally(Array.isArray(d) ? d : d.list || []));
+        const list = Array.isArray(d) ? d : d.list || [], sig = JSON.stringify(list);
+        if (sig !== lastSig) { lastSig = sig; drawBoard(tally(list)); }   // 바뀐 게 없으면 다시 그리지 않음 (움직임이 끊기지 않게)
         $("bnote").textContent = "6초마다 자동으로 새로 고쳐져요 · " + new Date().toLocaleTimeString("ko-KR"); }
   catch (e) { $("bnote").textContent = "결과를 불러오지 못했어요. 잠시 후 다시 시도할게요."; }
 }
@@ -698,7 +701,7 @@ $("rGo").onclick = async () => {
     const r = await fetch(API, {method: "POST", headers: {"Content-Type": "text/plain"},
       body: JSON.stringify({action: "reset", pin: $("rPin").value})});
     const d = await r.json();
-    if (d.ok) { seen.clear(); openNow = "0"; drawCtrl(); $("rDlg").hidden = true; loadBoard(); }
+    if (d.ok) { seen.clear(); lastSig = ""; openNow = "0"; drawCtrl(); $("rDlg").hidden = true; loadBoard(); }
     else $("rMsg").textContent = d.error === "locked" ? "여러 번 틀려서 10분 동안 잠겼어요."
       : d.error === "off" ? "Code.gs에 초기화 번호가 아직 없어요." : "번호가 맞지 않아요.";
   } catch (e) { $("rMsg").textContent = "연결이 안 됐어요. 다시 눌러 주세요."; }
