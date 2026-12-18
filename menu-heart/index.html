@@ -220,12 +220,22 @@ main{max-width:1100px;margin:0 auto;padding:16px 12px 110px}
 .qrbox{border:0}
 /* ── 새 답이 들어올 때 움직임 ── */
 .cloud span{padding:0 8px;border-radius:10px}
-.new{animation:pop .8s cubic-bezier(.2,1.5,.4,1) both}
-.cloud span.new{animation:pop .8s cubic-bezier(.2,1.5,.4,1) both,hl 3.2s ease-out .3s both}
-.note.new{animation:drop .9s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes pop{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
-@keyframes hl{0%{background:#fff0a0}100%{background:transparent}}
-@keyframes drop{0%{opacity:0;transform:translateY(-70px) scale(.8)}100%{opacity:1;transform:none}}
+/* 새 답: 가운데서 크게 "짠" → 제자리로 "슝" → 통통 */
+.cloud span.new,.note.new{position:relative;z-index:5;opacity:0;animation:fly 1.35s cubic-bezier(.3,.7,.25,1) both}
+.cloud span.new{animation:fly 1.35s cubic-bezier(.3,.7,.25,1) both,hl 3.4s ease-out both}
+@keyframes fly{
+  0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}
+  18%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(var(--s))}
+  38%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(calc(var(--s) * .92))}
+  72%{opacity:1;transform:translate(0,0) scale(.86)}
+  86%{transform:scale(1.12)}
+  100%{opacity:1;transform:none}}
+@keyframes hl{0%,30%{background:#fff0a0}100%{background:transparent}}
+.popin{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:none}}
+.nudge{animation:nudge .45s ease-out both}
+@keyframes nudge{45%{transform:scale(.92)}100%{transform:none}}
+.lbl i{transition:width .9s cubic-bezier(.34,1.56,.64,1)}
 .bump{animation:bump .7s ease-out}
 .slide.enter{animation:slideIn .4s ease-out}
 .slide.enter.back{animation-name:slideBack}
@@ -523,7 +533,7 @@ function cloud(i, S, texts) {
   const base = items.length > 40 ? 22 : items.length > 20 ? 28 : 36;
   const body = items.length ? items.map(([t, c], j) => {
     const h = hash(t), size = Math.round(base + (c - 1) / max * 30 + (h % 3) * 4), rot = ((h >> 3) % 5) - 2;
-    return `<span class="${isNew(S.key + t)}" style="font-size:${size}px;color:${COLORS[h % COLORS.length]};rotate:${rot}deg;animation-delay:${(j % 12) * 40}ms">${esc(t)}${c > 1 ? ` <small>×${c}</small>` : ""}</span>`;
+    return `<span class="${isNew(S.key + t)}" style="font-size:${size}px;color:${COLORS[h % COLORS.length]};rotate:${rot}deg">${esc(t)}${c > 1 ? ` <small>×${c}</small>` : ""}</span>`;
   }).join("") : '<p class="none">아직 적어 준 문장이 없어요</p>';
   return `<section class="panel">${head(i, S.color, S.title)}<div class="cloud"><div class="cin">${body}</div></div></section>`;
 }
@@ -531,16 +541,17 @@ function cloud(i, S, texts) {
 function notes(i, S, list) {
   const body = list.length ? list.map(({to, msg}, j) => {
     const h = hash(to + msg), rot = ((h >> 2) % 5) - 2;
-    return `<div class="note ${isNew("t" + to + msg)}" style="--n:${NOTE[h % NOTE.length]};rotate:${rot * .6}deg;animation-delay:${(j % 12) * 40}ms">
+    return `<div class="note ${isNew("t" + to + msg)}" style="--n:${NOTE[h % NOTE.length]};rotate:${rot * .6}deg">
       ${to ? `<div class="to">To. ${esc(to)}</div>` : ""}${esc(msg)}<div class="fr">— 마음을 담아</div></div>`;
   }).join("") : '<p class="none">아직 도착한 쪽지가 없어요</p>';
   return `<section class="panel wide">${head(i, S.color, "고마운 분께 전하는 마음")}<div class="notes">${body}</div></section>`;
 }
 
+const prevBar = {};
 function bars(i, S, title, color, rows) {
   const max = Math.max(1, ...rows.map(r => r.c));
   const body = rows.length ? rows.map((r, j) => `<div class="row"><span class="rk">${j + 1}</span>
-      <span class="lbl" style="--c:${color}"><i style="width:${Math.round(r.c / max * 100)}%"></i><b>${esc(r.name)}</b></span>
+      <span class="lbl" style="--c:${color}"><i style="width:${prevBar[S.key + r.name] || 0}%" data-w="${Math.round(r.c / max * 100)}" data-k="${esc(S.key + r.name)}"></i><b>${esc(r.name)}</b></span>
       <span class="v">${r.c}</span></div>`).join("")
     : '<p class="none">아직 응답이 없어요</p>';
   return `<section class="panel">${head(i, S.color, title)}${body}</section>`;
@@ -587,6 +598,33 @@ addEventListener("keydown", e => {
   if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); showPage(page - 1); }
 });
 
+/* 새로 들어온 답을 하나씩 리듬 있게: 칸 가운데서 크게 나타났다가 제자리로 날아감 */
+function animateNew() {
+  const vis = document.querySelector("#slides .slide:not([hidden])");
+  let k = 0;
+  document.querySelectorAll("#slides .new").forEach(el => {
+    if (!vis || !vis.contains(el)) { el.classList.replace("new", "popin"); return; }
+    const box = el.closest(".cloud,.notes"), br = box.getBoundingClientRect(), er = el.getBoundingClientRect();
+    const dx = br.left + br.width / 2 - (er.left + er.width / 2);
+    const dy = br.top + Math.min(br.height, innerHeight - br.top) / 2 - (er.top + er.height / 2);
+    const s = Math.max(1.2, Math.min(2.4, br.width * .8 / er.width, br.height * .5 / er.height));
+    el.style.setProperty("--dx", dx + "px"); el.style.setProperty("--dy", dy + "px"); el.style.setProperty("--s", s.toFixed(2));
+    const t = k * 0.55;   // 여러 개가 들어오면 0.55초 간격으로 슝, 슝
+    el.style.animationDelay = el.matches(".cloud span") ? `${t}s, ${t + 0.9}s` : `${t}s`;
+    k++;
+  });
+  if (!k || !vis) return;
+  // 먼저 있던 답들은 새 답이 내려앉을 때마다 살짝 움찔하며 자리를 내줌
+  const others = vis.querySelectorAll(".cloud span:not(.new), .note:not(.new)");
+  for (let i = 0; i < k; i++) setTimeout(() => others.forEach(o => {
+    o.classList.remove("nudge"); void o.offsetWidth; o.classList.add("nudge"); }), (i * 0.55 + 1.0) * 1000);
+}
+function growBars() {
+  const bars = document.querySelectorAll("#slides .lbl i[data-w]");
+  requestAnimationFrame(() => requestAnimationFrame(() => bars.forEach(i => {
+    i.style.width = i.dataset.w + "%"; prevBar[i.dataset.k] = +i.dataset.w; })));
+}
+
 function drawBoard(d) {
   pageCounts = [d.good.length, d.regret.length, d.goal.length, d.thanks.length, d.menuN];
   const top = key => MENU.map(([n, name]) => ({name, c: d[key][n] || 0}))
@@ -604,6 +642,7 @@ function drawBoard(d) {
     `<div class="slide ${i === 4 ? "two" : ""}" ${i === page ? "" : "hidden"}>${html}</div>`).join("");
   document.querySelectorAll("#slides .slide").forEach((s, i) =>
     s.querySelectorAll(".cloud,.notes").forEach((e, j) => { if (keep[i] && keep[i][j]) e.scrollTop = keep[i][j]; }));
+  animateNew(); growBars();
   showPage(page);
   firstDraw = false;
 }
