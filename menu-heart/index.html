@@ -266,11 +266,18 @@ const clean = s => String(s || "").replace(/\s+/g, " ").trim();
 const QS = {good: [0], regret: [1], goal: [2], thanks: [3], menu: [4, 5]};   // 질문 묶음 → STEPS 번호
 const QLABEL = {good: "1번", regret: "2번", goal: "3번", thanks: "4번", menu: "5·6번"};
 const FIELD = {good: "good", regret: "regret", goal: "goal", thanks: "thanks"};
-const STATE_KEY = "yearReview_state_v6", MENU_KEY = "yearReview_menu_v6";
+const STATE_KEY = "yearReview_state_v6", MENU_KEY = "yearReview_menu_v6", PROG_KEY = "yearReview_prog_v6";
+const MAX_PER_Q = 2;   // 한 질문에 한 기기가 보낼 수 있는 개수 (메뉴는 1번)
 const POLL_MS = 4000;
 const freshDraft = () => ({good: "", regret: "", goal: "", to: "", thanks: "", like: {}, no: {}});
 let open = null, round = 0, sub = 0, view = "intro", movedFrom = null;
-let draft = freshDraft(), sentN = {good: 0, regret: 0, goal: 0, thanks: 0};
+let draft = freshDraft(), sentN = {good: 0, regret: 0, goal: 0, thanks: 0}, doneQ = {};
+function loadProg() {   // 새로고침해도 이 질문에 몇 개 냈는지 기억 (회차가 바뀌면 처음부터)
+  const s = ls.get(PROG_KEY, null);
+  if (s && s.round === round) { sentN = Object.assign({good: 0, regret: 0, goal: 0, thanks: 0}, s.sentN); doneQ = s.doneQ || {}; }
+  else { sentN = {good: 0, regret: 0, goal: 0, thanks: 0}; doneQ = {}; }
+}
+const saveProg = () => ls.set(PROG_KEY, {round, sentN, doneQ});
 
 const hasDraft = q => q === "menu" ? Object.keys(draft.like).length + Object.keys(draft.no).length > 0
   : clean(draft[FIELD[q]]) !== "";
@@ -281,7 +288,7 @@ function clearDraft(q) {
 const menuDone = () => round > 0 && ls.get(MENU_KEY, 0) === round;
 function baseView() {
   if (!QS[open]) return "wait";
-  if (open === "menu" && menuDone()) return "sent";
+  if (open === "menu" ? menuDone() : (doneQ[open] || sentN[open] >= MAX_PER_Q)) return "next";
   sub = 0; return "q";
 }
 
@@ -317,14 +324,25 @@ function render() {
     return;
   }
 
-  if (view === "sent") {
+  if (view === "sent") {   // 1개 보낸 뒤: 하나 더 쓰거나 '다음'
     const S = STEPS[QS[open][0]];
     setHead(S.color, S.soft, `지금 질문 · ${QLABEL[open]}`, "보냈어요!", "누구인지 표시되지 않고 답변만 전자칠판에 떠요.", QS[open]);
+    $("body").innerHTML = `<div class="card"><div class="check">✓</div><h2>${sentN[open]}개 보냈어요</h2>
+      <p>${MAX_PER_Q - sentN[open]}개 더 쓸 수 있어요.<br>다 쓰셨으면 '다음'을 눌러 주세요.</p>
+      <div class="cbtns"><button class="ghost" id="more">${open === "thanks" ? "감사 메시지 하나 더" : "한 문장 더 쓰기"}</button><button id="done">다음 →</button></div></div>`;
+    return;
+  }
+
+  if (view === "next") {   // 이 질문을 마침: 다음 질문 대기
+    const S = STEPS[QS[open][0]];
+    setHead(S.color, S.soft, `지금 질문 · ${QLABEL[open]}`, "잘 받았어요!", "다음 질문이 열리면 화면이 저절로 바뀌어요.", QS[open]);
+    const what = open === "menu" ? "메뉴 선택을 보냈어요" : `${QLABEL[open]} 질문에 ${sentN[open]}개 보냈어요`;
+    const back = open !== "menu" && sentN[open] < MAX_PER_Q
+      ? `<div class="cbtns"><button class="ghost" id="more">돌아가서 더 쓰기</button></div>` : "";
     $("body").innerHTML = open === "menu"
-      ? `<div class="card"><div class="check">✓</div><h2>메뉴 선택을 보냈어요</h2><p>전자칠판에서 함께 봐요.<br>다음 질문이 열리면 화면이 저절로 바뀌어요.</p></div>`
-      : `<div class="card"><div class="check">✓</div><h2>이 질문에 ${sentN[open]}개 보냈어요</h2>
-         <p>더 쓰고 싶으면 아래 버튼을 눌러 주세요.<br>다음 질문이 열리면 화면이 저절로 바뀌어요.</p>
-         <div class="cbtns"><button id="more">${open === "thanks" ? "감사 메시지 더 보내기" : "한 문장 더 쓰기"}</button></div></div>`;
+      ? `<div class="card"><div class="check">✓</div><h2>모든 질문이 끝났어요</h2><p>참여해 주셔서 고맙습니다.<br>결과는 전자칠판에서 함께 봐요.</p></div>`
+      : `<div class="card"><div class="check">✓</div><h2>${what}</h2>
+      <div class="pulse" style="margin-top:22px"></div><p>다음 질문을 기다려 주세요.<br>이 화면을 켜 둔 채 기다리면 돼요.</p>${back}</div>`;
     return;
   }
 
@@ -383,8 +401,9 @@ async function submit(q, btn) {
       const all = ls.get(LOCAL_KEY, []); all.push(rec); ls.set(LOCAL_KEY, all);
     }
     clearDraft(q);
-    if (q === "menu") ls.set(MENU_KEY, round); else sentN[q]++;
-    if (movedFrom) { movedFrom = null; view = baseView(); } else view = "sent";
+    if (q === "menu") ls.set(MENU_KEY, round); else { sentN[q]++; saveProg(); }
+    if (movedFrom) { movedFrom = null; view = baseView(); }
+    else view = (q === "menu" || sentN[q] >= MAX_PER_Q) ? "next" : "sent";
     render(); scrollTo(0, 0);
   } catch (e) {
     btn.disabled = false; btn.textContent = label;
@@ -400,9 +419,9 @@ async function getState() {
 function applyState(s, force) {
   const newOpen = String(s.open || "0"), newRound = s.round || 1;
   if (round && newRound !== round) {              // 전자칠판에서 초기화함
-    draft = freshDraft(); sentN = {good: 0, regret: 0, goal: 0, thanks: 0}; movedFrom = null; force = true;
+    draft = freshDraft(); movedFrom = null; force = true;
   }
-  round = newRound;
+  if (newRound !== round) { round = newRound; loadProg(); }
   if (newOpen === open && !force) return;
   const prev = open; open = newOpen;
   if (view === "intro") return;
@@ -425,7 +444,8 @@ $("body").addEventListener("click", e => {
     render(); return;
   }
   const id = e.target.id;
-  if (id === "more") { view = "q"; render(); scrollTo(0, 0); }
+  if (id === "more") { delete doneQ[open]; saveProg(); view = "q"; render(); scrollTo(0, 0); }
+  if (id === "done") { doneQ[open] = true; saveProg(); view = "next"; render(); scrollTo(0, 0); }
   if (id === "mvSend") submit(movedFrom, e.target);
   if (id === "mvSkip") { clearDraft(movedFrom); movedFrom = null; view = baseView(); render(); scrollTo(0, 0); }
 });
