@@ -268,7 +268,7 @@ const QLABEL = {good: "1번", regret: "2번", goal: "3번", thanks: "4번", menu
 const FIELD = {good: "good", regret: "regret", goal: "goal", thanks: "thanks"};
 const STATE_KEY = "yearReview_state_v6", MENU_KEY = "yearReview_menu_v6", PROG_KEY = "yearReview_prog_v6";
 const MAX_PER_Q = 2;   // 한 질문에 한 기기가 보낼 수 있는 개수 (메뉴는 1번)
-const POLL_MS = 4000;
+const POLL_MS = 4000;   // 폰마다 4~6초 사이로 흩어서 확인 (한꺼번에 몰리지 않게)
 const freshDraft = () => ({good: "", regret: "", goal: "", to: "", thanks: "", like: {}, no: {}});
 let open = null, round = 0, sub = 0, view = "intro", movedFrom = null;
 let draft = freshDraft(), sentN = {good: 0, regret: 0, goal: 0, thanks: 0}, doneQ = {};
@@ -629,7 +629,9 @@ if (location.hash === "#board") {
   setupQR(); drawCtrl();
   loadBoard(); setInterval(loadBoard, 6000);
 } else {
-  render(); poll(); setInterval(poll, POLL_MS);
+  render();
+  const loop = () => { poll(); setTimeout(loop, POLL_MS + Math.random() * 2000); };
+  setTimeout(loop, Math.random() * 1500);
 }
 addEventListener("hashchange", () => location.reload());
 }
