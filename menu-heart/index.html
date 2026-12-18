@@ -127,15 +127,15 @@ main{max-width:1100px;margin:0 auto;padding:16px 12px 110px}
 .count{font:clamp(38px,4.5vw,68px)/1 "Black Han Sans",sans-serif;color:#ff8fab}
 .count small{font:20px "Gowun Dodum",sans-serif;color:#d9c4b4;margin-left:6px}
 .stage{position:relative;padding:0 76px}
-.slide{min-height:calc(100vh - 390px);display:flex;flex-direction:column}
+.slide{min-height:calc(100vh - 400px);display:flex;flex-direction:column}
 .slide>.panel{flex:1;display:flex;flex-direction:column}
 .slide.two{flex-direction:row;gap:18px}
 .slide.two>.panel{flex:1 1 0}
 .slide .panel h2{font-size:clamp(28px,2.6vw,42px);margin-bottom:18px}
 .slide .panel h2 b{width:48px;height:48px;font-size:24px}
-.slide .cloud{flex:1;max-height:calc(100vh - 500px);overflow:auto}
+.slide .cloud{flex:1;max-height:calc(100vh - 510px);overflow:auto}
 .slide .cin{gap:18px 34px}
-.slide .notes{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;align-content:start;max-height:calc(100vh - 500px);overflow:auto;padding:8px}
+.slide .notes{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;align-content:start;max-height:calc(100vh - 510px);overflow:auto;padding:8px}
 .slide .note{font-size:24px}
 .slide .note .to{font-size:23px}
 .slide .note .fr{font-size:16px}
@@ -190,12 +190,12 @@ main{max-width:1100px;margin:0 auto;padding:16px 12px 110px}
 .dlg .msg{color:#c0172f;min-height:1.5em;margin:10px 0 0;font-size:15px}
 /* ── 밝은 결과판 ── */
 .board{background:#f5f7fb;color:#13235b}
-.btop{padding-bottom:14px;border-bottom:2px solid #e3e8f2}
-.bwhen{color:#5b6680}
-.count{color:#e0335e;display:inline-block}
-.count small{color:#5b6680}
-.qrmini,.qrmini span b{color:#13235b}
-.qrmini span{color:#5b6680}
+.btop{margin:-24px calc(-1 * clamp(16px,2.5vw,40px)) 18px;padding:18px clamp(16px,2.5vw,40px);background:#13235b;color:#fff;align-items:center}
+.bwhen{color:#c9d3ee}
+.count{color:#ff9db5;display:inline-block}
+.count small{color:#c9d3ee}
+.qrmini,.qrmini span b{color:#fff}
+.qrmini span{color:#c9d3ee}
 .qrbox{border:1.5px solid #dfe4ee}
 .qrbig{background:rgba(19,35,91,.85)}
 .panel{background:#fff;border:1.5px solid #e3e8f2;box-shadow:0 6px 18px rgba(19,35,91,.06)}
@@ -216,7 +216,8 @@ main{max-width:1100px;margin:0 auto;padding:16px 12px 110px}
 .ctrl button.on{background:#1f9d5a;border-color:#1f9d5a;color:#fff}
 .bnote{color:#8a93a8}
 .rbtn{border-color:#d5dbe7;color:#8a93a8;background:#fff}
-.board .logo-dot{box-shadow:0 0 0 2px #e3e8f2}
+.board .logo-dot{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.qrbox{border:0}
 /* ── 새 답이 들어올 때 움직임 ── */
 .cloud span{padding:0 8px;border-radius:10px}
 .new{animation:pop .8s cubic-bezier(.2,1.5,.4,1) both}
