@@ -56,6 +56,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 12px 110px}
 .foot button.ghost{background:#fff;color:var(--ac);border:1.5px solid var(--ac);flex:0 0 auto}
 .foot button:disabled{opacity:.5}
 .err{color:#c0172f;text-align:center;font-size:15px;margin:10px 0 0}
+.notice{max-width:760px;margin:0 auto 14px;background:#fff;border:2px solid var(--ac);border-radius:12px;padding:12px 16px;text-align:center;font-size:18px;font-weight:700;color:var(--ink);word-break:keep-all}
 .card{max-width:640px;margin:24px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:32px 22px;text-align:center;word-break:keep-all}
 .card h2{margin:0 0 10px;font:26px/1.3 "Black Han Sans",sans-serif;color:var(--ink)}
 .card p{margin:8px 0 0;font-size:17px;color:#5a4537}
@@ -249,6 +250,7 @@ const STEPS = [
    guide: "빼고 싶은 메뉴에 X를 눌러 주세요. 하트를 준 메뉴는 고를 수 없어요."}
 ];
 const MAXLEN = 100; // 한 문장 최대 글자 수
+const MENU_NOTICE = "신학년 준비기간 연수 메뉴 선정 기호도 조사입니다."; // 5·6번 메뉴 화면 맨 위 안내
 
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>';
 const XMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z"/><path class="xs" d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>';
@@ -334,7 +336,7 @@ function render() {
     const key = sub === 0 ? "like" : "no", mine = draft[key], other = draft[sub === 0 ? "no" : "like"];
     document.body.className = key === "no" ? "bad" : "";
     $("mine").textContent = `${key === "like" ? "고른 하트" : "뺀 메뉴"} ${Object.keys(mine).length}개`;
-    $("body").innerHTML = '<div class="grid">' + MENU.map(([n, name]) => {
+    $("body").innerHTML = `<p class="notice">${esc(MENU_NOTICE)}</p>` + '<div class="grid">' + MENU.map(([n, name]) => {
       const sel = !!mine[n], lock = !!other[n];
       return `<button class="item ${sel ? "sel" : ""}" data-n="${n}" ${lock ? "disabled" : ""} aria-pressed="${sel}">
         ${key === "no" && lock ? '<span class="tag">♥ 선호</span>' : ""}
