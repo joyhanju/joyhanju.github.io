@@ -533,7 +533,9 @@ function drawBoard(d) {
 async function loadBoard() {
   if (!API) { openNow = ls.get(STATE_KEY, {open: "0"}).open; drawCtrl(); drawBoard(tally(ls.get(LOCAL_KEY, []))); $("bnote").textContent = "연습 모드: 이 기기에서 입력한 결과만 보여요."; return; }
   try { const d = await (await fetch(API)).json();
-        if (!ctrlBusy && d.open !== undefined) { openNow = String(d.open); drawCtrl(); }
+        if (d.open === undefined) { alertOld(); drawBoard(tally(Array.isArray(d) ? d : d.list || [])); return; }
+        if (!ctrlBusy) { openNow = String(d.open); drawCtrl(); }
+        $("bnote").style.color = ""; $("bnote").style.fontSize = "";
         drawBoard(tally(Array.isArray(d) ? d : d.list || []));
         $("bnote").textContent = "6초마다 자동으로 새로 고쳐져요 · " + new Date().toLocaleTimeString("ko-KR"); }
   catch (e) { $("bnote").textContent = "결과를 불러오지 못했어요. 잠시 후 다시 시도할게요."; }
@@ -554,9 +556,14 @@ async function setOpen(q) {
   try {
     const d = await (await fetch(API, {method: "POST", headers: {"Content-Type": "text/plain"},
       body: JSON.stringify({action: "open", q})})).json();
-    if (d.ok) openNow = String(d.open); else $("bnote").textContent = "질문을 열지 못했어요. Code.gs가 최신인지 확인해 주세요.";
+    if (d.ok && d.open !== undefined) openNow = String(d.open);
+    else { alertOld(); }
   } catch (e) { $("bnote").textContent = "연결이 안 됐어요. 다시 눌러 주세요."; }
   ctrlBusy = false; drawCtrl();
+}
+function alertOld() {
+  $("bnote").textContent = "⚠ 질문을 열지 못했어요. 구글 Apps Script의 Code.gs가 아직 예전 버전이에요. 새 Code.gs를 붙여 넣고 '배포 관리 → 새 버전'으로 배포해 주세요.";
+  $("bnote").style.color = "#ffb4b4"; $("bnote").style.fontSize = "18px";
 }
 $("ctrl").addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (b && !b.disabled) setOpen(b.dataset.o); });
 
