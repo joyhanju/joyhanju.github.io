@@ -277,7 +277,7 @@ function initWorld(){
   G.ponds.forEach(pd=>{for(let k=0;k<3;k++){const a=Math.PI*(.3+k*.2),e=pondE(pd,1.13);add('water',(e.cx+Math.cos(a)*e.rx)/F,(e.cy+Math.sin(a)*e.ry)/F,1,0);G.nodes[G.nodes.length-1].pond=true;}});
   const sc=p=>({...p,x:Math.round(p.x*F),y:Math.round(p.y*F),taken:false});
   G.pickups=[{id:'axe',x:1400,y:650},{id:'shovel',x:360,y:1300},{id:'bucket',x:1130,y:520},{id:'pickaxe',x:2290,y:700}].map(sc);
-  G.ws=[{id:'board',x:700,y:840,reach:130,sz:70},{id:'papershop',x:940,y:1150,reach:130,sz:105},{id:'pulpyard',x:1260,y:1395,reach:130,sz:105},{id:'kiln',x:2780,y:1200,reach:140,sz:115}].map(p=>({...p,x:Math.round(p.x*F),y:Math.round(p.y*F)}));
+  G.ws=[{id:'board',x:700,y:840,reach:130,sz:91},{id:'papershop',x:940,y:1150,reach:130,sz:105},{id:'pulpyard',x:1260,y:1395,reach:130,sz:105},{id:'kiln',x:2780,y:1200,reach:140,sz:115}].map(p=>({...p,x:Math.round(p.x*F),y:Math.round(p.y*F)}));
   G.monster={x:Math.round(2570*F),y:Math.round(1200*F),hp:3,maxhp:3,alive:true,flash:0,shootT:2,die:0,seen:false};
   for(let x=-QW;x<=QW+200;x+=140*F){G.riverTop.push([x,rTop(x)]);G.riverBot.push([x,rBot(x)]);}
   const keep=[[BASE.x,BASE.y,260],...G.ponds.map(pd=>[pd.x,pd.y,pd.rx*1.25]),...G.ws.map(w=>[w.x,w.y,120]),...G.pickups.map(p=>[p.x,p.y,70]),...G.nodes.map(n=>[n.x,n.y,50])];
@@ -708,7 +708,7 @@ function updateProjs(dt){
 function worldTap(vx,vy){
   if(G.player.panic>0)return;const p=G.player,wx=vx+G.cam.x,wy=vy+G.cam.y;p.act=null;let best=null,bd=1e9;
   for(const pk of G.pickups)if(!pk.taken){const d=dist(wx,wy,pk.x,pk.y-24);if(d<62&&d<bd){bd=d;best={kind:'pickup',ref:pk,x:pk.x,y:pk.y,reach:56};}}
-  for(const n of G.nodes){let d;if(n.kind==='tree'){const hh=(n.readyAt<=G.t?110:20);const yy=clamp(wy,n.y-hh,n.y);d=Math.hypot((wx-n.x)*.8,wy-yy)*1;if(d<58&&d<bd){bd=d;best={kind:'node',ref:n,x:n.x,y:n.y+8,reach:78};}}else{d=dist(wx,wy,n.x,n.y-20);if(d<68&&d<bd){bd=d;best={kind:'node',ref:n,x:n.x,y:n.y+8,reach:68};}}}
+  for(const n of G.nodes){let d;if(n.kind==='tree'){const hh=(n.readyAt<=G.t?110:20);const yy=clamp(wy,n.y-hh,n.y);d=Math.hypot((wx-n.x)*.8,wy-yy)*1;if(d<58&&d<bd){bd=d;best={kind:'node',ref:n,x:n.x,y:n.y+8,reach:78};}}else{d=n.kind==='hive'?Math.min(dist(wx,wy,n.x,n.y-20),dist(wx,wy,n.x,n.y-90)*.75):dist(wx,wy,n.x,n.y-20);if(d<68&&d<bd){bd=d;best={kind:'node',ref:n,x:n.x,y:n.y+8,reach:68};}}}
   for(const c of G.critters){const d=dist(wx,wy,c.x,c.y-40);if(d<84&&d<bd){bd=d;best={kind:'critter',ref:c,x:c.x,y:c.y+34,reach:c.kind==='weasel'?70:96};}}
   {const bb=G.bees;if(bb&&bb.alive){const d=dist(wx,wy,bb.x,bb.y-50);if(d<170&&d<bd){bd=d;best={kind:'bees',ref:bb,x:bb.x,y:bb.y+30,reach:190};}}}
   for(const w of G.ws){const d=dist(wx,wy,w.x,w.y-w.sz*.5);if(d<w.sz*(gimg(w.id)&&gimg(w.id).kind==='bld'?1.5:.9)&&d<bd){bd=d;best={kind:'ws',ref:w,x:w.x,y:w.y+24,reach:w.reach};}}
@@ -1109,7 +1109,7 @@ function initS3(){
   [[-2000,-950],[-2150,-1100],[-1900,-1400],[-2300,-800],[-1600,-450]].forEach(p=>add('plant',p[0],p[1],2,0,{sp:'wheat',uses:1}));
   [[-2500,-1400],[-2650,-1250],[-2400,-1550],[-2750,-1500]].forEach(p=>add('sap',p[0],p[1],2,50,{sp:'acacia'}));
   mkPond(add,-1600,-1250,119,56);mkPond(add,-2400,-600,105,49);
-  G.ws.push(...[{id:'board',x:-420,y:-1050,reach:130,sz:70},{id:'mill',x:-820,y:-1250,reach:130,sz:100},{id:'kiln',x:-1050,y:-450,reach:140,sz:115},{id:'gluepot',x:-1400,y:-950,reach:130,sz:100},
+  G.ws.push(...[{id:'board',x:-420,y:-1050,reach:130,sz:91},{id:'mill',x:-820,y:-1250,reach:130,sz:100},{id:'kiln',x:-1050,y:-450,reach:140,sz:115},{id:'gluepot',x:-1400,y:-950,reach:130,sz:100},
     {id:'pastelshop',x:-1250,y:-1500,reach:130,sz:105},{id:'paintshop',x:-640,y:-720,reach:130,sz:105}].map(sc));
   ['mill','gluepot','pastelshop','paintshop'].forEach(id=>G.wsState[id]=blankWS(id));
   G.wsState.kiln=blankWS('kiln',{extraKind:'fuel',extra:[null,null],time:2});
@@ -1348,7 +1348,7 @@ function saveGame(){
   }catch(e){G.saveFail=true;return false;}}
 function readSave(s){try{const r=localStorage.getItem(saveKey(s));return r?JSON.parse(r):null;}catch(e){return null;}}
 function loadGame(o){
-  for(const k of SAVE_KEYS)if(o[k]!==undefined)G[k]=o[k];
+  for(const k of SAVE_KEYS)if(o[k]!==undefined)G[k]=o[k];if(G.ws)for(const w of G.ws)if(w.id==="board"&&w.sz<91)w.sz=91;
   Q.open=o.Q.slice();G.exp=Uint8Array.from(o.exp);
   G.bagPick=(G.pickups||[]).find(q=>q.id==='bag')||null;
   G.signs=(o.signs||[]).map(sp=>({x:sp.x,y:sp.y,items:sp.items.map(it=>{const pk=PK_SIGN.includes(it.id)?G.pickups.find(q=>q.id===it.id):null;return pk?{id:it.id,x:it.x,y:it.y,gone:()=>pk.taken}:{id:it.id,x:it.x,y:it.y,gone:()=>!!G.seen[it.id]};})}));
