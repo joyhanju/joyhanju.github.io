@@ -29,7 +29,7 @@ window.GAMES = [
     sort: "2026-12-9",
     isNew: true,
     title: "Mine, Make, Mark",
-    subtitle: "나무와 돌을 캐서 종이, 연필, 파스텔, 물감, 붓을 직접 만들어 보는 미술 재료 채집 게임",
+    subtitle: "미술 재료를 채집해 만드는 게임",
     images: [
       ["img/mine-make-mark-start.jpg", ""],
       ["img/mine-make-mark-game.jpg", "게임 화면 · 물통을 던져 불 도깨비를 물리치는 장면"],
