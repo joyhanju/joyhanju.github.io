@@ -73,7 +73,8 @@ function gfxDone(n){const L=gfxItems(n);for(const o of L)if(!(o.el&&o.el.complet
 function gfxProg(upTo){let a=0,b=0;for(let n=1;n<=upTo;n++)for(const o of gfxItems(n)){b++;if(o.el&&o.el.complete)a++;}return b?a/b:1;}
 /* 지금 세션에 필요한 그림을 먼저 받고, 다 받으면 뒤 세션 그림을 한 묶음씩 이어서 미리 받는다 */
 function gfxTick(){const inPlay=G&&(G.scene==='play'||G.scene==='end'),need=inPlay?Math.max(1,Math.min(4,G.session||1)):1,top=G&&G.mode==='34'?4:2;
-  if(!G.titleSeen){const T=['title_bg','title_logo','btn_lang','btn_lang_on','btn_start'];let all=true;for(const k of T){const o=GFX.img[k];if(!o)continue;if(!o.el){o.el=new Image();o.el.src=o.src;}if(!o.el.complete)all=false;}if(!all)return true;G.titleSeen=1;}
+  if(!G.titleSeen){const T=['title_bg','title_logo','btn_lang','btn_lang_on','btn_start'];let all=true;for(const kd of ['girl','boy']){const o=GFX.spr[kd]&&GFX.spr[kd].idleF;if(!o)continue;if(!o.el){o.el=new Image();o.el.src=o.src;}if(!o.el.complete)all=false;}
+  for(const k of T){const o=GFX.img[k];if(!o)continue;if(!o.el){o.el=new Image();o.el.src=o.src;}if(!o.el.complete)all=false;}if(!all)return true;G.titleSeen=1;}
   for(let n=1;n<=need;n++)gfxStart(n);
   let ok=true;for(let n=1;n<=need;n++)if(!gfxDone(n))ok=false;
   if(ok)for(let n=need+1;n<=top;n++){gfxStart(n);if(!gfxDone(n))break;}
