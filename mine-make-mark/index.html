@@ -451,7 +451,7 @@ function drawRock(n){const x=n.x,y=n.y,sd=n.id*3;const ready=n.readyAt<=G.t&&!n.
   if(ready){poly([[x-54,y],[x-46,y-40],[x-16,y-62],[x+10,y-44],[x+6,y]],C.stone,sd);poly([[x-8,y],[x+4,y-48],[x+34,y-66],[x+58,y-30],[x+52,y]],C.stoneDk,sd+3);
     poly([[x-30,y-26],[x-20,y-40],[x-8,y-30],[x-18,y-18]],gem,sd+5,{lw:2});poly([[x+18,y-24],[x+30,y-42],[x+42,y-28],[x+30,y-14]],gem,sd+6,{lw:2});}
   else{poly([[x-30,y],[x-24,y-14],[x-6,y-18],[x+6,y]],C.stone,sd);poly([[x+10,y],[x+16,y-10],[x+34,y-8],[x+38,y]],C.stoneDk,sd+3);}}
-function hintBubble(id,x,y,a){const b=Math.sin(G.t*4)*5;ctx.globalAlpha=a*(.82+.18*Math.sin(G.t*4));ell(x,y+b,34,34,C.paper,7,{lw:3.5});icon(id,x,y+b,22);poly([[x-9,y+b+33],[x+9,y+b+33],[x,y+b+46]],C.ink,9);ctx.globalAlpha=1;}
+function hintBubble(id,x,y,a){const b=Math.sin(G.t*4)*5;ctx.globalAlpha=a*(.82+.18*Math.sin(G.t*4));if(gimg('ui_btn')){poly([[x-8,y+b+34],[x+8,y+b+34],[x,y+b+47]],'#6B4A32',9);gdisc('ui_btn',x,y+b,80);}else{ell(x,y+b,34,34,C.paper,7,{lw:3.5});poly([[x-9,y+b+33],[x+9,y+b+33],[x,y+b+46]],C.ink,9);}icon(id,x,y+b,22);ctx.globalAlpha=1;}
 function drawWater(n){const x=n.x,y=n.y;if(n.dead){icon('hourglass',x,y-30,20+Math.sin(G.t*2+n.id)*0);return;}const k=(G.t*.8+n.id*.3)%1;
   ctx.strokeStyle=C.waterDk;ctx.lineWidth=3;ctx.lineCap='round';
   for(let i=0;i<3;i++){const r=(k+i/3)%1;ctx.globalAlpha=1-r;ctx.beginPath();ctx.ellipse(x,y,16+r*34,6+r*13,0,0,7);ctx.stroke();}ctx.globalAlpha=1;ell(x,y,6,3,C.paper,n.id,{stroke:false,dx:0,dy:0});}
@@ -560,7 +560,7 @@ function drawWorld(){
   for(const n of G.nodes)if(vis(n.x,n.y,120)&&!(n.kind==='clay'&&n.dead)){list.push({y:n.y,f:()=>n.kind==='tree'?(n.sp==='bamboo'?drawBamboo(n):drawTree(n)):n.kind==='clay'?drawClay(n):n.kind==='rock'?drawRock(n):n.kind==='plant'?(n.sp?drawPlant2(n):drawPlant(n)):n.kind==='sap'?drawSap(n):n.kind==='hive'?drawHive(n):drawWater(n)});}
   // 표지판은 표시하지 않는다
   {const b=G.bees;if(b&&b.alive&&vis(b.x,b.y,200))list.push({y:b.y,f:()=>drawBees(b)});}
-  for(const w of G.ws)if(vis(w.x,w.y,200))list.push({y:w.y,f:()=>{const _g=gimg(w.id),bm=(_g&&_g.kind==='bld')?BLD:1;{const pp=G.player,S2=w.sz*bm*(SZM[w.id]||1),bh=_g&&_g.kind==='bld'&&pp.y<w.y-S2*.3&&pp.y>w.y-S2*1.75&&Math.abs(pp.x-w.x)<S2*1.0;w._fa=(w._fa===undefined?1:w._fa)+((bh?.42:1)-(w._fa===undefined?1:w._fa))*.25;ctx.save();ctx.globalAlpha*=w._fa;icon(w.id,w.x,w.y-w.sz*.62,w.sz,{bs:bm*(SZM[w.id]||1)});ctx.restore();}if(w.id==='beebox')drawBeeBox(w);if((w.id==='paintshop'&&!G.paintOpen)||(w.id==='canvasshop'&&!G.canvasOpen))drawBoards(w);
+  for(const w of G.ws)if(vis(w.x,w.y,200))list.push({y:w.y,f:()=>{const _g=gimg(w.id),bm=(_g&&_g.kind==='bld')?BLD:1;{const pp=G.player,S2=w.sz*bm*(SZM[w.id]||1),bh=_g&&_g.kind==='bld'&&pp.y<w.y-S2*.3&&pp.y>w.y-S2*1.75&&Math.abs(pp.x-w.x)<S2*1.0;w._fa=(w._fa===undefined?1:w._fa)+((bh?.42:1)-(w._fa===undefined?1:w._fa))*.25;ctx.save();ctx.globalAlpha*=w._fa;icon(w.id,w.x,w.y-w.sz*.62,w.sz,{bs:bm*(SZM[w.id]||1)});ctx.restore();}if(w.id==='beebox')drawBeeBox(w);if((w.id==='paintshop'&&!G.paintOpen)||(w.id==='canvasshop'&&!G.canvasOpen)||(w.id==='kiln'&&!G.kilnOpen))drawBoards(w);
     if(w.id==='kiln'&&G.wsState.kiln&&G.wsState.kiln.busy)kilnFx(w.x,w.y-w.sz*.62,w.sz,bm*(SZM[w.id]||1),G.t);
     if(G.wsState[w.id]&&G.wsState[w.id].result&&G.wsState[w.id].result.ok&&G.panel!==G.wsState[w.id]){stamp('!',w.x,w.y-w.sz*(1.4+(bm-1)*1.5)+Math.sin(G.t*4)*4,38,.08);}
     if(w.id==='board'&&!G.cleared&&G.t<9999&&!G.board.done.A&&!G.seen.board){const b=Math.sin(G.t*3)*4;stamp('?',w.x,w.y-w.sz*(1.5+(bm-1)*1.5)+b,34,.08);}}});
@@ -1152,7 +1152,7 @@ function drawBamboo(n){const x=n.x,y=n.y,sd=n.id*7;if(gimg('p_bamboo')){gS(n.rea
   for(let i=0;i<4;i++){const bx=x-27+i*18,h=120+(i%2)*40;rect(bx-6,y-h,12,h,i%2?'#8FB25A':'#7FA24A',sd+i,{lw:2.5});for(let k=1;k<5;k++)line(bx-8,y-h*k/5,bx+8,y-h*k/5,3,'#5E8036');ell(bx+10,y-h*.8,12,5,'#9BC070',sd+i+9,{lw:2});}}
 function drawChalkMark(n){}
 /* 막힌 공방: 널빤지를 X자로 대어 놓는다 */
-function drawBoards(w){const x=w.x,y=w.y-w.sz*.62,s=w.sz*.8;ctx.save();ctx.translate(x,y);for(const r of [-.5,.5]){ctx.save();ctx.rotate(r);rect(-s,-9,2*s,18,C.wood,r*10+3,{lw:3});ell(-s+12,0,3,3,C.ink,3,{stroke:false,dx:0,dy:0});ell(s-12,0,3,3,C.ink,4,{stroke:false,dx:0,dy:0});ctx.restore();}ctx.restore();}
+function drawBoards(w){const x=w.x,y=w.y-w.sz*.62,s=w.sz*.8;ctx.save();ctx.translate(x,y);for(const r of [-.5,.5]){ctx.save();ctx.rotate(r);if(gimg('ui_bar')){const g=gimg('ui_bar'),L=2*s,H=L*g.h/g.w;ctx.fillStyle='rgba(70,50,35,.22)';ctx.beginPath();ctx.ellipse(0,0,s*.9,10,0,0,7);ctx.fill();ctx.drawImage(g.el,-L/2,-H/2,L,H);ctx.restore();continue;}rect(-s,-9,2*s,18,C.wood,r*10+3,{lw:3});ell(-s+12,0,3,3,C.ink,3,{stroke:false,dx:0,dy:0});ell(s-12,0,3,3,C.ink,4,{stroke:false,dx:0,dy:0});ctx.restore();}ctx.restore();}
 
 /* ===== 곰팡이 덩어리 (약점: 목탄, 물을 맞으면 커진다) ===== */
 function drawMold(m){
