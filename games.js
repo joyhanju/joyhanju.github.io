@@ -167,7 +167,6 @@ window.GAMES = [
     id: "lying-photo",
     type: "question",
     release: "2026-12",
-    isNew: true,
     title: "사진은 거짓말을 할까?",
     subtitle: "속지 마, 속여 봐 · 사진을 의심하는 법을 배우고, 직접 속이는 사진을 찍어 보는 사진 리터러시 수업",
     images: [
