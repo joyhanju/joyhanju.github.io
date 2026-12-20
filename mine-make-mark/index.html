@@ -519,7 +519,8 @@ function groundChunk(cx,cy,PT){const key=cx+','+cy;let c=_gc.m.get(key);if(c){_g
   _gc.m.set(key,c);if(_gc.m.size>40)_gc.m.delete(_gc.m.keys().next().value);return c;}
 function drawGroundTiled(cam,PT){const ver=G.mode+'|'+Q.open.join();if(_gc.ver!==ver){_gc.m.clear();_gc.ver=ver;}
   const x0=Math.floor((cam.x-4)/GCH),x1=Math.floor((cam.x+VW+4)/GCH),y0=Math.floor((cam.y-4)/GCH),y1=Math.floor((cam.y+VH+4)/GCH);
-  for(let cy=y0;cy<=y1;cy++)for(let cx=x0;cx<=x1;cx++)ctx.drawImage(groundChunk(cx,cy,PT),cx*GCH,cy*GCH);
+  ctx.fillStyle='#E4D8B8';ctx.fillRect(cam.x-4,cam.y-4,VW+8,VH+8);
+  for(let cy=y0;cy<=y1;cy++)for(let cx=x0;cx<=x1;cx++)ctx.drawImage(groundChunk(cx,cy,PT),cx*GCH,cy*GCH,GCH+2,GCH+2);
   /* 걷는 방향 앞쪽 조각을 한 프레임에 하나씩 미리 만들어 둔다 */
   const px=G.player.x,py=G.player.y,ax=Math.floor(px/GCH)+Math.sign(G.player.tx!==undefined?G.player.tx-px:0),ay=Math.floor(py/GCH)+Math.sign(G.player.ty!==undefined?G.player.ty-py:0);
   const nk=(G.gpre=((G.gpre||0)+1)%9),dx=nk%3-1,dy=Math.floor(nk/3)-1;groundChunk(Math.floor(px/GCH)+dx,Math.floor(py/GCH)+dy,PT);}
