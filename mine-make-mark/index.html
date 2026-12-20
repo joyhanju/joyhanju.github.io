@@ -1866,7 +1866,8 @@ function drawSummary(){
       icon(id,cx+g.cw/2,cy+24,Math.min(18,g.cw*.2));nameBlock(cx+g.cw/2,cy+ch-27,id,{big:ko?15:12,maxW:g.cw-8});});
     x+=w+gap+8;});
 }
-function gcDone(){if(gcDone.d)return;gcDone.d=1;try{const k='gc-done:'+location.pathname;try{if(sessionStorage.getItem(k))return;}catch(e){}let n=0;const iv=setInterval(()=>{const g=window.goatcounter;if(g&&g.count){clearInterval(iv);g.count({path:'완료/'+document.title,title:document.title,event:true});try{sessionStorage.setItem(k,'1');}catch(e){}}else if(++n>60)clearInterval(iv);},250);}catch(e){}}
+function gcOnce(pre){gcOnce.d=gcOnce.d||{};if(gcOnce.d[pre])return;gcOnce.d[pre]=1;try{const k='gc-'+pre+':'+location.pathname;try{if(sessionStorage.getItem(k))return;}catch(e){}let n=0;const iv=setInterval(()=>{const g=window.goatcounter;if(g&&g.count){clearInterval(iv);g.count({path:pre+'/'+document.title,title:document.title,event:true});try{sessionStorage.setItem(k,'1');}catch(e){}}else if(++n>60)clearInterval(iv);},250);}catch(e){}}
+function gcDone(){gcOnce('완료');}
 function drawEnd(){gcDone();
   if(G.sketch){drawSketch();return;}
   ctx.fillStyle=C.cream;ctx.fillRect(0,0,VW,VH);rect(24,24,VW-48,VH-48,null,3,{lw:3,sc:'#B9AD90',dx:0,dy:0});
@@ -2143,7 +2144,7 @@ function frame(now){
   let dt=Math.min(.05,(now-last)/1000);last=now;if(window.__paused||(G.panel&&(G.panel.type==='pause'||G.panel.type==='quit')))dt=0;
   if(window.__ff){dt=window.__ff;window.__ff=0;}
   const gOK=gfxTick();
-  G.t+=dt;hits=[];if(G.student&&(G.scene==='play'||G.scene==='end')&&!window.__paused&&G.t-(G.lastSaveAt||0)>4)saveGame();
+  G.t+=dt;if(G.scene==='play')gcOnce('시작');hits=[];if(G.student&&(G.scene==='play'||G.scene==='end')&&!window.__paused&&G.t-(G.lastSaveAt||0)>4)saveGame();
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#2B2118';ctx.fillRect(0,0,cv.width,cv.height);
   if(winH>winW*1.1){ctx.setTransform(dpr,0,0,dpr,0,0);const k=Math.min(winW,winH)/VH;ctx.save();ctx.translate(winW/2,winH/2);ctx.scale(k*.6,k*.6);ctx.translate(-VW/2,-VH/2);drawRotate();ctx.restore();requestAnimationFrame(frame);return;}
   ctx.setTransform(dpr*S,0,0,dpr*S,offX*dpr,offY*dpr);ctx.save();ctx.beginPath();ctx.rect(0,0,VW,VH);ctx.clip();
