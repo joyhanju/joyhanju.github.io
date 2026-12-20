@@ -343,7 +343,12 @@ function sprChar(kind,x,y,sc,o){
   if(o.idle)ctx.translate(0,Math.sin(G.t*2.4)*1.2*sc);
   if(flip)ctx.scale(-1,1);
   ctx.drawImage(a.el,f*a.w,0,a.w,a.h,-a.ax*k,-a.ay*k,a.w*k,a.h*k);
+  if(name==='net'&&NETHAND[kind]){const hp=NETHAND[kind][Math.min(f,12)],ang=NETANG[Math.min(f,12)],g=[.28,.78],sz=62;
+    ctx.save();ctx.translate((hp[0]-a.ax)*k,(hp[1]-a.ay)*k);ctx.rotate(ang);ctx.scale(k,k);icon('net',-g[0]*sz,-g[1]*sz,sz);ctx.restore();}
   ctx.restore();return true;}
+const NETHAND={girl:[[112,168],[163,153],[179,126],[182,108],[181,108],[181,136],[160,138],[207,148],[205,151],[203,151],[189,157],[163,161],[112,168]],
+ boy:[[92,168],[118,156],[134,131],[135,110],[135,111],[135,139],[124,138],[159,152],[159,156],[156,156],[142,106],[115,157],[92,168]]};
+const NETANG=[.8,.3,-.1,-.3,-.3,.2,.6,.9,1.1,1.0,.8,.6,.8];
 function drawBucketDip(a,bk,kind,x,y,sc,o,t){
   const T=1.9,ph=((Math.max(0,t)%T)/T);let d=ph<.35?ph/.35:ph<.6?1:1-(ph-.6)/.4;d=clamp(d,0,1);d=d*d*(3-2*d);
   const k=sc*.67,flip=(o.dir||1)<0;
