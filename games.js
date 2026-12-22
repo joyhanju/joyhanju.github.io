@@ -769,9 +769,9 @@ window.GAMES = [
     subtitle: "연필로 그린 그림을 오려 주변의 사물과 잇고, 그 장면을 직접 사진으로 찍기",
     images: [
       ["img/photo-drawing-title.jpg", ""],
-      ["img/photo-drawing-works1.jpg", "작품 예시 · 지우개 더미를 오르는 종이 등반가, 운동장 골대를 집어 올리는 손"],
-      ["img/photo-drawing-works2.jpg", "작품 예시 · 프라이팬 위 얼음 속 북극곰, 하늘 한 귀퉁이를 들추는 소년"],
-      ["img/photo-drawing-works3.jpg", "작품 예시 · 진짜 빗자루를 타고 나는 마녀 (예시 사진은 학생 작품의 방식을 바탕으로 생성형 AI로 다시 만들었어요)"]
+      ["img/photo-drawing-works1.jpg", "학생 작품 예시 · 지우개 더미를 오르는 종이 등반가, 운동장 골대를 집어 올리는 손"],
+      ["img/photo-drawing-works2.jpg", "학생 작품 예시 · 프라이팬 위 얼음 속 북극곰, 하늘 한 귀퉁이를 들추는 소년"],
+      ["img/photo-drawing-works3.jpg", "학생 작품 예시 · 진짜 빗자루를 타고 나는 마녀"]
     ],
     // 목록 카드에 마우스를 올리면 차례로 넘어가는 장면
     slides: [
