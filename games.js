@@ -770,14 +770,12 @@ window.GAMES = [
     images: [
       ["img/photo-drawing-title.jpg", ""],
       ["img/photo-drawing-works1.jpg", "학생 작품 예시 · 지우개 더미를 오르는 종이 등반가, 운동장 골대를 집어 올리는 손"],
-      ["img/photo-drawing-works2.jpg", "학생 작품 예시 · 프라이팬 위 얼음 속 북극곰, 하늘 한 귀퉁이를 들추는 소년"],
-      ["img/photo-drawing-works3.jpg", "학생 작품 예시 · 진짜 빗자루를 타고 나는 마녀"]
+      ["img/photo-drawing-works2.jpg", "학생 작품 예시 · 프라이팬 위 얼음 속 북극곰, 하늘 한 귀퉁이를 들추는 소년"]
     ],
     // 목록 카드에 마우스를 올리면 차례로 넘어가는 장면
     slides: [
       "img/photo-drawing-works1.jpg",
-      "img/photo-drawing-works2.jpg",
-      "img/photo-drawing-works3.jpg"
+      "img/photo-drawing-works2.jpg"
     ],
     offline: ["연필과 카메라로 하는 손 수업", "수업 PPT와 활동지는 정리해서 곧 올릴 예정이에요."],
     color: "#2E6A8E",
