@@ -2218,7 +2218,7 @@ function openWorkshop(id){
 
 /* ===== 모으기 미션 판 (80g 종이 2장, 4B 2자루, HB 2자루) ===== */
 function colDrop(card,i,id,idx,g){const B=G.board;if(B.done[card])return false;const arr=B.col[card];
-  if(!g.ok(id,arr)){if(ITEMS[id]&&(ITEMS[id].prod||id==='charcoal'))pop('Oops!',640,300,'s');else pop('?',640,300,'s');return false;}
+  if(!g.ok(id,arr)){if(G.mode==='sp'&&g.ok(id,[])){pop(G.lang==='ko'?'다른 색으로!':'Pick another!',640,300,'s');return false;}if(ITEMS[id]&&(ITEMS[id].prod||id==='charcoal'))pop('Oops!',640,300,'s');else pop('?',640,300,'s');return false;}
   if(arr[i])return false;arr[i]=id;removeFromBag(idx,1);
   if(arr.every(Boolean)){B.done[card]=true;pop('Wow!',640,300,'s');checkClear();}return true;}
 function colBack(card,i){const B=G.board;if(B.done[card])return;const arr=B.col[card];const id=arr[i];if(!id)return;if(canAdd([[id,1]])){addItem(id,1);arr[i]=null;}else pop('Oops!',640,300,'s');}
