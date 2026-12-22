@@ -1376,10 +1376,10 @@ ICON.fader=sd=>{poly([[-.7,.8],[-.75,-.1],[-.4,-.75],[.3,-.8],[.7,-.1],[.75,.8],
 const notDup=(f)=>(id,arr)=>f(id)&&!(arr||[]).includes(id);
 GOALS[5]=[{k:'A',ok:id=>id==='paper250',n:1,pic:'copier',icon:'paper250'},{k:'B',ok:id=>id==='charcoal',n:2,pic:'charcoal',icon:'charcoal'},
  {k:'C',ok:id=>id==='pencil4B',n:1,pic:'pencil4B',icon:'pencil4B'},{k:'D',ok:id=>id==='pencil2B',n:1,pic:'pencil2B',icon:'pencil2B'},
- {k:'E',ok:isCP,n:2,pic:'cpR',icon:'cpR',nm:['색연필','Colored Pencil']}];
-GOALS[6]=[{k:'A',ok:id=>id==='paper300',n:1,pic:'copier',icon:'paper300'},{k:'B',ok:notDup(id=>id==='pastelR'||id==='pastelP'),n:2,pic:'pastelR',icon:'pastelR',nm:['오일파스텔','Oil Pastel']},
+ {k:'E',slot:['cpR','cpK'],ok:(id,a)=>['cpR','cpK'].includes(id)&&!(a||[]).includes(id),n:2,pic:'cpR',icon:'cpR',nm:['색연필','Colored Pencil']}];
+GOALS[6]=[{k:'A',ok:id=>id==='paper300',n:1,pic:'copier',icon:'paper300'},{k:'B',slot:['pastelR','pastelP'],ok:(id,a)=>['pastelR','pastelP'].includes(id)&&!(a||[]).includes(id),n:2,pic:'pastelR',icon:'pastelR',nm:['오일파스텔','Oil Pastel']},
  {k:'C',ok:isPS,n:1,pic:'pastelSR',icon:'pastelSR',nm:['소프트 파스텔','Soft Pastel']},{k:'D',ok:id=>id==='contR',n:1,pic:'contR',icon:'contR'},
- {k:'E',ok:notDup(id=>id==='wcR'||id==='wcP'),n:2,pic:'wcR',icon:'wcR',nm:['수채 물감','Watercolor']}];
+ {k:'E',slot:['wcR','wcP'],ok:(id,a)=>['wcR','wcP'].includes(id)&&!(a||[]).includes(id),n:2,pic:'wcR',icon:'wcR',nm:['수채 물감','Watercolor']}];
 GOALS[7]=[{k:'A',ok:id=>id==='brushG',n:2,pic:'brushG',icon:'brushG'},{k:'B',ok:id=>id==='brushW',n:2,pic:'brushW',icon:'brushW'},
  {k:'C',ok:id=>id==='canvasL',n:1,pic:'canvasL',icon:'canvasL'},{k:'D',ok:isPO,n:1,pic:'paintOR',icon:'paintOR',nm:['유성 물감','Oil Paint']}];
 
@@ -1415,14 +1415,14 @@ function spRecipes(){const seen={},out=[];for(const r of ALLR.concat(ALLR2,ALLR3
 /* --- 월드 만들기 --- */
 function spSeed(){return G.mode==='sp';}
 function startSP(){
-  G.mode='sp';Q.open=[1,1,1,1];G.spOpen=[1,0,0];G.session=5;G.board=null;G.cleared=false;G.scene='play';G.panel=null;G.sel=-1;G.intro=null;G.howto=null;
+  G.mode='sp';Q.open=[1,1,1,1];G.spOpen=[1,0,0];G.session=5;G.board=null;G.spNewK=0;G.cleared=false;G.scene='play';G.panel=null;G.sel=-1;G.intro=null;G.howto=null;
   G.nodes=[];G.pickups=[];G.decor=[];G.ws=[];G.ponds=[];G.signs=[];G.wsState={};G.fire=[];G.projs=[];G.hints=[];G.parts=[];G.pops=[];G.tags=[];
   G.mons=[];G.critters=[];G.spores=[];G.exp=null;G.recipes=[];G.seen={};G.seenOrder=[];G.junk=null;G.nudge=null;G.hand=null;G.tools=[];G.bag=new Array(12).fill(null);G.bagSize=10;G.bagTaken=true;G.bagPick=null;
   G.kilnOpen=false;G.paintOpen=false;G.canvasOpen=false;G.sT={1:0,2:0,3:0,4:0,5:0,6:0,7:0};G.newQ=undefined;G.gatePos=null;G.bookOpened=false;G.bookTab=1;G.spNewAt=-99;
   for(const id of ['axe','shovel','bucket','pickaxe','net','comb'])addItem(id,1);
   buildSP();
   const P=G.player;P.x=P.tx=0;P.y=P.ty=190;P.act=null;P.target=null;P.path=[];P.panic=0;P.hurt=0;G.cam.x=P.x-VW/2;G.cam.y=P.y-VH/2;
-  G.board=newBoard(5);G.gateT=-99;}
+  G.board=newBoard(5);G.gateT=-99;G.spNewAt=G.t;G.spNewK=0;}
 function buildSP(){
   const nd=(kind,k,u,v,rich,regrow,ex)=>{const p=spP(k,u,v);G.nodes.push(Object.assign({id:G.nodes.length+1,kind,x:p[0],y:p[1],rich,regrow,readyAt:0,cutAt:0},ex||{}));};
   const grove=(k,u,v,n,rx,ry,s,sp)=>{for(let i=0;i<n;i++){const a=rnd(i*7+s)*6.283,r=Math.sqrt(rnd(i*11+s+3));nd('tree',k,u+Math.cos(a)*r*rx,v+Math.sin(a)*r*ry,2,0,sp?{sp}:{});}};
@@ -1502,10 +1502,13 @@ function spNext(){
   const k=G.session-4;G.spOpen[k]=1;G.session++;G.board=newBoard(G.session);G.panel=null;G.sel=-1;G.spNewAt=G.t;G.spNewK=k;G.gateT=G.t;
   pop('Wow!',G.player.x,G.player.y-150,'w');try{saveGame();}catch(e){}}
 function spBanner(){
-  if(G.scene!=='play'||G.panel||G.t-G.spNewAt>6)return;const age=G.t-G.spNewAt,al=clamp(Math.min(age*3,(6-age)*2),0,1),ko=G.lang!=='en',k=G.spNewK;
-  const T=[['',''],['원 2가 열렸어! 물감과 파스텔 공방이 있어.','Circle 2 is open! Pastels and paints.'],['원 3이 열렸어! 붓과 캔버스를 만들 수 있어.','Circle 3 is open! Brushes and canvas.']][k]||['',''];
-  const T2=k===2?['캔버스에는 바탕 물감 2개가 필요해. 물감 공방에서 미리 만들어 왔니?','Canvas needs 2 ground paints. Did you bring them?']:['지도를 열어서 새로 열린 곳을 살펴봐.','Open the map to look around.'];
-  ctx.save();ctx.globalAlpha=al;const w=860,h=108,x=(VW-w)/2,y=470;rect(x,y,w,h,C.paper,17,{lw:4});txt(ko?T[0]:T[1],VW/2,y+36,ko?32:26,C.ink,ko?FK:FE,'center','bold');txt(ko?T2[0]:T2[1],VW/2,y+78,ko?24:20,'#6B5E4A',ko?FK:FE,'center','bold');ctx.restore();}
+  if(G.scene!=='play'||G.panel||!(G.t-G.spNewAt<=9))return;const age=G.t-G.spNewAt,al=clamp(Math.min(age*3,(9-age)*2),0,1),ko=G.lang!=='en',k=G.session-5;
+  const T=[
+   [['원 1 · 화구상 판에 낼 물건','Circle 1 · Deliver to the board'],['250g 종이 1 · 목탄 2 · 4B 연필 1 · 2B 연필 1','250g paper 1 · Charcoal 2 · 4B 1 · 2B 1'],['색연필: 빨강 1개 + 검정 1개','Colored pencil: 1 red + 1 black']],
+   [['원 2가 열렸어! 이번에 낼 물건','Circle 2 is open! Deliver'],['300g 종이 1 · 붉은 콘테 1 · 소프트 파스텔 1(아무 색)','300g paper 1 · Red conte 1 · Soft pastel 1 (any)'],['오일파스텔 빨강 1+보라 1 · 수채 빨강 1+보라 1','Oil pastel red 1 + purple 1 · Watercolor red 1 + purple 1']],
+   [['원 3이 열렸어! 이번에 낼 물건','Circle 3 is open! Deliver'],['염소털 붓 2 · 족제비털 붓 2 · 큰 캔버스 1 · 유성 물감 1(아무 색)','Goat brush 2 · Weasel brush 2 · Big canvas 1 · Oil paint 1 (any)'],['큰 캔버스 = 아마천 2 + 바탕 물감 2 + 목재 1','Big canvas = Linen 2 + Ground paint 2 + Log 1']]][k];
+  if(!T)return;ctx.save();ctx.globalAlpha=al;const w=980,h=150,x=(VW-w)/2,y=430;rect(x,y,w,h,C.paper,17,{lw:4});
+  const L=T.map(a=>ko?a[0]:a[1]);txt(L[0],VW/2,y+34,ko?30:26,C.ink,ko?FK:FE,'center','bold');txt(L[1],VW/2,y+80,ko?27:22,C.ink,ko?FK:FE,'center','bold');txt(L[2],VW/2,y+120,ko?25:21,'#7A3A22',ko?FK:FE,'center','bold');ctx.restore();}
 /* 교사용: 원 이동 (번호는 기존 톱니바퀴 창을 그대로 쓴다) */
 function jumpSP(s){
   G.session=s;G.spOpen=[1,s>=6?1:0,s>=7?1:0];G.board=newBoard(s);G.cleared=false;G.panel=null;G.sel=-1;G.spNewAt=-99;
@@ -2218,7 +2221,7 @@ function openWorkshop(id){
 
 /* ===== 모으기 미션 판 (80g 종이 2장, 4B 2자루, HB 2자루) ===== */
 function colDrop(card,i,id,idx,g){const B=G.board;if(B.done[card])return false;const arr=B.col[card];
-  if(!g.ok(id,arr)){if(G.mode==='sp'&&g.ok(id,[])){pop(G.lang==='ko'?'다른 색으로!':'Pick another!',640,300,'s');return false;}if(ITEMS[id]&&(ITEMS[id].prod||id==='charcoal'))pop('Oops!',640,300,'s');else pop('?',640,300,'s');return false;}
+  if(!g.ok(id,arr,i)){if(g.slot){const need=g.slot.filter(x=>!arr.includes(x)).map(x=>nameOf(x)[0]).join(' / ');pop((G.lang==='ko'?need+' 필요':need+' needed'),640,300,'s');return false;}if(ITEMS[id]&&(ITEMS[id].prod||id==='charcoal'))pop('Oops!',640,300,'s');else pop('?',640,300,'s');return false;}
   if(arr[i])return false;arr[i]=id;removeFromBag(idx,1);
   if(arr.every(Boolean)){B.done[card]=true;pop('Wow!',640,300,'s');checkClear();}return true;}
 function colBack(card,i){const B=G.board;if(B.done[card])return;const arr=B.col[card];const id=arr[i];if(!id)return;if(canAdd([[id,1]])){addItem(id,1);arr[i]=null;}else pop('Oops!',640,300,'s');}
@@ -2232,7 +2235,7 @@ function drawBoard(){
     else{icon(g.icon,cx-(N===5?26:30),y+186,N===5?30:34);txt('×'+g.n,cx+(N===5?30:34),y+186,N===5?38:44,C.red,FE,'center','900');}
     if(!B.done[g.k]){const bb=Math.sin(G.t*5)*5;ctx.save();ctx.translate(cx,y+250+bb);ctx.rotate(-Math.PI/2);icon('arrow',0,0,26);ctx.restore();}
     for(let s=0;s<g.n;s++){const sw=N===5?84:100,sh=N===5?104:116,spc=N===3?120:N===4?112:92,sx=cx-((g.n-1)*spc+sw)/2+s*spc,sy=y+290;const id=B.col[g.k][s];
-      drawSlot(sx,sy,sw,sh,id?{id,n:1}:null,{ghost:g.icon,fill:'#F3E8C9'});if(!id&&!B.done[g.k])ring(sx,sy,sw,sh,5);
+      drawSlot(sx,sy,sw,sh,id?{id,n:1}:null,{ghost:g.slot?g.slot[s]:g.icon,fill:'#F3E8C9'});if(!id&&!B.done[g.k])ring(sx,sy,sw,sh,5);
       addHit(sx,sy,sw,sh,{kind:'slot',tap:()=>colBack(g.k,s),drop:(did,idx)=>colDrop(g.k,s,did,idx,g)});}
     if(B.done[g.k]){ctx.fillStyle='rgba(251,245,234,.72)';ctx.fillRect(x+3,y+3,w-6,h-6);icon('check',cx,y+h/2,70);}});
 }
