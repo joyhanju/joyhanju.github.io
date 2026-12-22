@@ -241,7 +241,7 @@ function pondDetour(sx,sy,tx,ty,depth){
 function withPonds(sx,sy,pts){const out=[];let cx=sx,cy=sy;for(const q of pts){for(const w of pondDetour(cx,cy,q[0],q[1]))out.push(w);out.push(q);cx=q[0];cy=q[1];}return out;}
 function planPath(sx,sy,tx,ty){
   [tx,ty]=safePos(tx,ty);const mid=x=>(rTop(x)+rBot(x))/2;
-  const s1=sy<mid(sx)?0:1,s2=ty<mid(tx)?0:1;if(s1===s2)return withPonds(sx,sy,[[tx,ty]]);
+  const s1=sy<mid(sx)?0:1,s2=ty<mid(tx)?0:1;if(s1===s2||!BR.length)return withPonds(sx,sy,[[tx,ty]]);
   let best=BR[0],bd=1e9;for(const b of BR){const d=Math.abs(sx-b.x)+Math.abs(b.x-tx);if(d<bd){bd=d;best=b;}}
   const a=s1===0?rTop(best.x)-34:rBot(best.x)+34,z=s1===0?rBot(best.x)+34:rTop(best.x)-34;
   return withPonds(sx,sy,[[best.x,a],[best.x,z],[tx,ty]]);}
