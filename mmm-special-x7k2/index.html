@@ -1376,7 +1376,7 @@ ICON.fader=sd=>{poly([[-.7,.8],[-.75,-.1],[-.4,-.75],[.3,-.8],[.7,-.1],[.75,.8],
 const notDup=(f)=>(id,arr)=>f(id)&&!(arr||[]).includes(id);
 GOALS[5]=[{k:'A',ok:id=>id==='paper250',n:1,pic:'copier',icon:'paper250'},{k:'B',ok:id=>id==='charcoal',n:2,pic:'charcoal',icon:'charcoal'},
  {k:'C',ok:id=>id==='pencil4B',n:1,pic:'pencil4B',icon:'pencil4B'},{k:'D',ok:id=>id==='pencil2B',n:1,pic:'pencil2B',icon:'pencil2B'},
- {k:'E',ok:notDup(isCP),n:2,pic:'cpR',icon:'cpR',nm:['색연필 2색','2 Colors']}];
+ {k:'E',ok:isCP,n:2,pic:'cpR',icon:'cpR',nm:['색연필','Colored Pencil']}];
 GOALS[6]=[{k:'A',ok:id=>id==='paper300',n:1,pic:'copier',icon:'paper300'},{k:'B',ok:notDup(id=>id==='pastelR'||id==='pastelP'),n:2,pic:'pastelR',icon:'pastelR',nm:['오일파스텔','Oil Pastel']},
  {k:'C',ok:isPS,n:1,pic:'pastelSR',icon:'pastelSR',nm:['소프트 파스텔','Soft Pastel']},{k:'D',ok:id=>id==='contR',n:1,pic:'contR',icon:'contR'},
  {k:'E',ok:notDup(id=>id==='wcR'||id==='wcP'),n:2,pic:'wcR',icon:'wcR',nm:['수채 물감','Watercolor']}];
