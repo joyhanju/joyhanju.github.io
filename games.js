@@ -30,7 +30,7 @@ window.GAMES = [
     title: "Look Again",
     subtitle: "전자칠판에 띄우고 반 전체가 함께 하는 명화 틀린그림 찾기 및 메모리 게임",
     images: [
-      ["img/look-again-start.jpg?v=2", ""],
+      ["img/look-again-start.jpg?v=3", ""],
       ["img/look-again-game.jpg", "틀린그림 찾기 · 원작과 나란히 놓고 달라진 곳을 찾아요"],
       ["img/look-again-memory.jpg", "메모리 게임 · 액자를 두 개씩 뒤집어 같은 작품의 짝을 찾아요"]
     ],
