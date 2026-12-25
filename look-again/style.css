@@ -153,3 +153,4 @@ header.works{height:auto;align-content:start;display:grid;grid-template-columns:
 :root:lang(en) .bottom.row .btn,:root:lang(en) .bottom.row .lens{font-size:23px;padding:0 8px}
 :root:lang(en) aside .btn{padding:0 14px}
 :root:lang(en) .score{font-size:27px}
+:root:lang(en) .cover~.kinds p{font-size:37px;line-height:1.6}

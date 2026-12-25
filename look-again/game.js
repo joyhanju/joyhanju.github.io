@@ -112,10 +112,10 @@ addEventListener('resize', fit); fit();
 /* ---------- cover ---------- */
 function cover(){
  clearAll(); G = null;
- stage.innerHTML = `<img class="cover" src="img/cover.webp" alt="${X.cover}">
- <h1 class="abs" style="left:84px;top:562px;width:744px;height:190px;font-size:0">Look Again</h1>
- <div class="abs kinds" style="left:92px;top:750px"><div style="display:flex;align-items:center;gap:32px"><p>${X.sub[0]}</p>${langs('position:static')}</div><span>${X.sub[1]}</span></div>
- <button class="abs plaque" id="open" style="left:75px;top:352px" aria-label="${X.start}"><img src="img/start-${cfg.lang}.webp" alt="" width="304"></button>`;
+ stage.innerHTML = `<img class="cover" src="img/cover.webp?v=2" alt="${X.cover}">
+ <h1 class="abs" style="left:84px;top:612px;width:744px;height:190px;font-size:0">Look Again</h1>
+ <div class="abs kinds" style="left:92px;top:808px"><div style="display:flex;align-items:center;gap:32px"><p>${X.sub[0]}</p>${langs('position:static')}</div><span>${X.sub[1]}</span></div>
+ <button class="abs plaque" id="open" style="left:75px;top:398px" aria-label="${X.start}"><img src="img/start-${cfg.lang}.webp" alt="" width="304"></button>`;
  $('#open').onclick = home; bindLangs(cover);
 }
 /* ---------- home ---------- */
