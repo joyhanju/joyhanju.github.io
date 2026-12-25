@@ -582,7 +582,7 @@ function drawWorld(){
   let near=null,nd=230;for(const n of G.nodes){if((n.kind==='tree'&&n.readyAt>G.t)||n.dead)continue;const d=dist(G.player.x,G.player.y,n.x,n.y);if(d<nd){nd=d;near=n;}}
   for(const n of (near?[near]:[])){
     const nm=NODENAME[n.sp||(n.pond?'pond':n.kind)][G.lang==='ko'?0:1];const k=n.kind==='water'?2:n.rich;
-    const ly=n.y+(n.kind==='tree'?30:34);ctx.font='bold 22px '+(G.lang==='ko'?FK:FE);const tw=ctx.measureText(nm).width+(n.kind!=='clay'?44:0)+24;
+    const ly=n.y+(n.kind==='tree'?30:n.kind==='clay'&&!n.dead?66:34);ctx.font='bold 22px '+(G.lang==='ko'?FK:FE);const tw=ctx.measureText(nm).width+(n.kind!=='clay'?44:0)+24;
     if(!pap('ui_row',n.x-tw/2,ly-6,tw,38,null,{sb:20,db:15}))rect(n.x-tw/2,ly-4,tw,34,C.paper,n.id,{lw:2.5});txt(nm,n.x-(n.kind!=='clay'?20:0),ly+14,22,C.ink,G.lang==='ko'?FK:FE,'center','bold');if(n.kind!=='clay')txt('×'+k,n.x+tw/2-30,ly+15,22,C.red,FE,'center','900');}
   for(const f of G.fire)drawFire(f);
   for(const sp of G.spores)drawSpore(sp);
@@ -1342,12 +1342,24 @@ function jump34(s){G.session=s;G.board=newBoard(s);G.cleared=false;G.panel=null;
 /* ===== 스페셜 맵: 둥근 맵 세 개가 삼각형으로 묶인 맵 (G.mode==='sp') =====
    가운데 화구상(공급소)에서 시작하고, 원 1 → 원 2 → 원 3 순서로 열린다. 세션 번호는 5·6·7을 쓴다. */
 const SP_ON=false;/* 스페셜 맵 공개 여부: 시험판 빌드에서만 true */
-const SP_R=1900,SP_R0=1150,SP_C=[[-1949,1125],[1949,1125],[0,-2250]];
+const SP_R=1900,SP_R0=320,SP_C=[[-1949,1125],[1949,1125],[0,-2250]];
 function SPDM(){return G.mode==='sp'?1.3:1;}
-function spOpenAt(x,y){if(x*x+y*y<SP_R0*SP_R0)return true;const o=G.spOpen||[1,0,0];
-  for(let k=0;k<3;k++)if(o[k]){const dx=x-SP_C[k][0],dy=y-SP_C[k][1];if(dx*dx+dy*dy<SP_R*SP_R)return true;}return false;}
+/* 맵 모양: 세 원 중심을 꼭짓점으로 한 삼각형에 반지름 SP_R만큼 살을 붙인 둥근 삼각형(삼각김밥 모양).
+   가운데에서 세 변의 가운데로 뻗은 선이 구역 경계다. 구역 k = 중심 k에 가장 가까운 곳. */
+function spSeg(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t);}
+function spInShape(x,y){const A=SP_C[0],B=SP_C[1],D=SP_C[2];
+  const s1=(B[0]-A[0])*(y-A[1])-(B[1]-A[1])*(x-A[0]),s2=(D[0]-B[0])*(y-B[1])-(D[1]-B[1])*(x-B[0]),s3=(A[0]-D[0])*(y-D[1])-(A[1]-D[1])*(x-D[0]);
+  if((s1>=0&&s2>=0&&s3>=0)||(s1<=0&&s2<=0&&s3<=0))return true;
+  return Math.min(spSeg(x,y,A,B),spSeg(x,y,B,D),spSeg(x,y,D,A))<SP_R;}
+function spSector(x,y){let b=0,bd=1e12;for(let k=0;k<3;k++){const d=(x-SP_C[k][0])**2+(y-SP_C[k][1])**2;if(d<bd){bd=d;b=k;}}return b;}
+function spOpenAt(x,y){if(x*x+y*y<SP_R0*SP_R0)return true;if(!spInShape(x,y))return false;return !!(G.spOpen||[1,0,0])[spSector(x,y)];}
+let _spRho=null;
+function spRho(){if(_spRho)return _spRho;_spRho=[];for(let d=0;d<360;d+=2){const a=d*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);let lo=0,hi=7000;for(let i=0;i<22;i++){const m=(lo+hi)/2;if(spInShape(ca*m,sa*m))lo=m;else hi=m;}_spRho.push(lo);}return _spRho;}
+/* k번 구역의 다각형(가운데에서 바깥 테두리까지). gr은 열리는 정도 0~1 */
+function spSecPoly(k,gr){const R=spRho(),c=SP_C[k],a0=Math.atan2(c[1],c[0])*180/Math.PI,pts=[[0,0]];
+  for(let d=-60;d<=60;d+=2){let a=((a0+d)%360+360)%360;const r=R[Math.round(a/2)%180]*gr,ar=a*Math.PI/180;pts.push([Math.cos(ar)*r,Math.sin(ar)*r]);}return pts;}
 function spBounds(){const o=G.spOpen||[1,0,0];let x0=-SP_R0,x1=SP_R0,y0=-SP_R0,y1=SP_R0;
-  for(let k=0;k<3;k++)if(o[k]){x0=Math.min(x0,SP_C[k][0]-SP_R);x1=Math.max(x1,SP_C[k][0]+SP_R);y0=Math.min(y0,SP_C[k][1]-SP_R);y1=Math.max(y1,SP_C[k][1]+SP_R);}
+  for(let k=0;k<3;k++)if(o[k]){x0=Math.min(x0,SP_C[k][0]-SP_R-300);x1=Math.max(x1,SP_C[k][0]+SP_R+300);y0=Math.min(y0,SP_C[k][1]-SP_R-300);y1=Math.max(y1,SP_C[k][1]+SP_R+300);}
   x0=Math.max(x0,-QW);x1=Math.min(x1,QW);y0=Math.max(y0,-QH);y1=Math.min(y1,QH);
   if(x1-x0<VW){const c=(x0+x1)/2;x0=c-VW/2;x1=c+VW/2;}if(y1-y0<VH){const c=(y0+y1)/2;y0=c-VH/2;y1=c+VH/2;}
   return {x0,x1,y0,y1};}
@@ -1355,10 +1367,9 @@ function spBounds(){const o=G.spOpen||[1,0,0];let x0=-SP_R0,x1=SP_R0,y0=-SP_R0,y
 function spP(k,u,v){const c=SP_C[k],l=Math.hypot(c[0],c[1]),ex=c[0]/l,ey=c[1]/l;return [Math.round(c[0]+ex*u-ey*v),Math.round(c[1]+ey*u+ex*v)];}
 
 /* 길 찾기: 곧장 가는 길이 닫힌 구역을 지나면 가운데 구역을 거쳐 간다 */
-function spInDisc(k,x,y){return k<0?x*x+y*y<SP_R0*SP_R0:dist(x,y,SP_C[k][0],SP_C[k][1])<SP_R;}
-function spKOf(x,y){const o=G.spOpen||[1,0,0];for(let k=0;k<3;k++)if(o[k]&&spInDisc(k,x,y))return k;return -1;}
-function spLens(k){const c=SP_C[k],l=Math.hypot(c[0],c[1]);return [c[0]/l*1050,c[1]/l*1050];}
-function spRing(k){const c=SP_C[k],l=Math.hypot(c[0],c[1]);return [c[0]/l*300,c[1]/l*300];}
+function spKOf(x,y){const o=G.spOpen||[1,0,0],k=spSector(x,y);return spOpenAt(x,y)&&o[k]?k:-1;}
+function spLens(k){const c=SP_C[k],l=Math.hypot(c[0],c[1]);return [c[0]/l*900,c[1]/l*900];}
+function spRing(k){const c=SP_C[k],l=Math.hypot(c[0],c[1]);return [c[0]/l*250,c[1]/l*250];}
 function spRoute(sx,sy,tx,ty){let ok=true;for(let i=1;i<=24;i++){const f=i/24;if(!spOpenAt(sx+(tx-sx)*f,sy+(ty-sy)*f)){ok=false;break;}}
   if(ok)return [[tx,ty]];const ks=spKOf(sx,sy),kd=spKOf(tx,ty),pts=[];if(ks>=0)pts.push(spLens(ks),spRing(ks));if(kd>=0)pts.push(spRing(kd),spLens(kd));pts.push([tx,ty]);return pts;}
 /* --- 새 물건 --- */
@@ -1472,7 +1483,7 @@ function buildSP(){
   G.wsState.kiln=blankWS('kiln',{extraKind:'fuel',extra:[null,null],time:2});
   /* 장식 */
   const keep=[[0,0,300],...G.ponds.map(pd=>[pd.x,pd.y,pd.rx*1.25]),...G.ws.map(w=>[w.x,w.y,120]),...G.nodes.map(n=>[n.x,n.y,50]),...G.critters.map(c=>[c.x,c.y,80]),...G.mons.map(m=>[m.x,m.y,100])];
-  for(let i=0;i<1500;i++){const k=i%4,c=k===3?[0,0]:SP_C[k],R=k===3?SP_R0-60:SP_R-70,a=rnd(i*3+8101)*6.283,r=Math.sqrt(rnd(i*5+8102))*R,x=c[0]+Math.cos(a)*r,y=c[1]+Math.sin(a)*r;
+  for(let i=0;i<2000;i++){const x=(rnd(i*3+8101)*2-1)*4300,y=-3900+rnd(i*5+8102)*7400;if(!spInShape(x,y)||(x*x+y*y<250*250))continue;
     if(keep.some(q=>dist(x,y,q[0],q[1])<q[2]))continue;const q=rnd(i*7+8103);G.decor.push({x,y,t:q<.3?'bush':q<.75?'flower':q<.9?'pebble':'tuft',s:i+8000});}
 }
 function spZones(zone){
@@ -1487,14 +1498,22 @@ function spCover(){
   const g=_spLay.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,VW,VH);
   g.fillStyle='#8A826C';g.fillRect(0,0,VW,VH);g.strokeStyle='rgba(60,50,38,.28)';g.lineWidth=5;g.beginPath();
   for(let k=Math.floor((cx-VH)/70)*70;k<cx+VW;k+=70){g.moveTo(k-cx,0);g.lineTo(k-cx+VH,VH);}g.stroke();
-  const o=G.spOpen||[1,0,0],discs=[[0,0,SP_R0]];
-  for(let k=0;k<3;k++)if(o[k]){const age=(G.t-(G.spNewAt||-99)),gr=(G.spNewK===k&&age<2.2)?easeOut(clamp(age/2.2,0,1)):1;discs.push([SP_C[k][0],SP_C[k][1],SP_R*(.18+.82*gr)]);}
-  g.strokeStyle='#5E5140';g.lineWidth=20;for(const d of discs){g.beginPath();g.arc(d[0]-cx,d[1]-cy,d[2],0,6.2832);g.stroke();}
-  g.globalCompositeOperation='destination-out';g.fillStyle='#000';for(const d of discs){g.beginPath();g.arc(d[0]-cx,d[1]-cy,d[2]-10,0,6.2832);g.fill();}
+  const o=G.spOpen||[1,0,0],polys=[];
+  for(let k=0;k<3;k++)if(o[k]){const age=(G.t-(G.spNewAt||-99)),gr=(G.spNewK===k&&age<2.2)?easeOut(clamp(age/2.2,0,1)):1;polys.push(spSecPoly(k,Math.max(.02,gr)));}
+  const path=()=>{g.beginPath();g.arc(-cx,-cy,SP_R0,0,6.2832);g.closePath();for(const P of polys){P.forEach((q,i)=>i?g.lineTo(q[0]-cx,q[1]-cy):g.moveTo(q[0]-cx,q[1]-cy));g.closePath();}};
+  g.strokeStyle='#5E5140';g.lineWidth=20;g.lineJoin='round';path();g.stroke();
+  g.globalCompositeOperation='destination-out';g.fillStyle='#000';path();g.fill();
   g.globalCompositeOperation='source-over';
-  ctx.drawImage(_spLay,cx,cy,VW,VH);}
+  ctx.drawImage(_spLay,cx,cy,VW,VH);
+  ctx.save();ctx.strokeStyle='rgba(94,81,64,.55)';ctx.lineWidth=5;ctx.setLineDash([22,18]);ctx.lineCap='round';
+  [[0,1],[0,2],[1,2]].forEach(pr=>{if(!(o[pr[0]]&&o[pr[1]]))return;const a=SP_C[pr[0]],b=SP_C[pr[1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,l=Math.hypot(mx,my),ex=mx/l,ey=my/l;let r=SP_R0;while(spInShape(ex*(r+20),ey*(r+20)))r+=20;
+    ctx.beginPath();ctx.moveTo(ex*SP_R0,ey*SP_R0);ctx.lineTo(ex*r,ey*r);ctx.stroke();});
+  ctx.restore();}
 function spMapBase(cb){const bw=cb.x1-cb.x0,bh=cb.y1-cb.y0;ctx.fillStyle='#9A927C';ctx.fillRect(cb.x0,cb.y0,bw,bh);ctx.fillStyle='#E9DEC0';
-  const o=G.spOpen||[1,0,0];ctx.beginPath();ctx.arc(0,0,SP_R0,0,6.2832);ctx.fill();for(let k=0;k<3;k++)if(o[k]){ctx.beginPath();ctx.arc(SP_C[k][0],SP_C[k][1],SP_R,0,6.2832);ctx.fill();}}
+  const o=G.spOpen||[1,0,0];ctx.beginPath();ctx.arc(0,0,SP_R0,0,6.2832);ctx.fill();
+  for(let k=0;k<3;k++)if(o[k]){ctx.beginPath();spSecPoly(k,1).forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.fill();}
+  ctx.save();ctx.strokeStyle='rgba(94,81,64,.6)';ctx.lineWidth=14;ctx.setLineDash([40,34]);
+  [[0,1],[0,2],[1,2]].forEach(pr=>{if(!(o[pr[0]]&&o[pr[1]]))return;const a=SP_C[pr[0]],b=SP_C[pr[1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,l=Math.hypot(mx,my),ex=mx/l,ey=my/l;let r=SP_R0;while(spInShape(ex*(r+20),ey*(r+20)))r+=20;ctx.beginPath();ctx.moveTo(ex*SP_R0,ey*SP_R0);ctx.lineTo(ex*r,ey*r);ctx.stroke();});ctx.restore();}
 function spMapZones(){const o=G.spOpen||[1,0,0],z=(x,y,rx,ry,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);ctx.fill();};
   z(0,0,700,450,'#EFE6CB');for(let k=0;k<3;k++)if(o[k]){let p=spP(k,0,0);z(p[0],p[1],900,700,'#CFD5AE');p=spP(k,1000,-1000);z(p[0],p[1],420,300,'#CFC4AE');p=spP(k,-200,300);z(p[0],p[1],500,360,'#EFE6CB');}}
 
