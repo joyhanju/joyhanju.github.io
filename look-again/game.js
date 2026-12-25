@@ -116,7 +116,86 @@ function cover(){
  <h1 class="abs" style="left:84px;top:612px;width:744px;height:190px;font-size:0">Look Again</h1>
  <div class="abs kinds" style="left:92px;top:808px"><div style="display:flex;align-items:center;gap:32px"><p>${X.sub[0]}</p>${langs('position:static')}</div><span>${X.sub[1]}</span></div>
  <button class="abs plaque" id="open" style="left:75px;top:398px" aria-label="${X.start}"><img src="img/start-${cfg.lang}.webp" alt="" width="304"></button>`;
- $('#open').onclick = home; bindLangs(cover);
+ $('#open').onclick = home; bindLangs(cover); alive();
+}
+/* ---------- the cover comes alive: paint flows, drops leap, wrestlers sway ---------- */
+const still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+const art = n => { const u = `img/a/${n}.webp`; return window.PIECES && PIECES[u] || u; };
+const load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+/* a picture moved by its flow map (left half: direction, right half: how far along the stroke, how much it waves, where to draw) */
+function ripple(name, box, flow, wave, speed){
+ Promise.all([load(art(name)), load(art(name + '-f'))]).then(([pic, map]) => {
+  const top = $('.living'); if (!top) return;
+  const [x, y, w, h] = box, c = document.createElement('canvas'); c.width = w; c.height = h; c.className = 'abs'; c.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+  const g = c.getContext('webgl', {premultipliedAlpha:true, antialias:false}); if (!g) return;
+  const sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); g.attachShader(p, o); }, p = g.createProgram();
+  sh(g.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}');
+  sh(g.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D P,M;uniform float t;uniform vec2 s,k;
+void main(){vec2 f=(texture2D(M,vec2(min(v.x*.5,.4975),v.y)).rg-.502)*2.;vec3 b=texture2D(M,vec2(max(v.x*.5+.5,.5025),v.y)).rgb;
+float far=b.r*600.;vec2 px=v*s;
+vec2 q=k.y*b.g*vec2(sin(far*.028-t*1.9+px.y*.006),sin(far*.024-t*1.5+px.x*.008+1.3));
+float a=fract(t*.2),c=fract(t*.2+.5);
+vec4 A=texture2D(P,v+(q-f*k.x*(a-.5))/s),B=texture2D(P,v+(q-f*k.x*(c-.5))/s);
+float o=smoothstep(0.,.6,b.b);gl_FragColor=vec4(mix(A,B,abs(a-.5)*2.).rgb*o,o);}`);
+  g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return; g.useProgram(p);
+  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(p, 0, 'a'); g.vertexAttribPointer(g.getAttribLocation(p, 'a'), 2, g.FLOAT, false, 0, 0);
+  [pic, map].forEach((im, i) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, im);
+   [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(([a, b]) => g.texParameteri(g.TEXTURE_2D, a, b)); });
+  const U = n => g.getUniformLocation(p, n); g.uniform1i(U('P'), 0); g.uniform1i(U('M'), 1); g.uniform2f(U('s'), w, h);
+  top.appendChild(c);
+  let begun = 0, last = 0, n = 0, slow = 0;
+  const draw = now => {
+   if (!c.isConnected) { const e = g.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); return; }
+   requestAnimationFrame(draw); if (now - last < 30) return;
+   if (last && now - last > 120 && now - last < 1000 && ++slow > 20) { c.remove(); return; }   // a board too slow for this keeps the still picture
+   last = now; begun = begun || now; const t = (now - begun) / 1000, ease = Math.min(1, t / 1.5);
+   g.uniform2f(U('k'), flow * ease, wave * ease); g.uniform1f(U('t'), t * speed); g.drawArrays(g.TRIANGLES, 0, 3);
+  };
+  requestAnimationFrame(draw);
+ }).catch(() => {});
+}
+const DROPS = [[1624,140,-1],[1600,185,-1],[1640,250,-1],[1612,300,-1],[1868,330,1],[1885,390,1],[1850,430,1]];
+function splash(top){
+ for (let i = 0; i < 11; i++) {
+  const [x, y, side] = DROPS[i % DROPS.length], b = document.createElement('i'), z = .45 + Math.random() * .55, vx = side * (40 + Math.random() * 85), up = 60 + Math.random() * 95, fall = 190 + Math.random() * 90, turn = side * (60 + Math.random() * 160);
+  b.style.cssText = `left:${x - 24}px;top:${y - 24}px;background:url(${art('drops')}) ${-48 * (Math.random() * 7 | 0)}px 0`; top.appendChild(b);
+  const f = []; for (let j = 0; j <= 12; j++) { const u = j / 12; f.push({transform:`translate(${vx * u}px,${-4 * up * u * (1 - u * .72) + fall * u * u * .9}px) rotate(${turn * u}deg) scale(${z * Math.min(1, u * 6 + .2)})`, opacity:u < .72 ? Math.min(1, u * 9) : (1 - u) / .28}); }
+  b.animate(f, {duration:1150 + Math.random() * 500, delay:Math.random() * 380, fill:'both'}).onfinish = () => b.remove();
+ }
+}
+function sway(men){
+ const at = (x, y, a) => `translate(${x}px,${y}px) rotate(${a}deg) translate(${-x}px,${-y}px)`, L = a => at(131, 312, -a), R = a => at(286, 346, a), f = [{transform:L(0), offset:0}], S = [2.6, 2.4, 2, 1.2];
+ S.forEach((a, i) => { const q = .25 * i; f.push({transform:L(a), offset:q + .0625, easing:'ease-in'}, {transform:L(0), offset:q + .125}, {transform:R(0), offset:q + .125, easing:'ease-out'}, {transform:R(a), offset:q + .1875, easing:'ease-in'}, {transform:R(0), offset:q + .25}); if (i < 3) f.push({transform:L(0), offset:q + .25, easing:'ease-out'}); });
+ f[0].easing = 'ease-out'; men.animate(f, {duration:3400});
+}
+/* the two o's of Look are eyes: a gold bead for the pupil, a metal lid. They glance at whatever moves */
+function eyes(top){
+ const E = [[215.5, 692.1], [302.5, 692.3]].map(([x, y]) => { const e = el('<div class="eye"><img alt=""><b></b></div>'); e.style.left = x - 22.5 + 'px'; e.style.top = y - 26 + 'px'; e.firstChild.src = art('bead'); top.appendChild(e); return e; });
+ const pupils = E.map(e => e.querySelector('img')), lids = E.map(e => e.querySelector('b')), at = ([x, y]) => `translate(${x}px,${y}px)`; let now = [0, 0];
+ const move = (f, o) => pupils.forEach(p => p.animate(f, {fill:'forwards', ...o}));
+ return {
+  look(x, y, ms = 420){ move([{transform:at(now)}, {transform:at([x, y])}], {duration:ms, easing:'cubic-bezier(.3,0,.2,1)'}); now = [x, y]; },
+  roll(){ const f = [{transform:at(now)}]; for (let i = 0; i <= 20; i++) { const a = -Math.PI / 2 + i / 20 * Math.PI * 2; f.push({transform:at([Math.cos(a) * 8, Math.sin(a) * 11]), offset:.12 + .76 * i / 20}); } f.push({transform:at([0, 0])}); move(f, {duration:2100, easing:'ease-in-out'}); now = [0, 0]; },
+  blink(n = 1){ lids.forEach(l => l.animate([{transform:'translateY(-62px)', easing:'ease-in'}, {transform:'translateY(0)', offset:.36}, {transform:'translateY(0)', offset:.5, easing:'ease-out'}, {transform:'translateY(-62px)'}], {duration:340, iterations:n})); }
+ };
+}
+function alive(){
+ if (still || !document.body.animate) return;
+ const top = el('<div class="living" aria-hidden="true"></div>'); stage.querySelector('.cover').after(top);
+ ripple('star', [300, 0, 648, 648], 13, 5, 1); ripple('wave', [1518, 90, 402, 408], 0, 5, 1.7);
+ Promise.all([load(art('paper')), load(art('men')), load(art('drops')), load(art('bead'))]).then(([paper, men]) => {
+  if (!top.isConnected) return;
+  [paper, men].forEach(i => { i.alt = ''; i.className = 'abs'; i.style.cssText = 'left:900px;top:480px;width:456px;height:396px'; top.appendChild(i); });
+  const eye = eyes(top), go = f => { if (!document.hidden) f(); };
+  const turn = i => {
+   if (!top.isConnected) return;
+   if (i % 2) { go(() => { eye.look(8, 2); sway(men); }); later(() => go(() => eye.blink()), 3500); later(() => go(() => eye.look(-2, -10)), 3700); later(() => go(() => { eye.blink(); eye.look(0, 0); }), 4900); }
+   else { go(() => { eye.look(7, -7); splash(top); }); later(() => go(() => eye.blink(2)), 1700); later(() => go(() => eye.roll()), 2500); }
+   later(() => turn(i + 1), i % 2 ? 5600 : 5000);
+  };
+  later(() => go(() => eye.blink()), 700);
+  later(() => turn(0), 1500);
+ }).catch(() => {});
 }
 /* ---------- home ---------- */
 function home(){

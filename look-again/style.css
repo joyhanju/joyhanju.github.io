@@ -154,3 +154,10 @@ header.works{height:auto;align-content:start;display:grid;grid-template-columns:
 :root:lang(en) aside .btn{padding:0 14px}
 :root:lang(en) .score{font-size:27px}
 :root:lang(en) .cover~.kinds p{font-size:37px;line-height:1.6}
+.living{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.living i{position:absolute;width:48px;height:48px}
+.eye{position:absolute;width:45px;height:52px;border-radius:50%;overflow:hidden;animation:eye .7s both}
+@keyframes eye{from{opacity:0}}
+.eye img{position:absolute;left:4.5px;top:8px;width:36px;height:36px}
+.eye b{position:absolute;left:-6px;top:-11px;width:57px;height:58px;border-radius:0 0 50% 50%/0 0 46% 46%;transform:translateY(-62px);background:linear-gradient(#2e1d0c,#6b4820 45%,#977038 82%,#c79c58 95%,#80592a);box-shadow:0 3px 4px rgba(4,14,11,.65)}
+.eye::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset -2px 6px 7px rgba(3,12,9,.6)}
