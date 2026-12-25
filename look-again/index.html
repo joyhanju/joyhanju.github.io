@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="전자칠판에 띄우고 반 전체가 함께 하는 명화 틀린그림 찾기 및 메모리 게임 (한국어 · English)">
+<title>Look Again</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://joyhanju.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>/* QR로 들어온 학생 수 세기: 같은 기기는 새로고침해도 한 번만 */
+(function(){if(!/[?&]qr(=|&|$)/.test(location.search))return;var k='gc-qr:'+location.pathname;try{if(sessionStorage.getItem(k))return;}catch(e){}
+var n=0,iv=setInterval(function(){var g=window.goatcounter;if(g&&g.count){clearInterval(iv);g.count({path:'QR 입장/'+document.title,title:document.title,event:true});try{sessionStorage.setItem(k,'1');}catch(e){}}else if(++n>60)clearInterval(iv);},250);})();
+/* 결과 화면에 처음 도착하면 한 번만 */
+function countDone(){var k='gc-done:'+location.pathname;if(countDone.d)return;countDone.d=1;try{if(sessionStorage.getItem(k))return;}catch(e){}
+var n=0,iv=setInterval(function(){var g=window.goatcounter;if(g&&g.count){clearInterval(iv);g.count({path:'완료/'+document.title,title:document.title,event:true});try{sessionStorage.setItem(k,'1');}catch(e){}}else if(++n>60)clearInterval(iv);},250);}
+</script>
+</head>
+<body><main id="stage"></main><script src="diff.js"></script><script src="find.js"></script><script src="game.js"></script></body>
+</html>
