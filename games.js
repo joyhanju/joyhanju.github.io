@@ -24,6 +24,7 @@
 window.GAMES = [
   {
     id: "look-again",
+    type: "self",
     release: "2027-01",
     isNew: true,
     title: "Look Again",
