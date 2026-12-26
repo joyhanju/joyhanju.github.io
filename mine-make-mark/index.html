@@ -70,9 +70,10 @@ const GFX={alias:{firespirit:'fs_idle',wcthick:'sticky',fader:'fader_idle'},img:
 function gfxItems(n){const L=[];for(const k in GFX.img)if(GFX.img[k].pk===n)L.push(GFX.img[k]);for(const kd of [G&&G.kind,'weasel'])if(kd&&GFX.spr[kd])for(const a in GFX.spr[kd])if(GFX.spr[kd][a].pk===n)L.push(GFX.spr[kd][a]);return L;}
 function gfxStart(n){const L=gfxItems(n);for(const o of L){if(o.el)continue;o.el=new Image();o.el.src=o.src;if(o.el.decode)o.el.decode().catch(()=>{});}}
 function gfxDone(n){const L=gfxItems(n);for(const o of L)if(!(o.el&&o.el.complete))return false;return true;}
+function gfxTop(){return G&&(G.mode==='34'||G.mode==='sp')?4:2;}
 function gfxProg(upTo){let a=0,b=0;for(let n=1;n<=upTo;n++)for(const o of gfxItems(n)){b++;if(o.el&&o.el.complete)a++;}return b?a/b:1;}
 /* 지금 세션에 필요한 그림을 먼저 받고, 다 받으면 뒤 세션 그림을 한 묶음씩 이어서 미리 받는다 */
-function gfxTick(){const inPlay=G&&(G.scene==='play'||G.scene==='end'),need=inPlay?Math.max(1,Math.min(4,G.session||1)):1,top=G&&(G.mode==='34'||G.mode==='sp')?4:2;
+function gfxTick(){const inPlay=G&&(G.scene==='play'||G.scene==='end'),top=G&&(G.mode==='34'||G.mode==='sp')?4:2,need=inPlay?top:1;/* 시작 전에 이 모드의 그림을 모두 받는다 */
   if(!G.titleSeen){const T=['title_bg','title_logo','btn_lang','btn_lang_on','btn_start'];let all=true;for(const kd of ['girl','boy']){const o=GFX.spr[kd]&&GFX.spr[kd].idleF;if(!o)continue;if(!o.el){o.el=new Image();o.el.src=o.src;}if(!o.el.complete)all=false;}
   for(const k of T){const o=GFX.img[k];if(!o)continue;if(!o.el){o.el=new Image();o.el.src=o.src;}if(!o.el.complete)all=false;}if(!all)return true;G.titleSeen=1;}
   for(let n=1;n<=need;n++)gfxStart(n);
@@ -2445,11 +2446,12 @@ function takeShot(){
 /* 그림을 아직 다 못 받았을 때(이어하기로 바로 뒤 세션에 들어가는 등)만 잠깐 보인다: 모래시계가 돌며 기다리라고 알려 준다 */
 function hgSpin(cx,cy,sc){if(!(HGI.complete&&HGI.naturalWidth))return;const ph=(G.t*0.55)%1,k=ph<.8?0:(ph-.8)/.2,e=k*k*(3-2*k),w=94*sc,h=150*sc;
   ctx.save();ctx.translate(cx,cy);ctx.rotate(e*Math.PI);ctx.drawImage(HGI,-w/2,-h/2,w,h);ctx.restore();}
-function drawLoading(){ctx.fillStyle='#EFE3C4';ctx.fillRect(0,0,VW,VH);const ko=G.lang!=='en',n=Math.max(1,Math.min(4,G.session||1)),f=gfxProg(n);
+function drawLoading(){ctx.fillStyle='#EFE3C4';ctx.fillRect(0,0,VW,VH);const ko=G.lang!=='en',n=gfxTop(),f=gfxProg(n);if(!G.ldT0)G.ldT0=performance.now();const slow=performance.now()-G.ldT0>12000;
   hgSpin(VW/2,VH/2-118,.95);
   txt(ko?'잠시 기다려 주세요':'Please wait a moment',VW/2,VH/2-8,ko?40:36,C.ink,ko?FK:FE,'center','bold');
   rect(VW/2-220,VH/2+34,440,26,C.paper,3,{lw:3.5});rect(VW/2-217,VH/2+37,Math.max(6,434*f),20,C.mustard,4,{stroke:false});
-  txt(ko?'그림을 불러오고 있어요':'Getting the pictures ready',VW/2,VH/2+92,ko?22:20,C.inkSoft||C.ink,ko?FK:FE,'center');}
+  txt(ko?'그림을 모두 받으면 시작해요 ('+Math.round(f*100)+'%)':'Starts when every picture is ready ('+Math.round(f*100)+'%)',VW/2,VH/2+92,ko?24:22,C.ink,ko?FK:FE,'center');
+  if(slow)txt(ko?'인터넷이 느린 것 같아요. 화면을 닫지 말고 조금만 더 기다려 주세요':'The connection looks slow. Please keep this page open and wait a little longer',VW/2,VH/2+132,ko?22:20,C.inkSoft||C.ink,ko?FK:FE,'center');}
 /* 첫 화면의 그림이 아직 안 왔을 때 아래쪽에 작게 */
 function drawWaitMini(){const ko=G.lang!=='en';rect(VW/2-190,VH-84,380,64,C.paper,7,{lw:3.2});hgSpin(VW/2-136,VH-52,.3);txt(ko?'잠시 기다려 주세요':'Please wait a moment',VW/2+22,VH-52,ko?26:22,C.ink,ko?FK:FE,'center','bold');}
 let last=performance.now();
