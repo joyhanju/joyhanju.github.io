@@ -1,8 +1,8 @@
-@font-face{font-family:Batang;src:url(font/batang700.woff2);font-weight:700}
-@font-face{font-family:Pre;src:url(font/pre400.woff2);font-weight:400}
-@font-face{font-family:Batang;src:url(font/batang400.woff2);font-weight:400}
-@font-face{font-family:Pre;src:url(font/pre600.woff2);font-weight:600}
-@font-face{font-family:Batang;src:url(font/batang-latin.woff2);font-weight:400;unicode-range:U+0020-007E}
+@font-face{font-family:Batang;src:url(font/batang700.woff2?v=2);font-weight:700}
+@font-face{font-family:Pre;src:url(font/pre400.woff2?v=2);font-weight:400}
+@font-face{font-family:Batang;src:url(font/batang400.woff2?v=2);font-weight:400}
+@font-face{font-family:Pre;src:url(font/pre600.woff2?v=2);font-weight:600}
+@font-face{font-family:Batang;src:url(font/batang-latin.woff2?v=2);font-weight:400;unicode-range:U+0020-007E}
 :root{--wall:#15302a;--wall2:#21493e;--paper:#ece7dc;--ink:#1b1715;--brass:#cfae6c;--mute:#b3c0b6;--line:rgba(236,231,220,.2);--pencil:#e0432b}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{height:100%;overflow:hidden;background:var(--wall)}
@@ -161,3 +161,8 @@ header.works{height:auto;align-content:start;display:grid;grid-template-columns:
 .eye img{position:absolute;left:4.5px;top:8px;width:36px;height:36px}
 .eye b{position:absolute;left:-6px;top:-11px;width:57px;height:58px;border-radius:0 0 50% 50%/0 0 46% 46%;transform:translateY(-62px);background:linear-gradient(#2e1d0c,#6b4820 45%,#977038 82%,#c79c58 95%,#80592a);box-shadow:0 3px 4px rgba(4,14,11,.65)}
 .eye::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset -2px 6px 7px rgba(3,12,9,.6)}
+.more{display:flex;align-items:center;justify-content:center;background:rgba(8,20,16,.72)}
+.ask{width:1000px;padding:64px 72px;background:var(--wall);border:2px solid var(--brass);border-radius:14px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.ask p{font-size:36px;margin:26px 0 48px}
+.ask .acts{display:flex;gap:24px;justify-content:center}
+.ask .btn{height:96px;padding:0 44px;font-size:36px;white-space:nowrap}

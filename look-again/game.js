@@ -57,7 +57,7 @@ const TEXT = {
   lastMin:'마감 1분', timeUp:s => `시간 끝. 눌러서 ${s ? '정답 보기' : '정리하기'}`, pause:'멈춤', resume:'다시', finish:'마치기',
   turn:n => `${n}모둠 차례`, group:n => `${n}모둠`, points:n => `${n}점`, challenge:{solo:'개인 도전', coop:'함께 도전'},
   win:a => `${a.join(', ')}모둠, 오늘의 승자`, draw:'다음 시간에 승부를 가려요', all:'모두 찾았어요', notAll:'오늘은 여기까지, 다음에 다시', pairs:(n, f) => `${n}쌍 가운데 ${f}쌍을 찾았어요`, spots:(n, f) => `찾아야 할 ${n}개 가운데 ${f}개를 찾았어요`, spent:(m, s) => `, 걸린 시간 ${m}분 ${s}초`,
-  again:'다시 보고 싶은 작품을 고르고 이유를 말해 보세요', close:'닫기', found:'찾은 짝', left:'남은 기회', times:n => `${n}번`, card:n => `${n}번 액자`, answered:n => `${n}모둠이 질문에 답했어요 (1점 더)`, skip:'점수 없이 계속', go:'이야기 끝, 계속하기',
+  again:'다시 보고 싶은 작품을 고르고 이유를 말해 보세요', close:'닫기', found:'찾은 짝', left:'남은 기회', times:n => `${n}번`, card:n => `${n}번 액자`, answered:n => `${n}모둠이 질문에 답했어요 (1점 더)`, skip:'점수 없이 계속', more:{h:'기회를 모두 썼어요', p:(f, n) => `${n}쌍 가운데 ${f}쌍을 찾았어요. 기회를 더 줄까요?`, yes:n => `네, ${n}번 더`, th:'시간이 끝났어요', tp:(f, n, m) => `${n}쌍 가운데 ${f}쌍을 찾았어요. ${m}분 더 할까요?`, tyes:m => `네, ${m}분 더`, no:'아니요, 여기서 마치기', sum:n => `, 추가 기회 ${n}번`}, go:'이야기 끝, 계속하기',
   look:n => `확대 보기 ${n}초`, out:'축소', in:'확대', story:'작품 이야기', seeResult:'결과 보기', nextWork:'다음 작품', tags:['원작','틀린그림 찾기 그림'], foundSpots:'찾은 곳', misses:'틀릴 기회', flip:'원작과 바꿔 보기', hint:'힌트', give:'정답 보기', remember:'원작을 눈에 담아요', now:'바로 찾기', foundN:'찾은 것'
  },
  en:{
@@ -74,7 +74,7 @@ const TEXT = {
   lastMin:'1 minute left', timeUp:s => `Time’s up. Tap to ${s ? 'see the answers' : 'see the results'}`, pause:'Pause', resume:'Resume', finish:'Finish',
   turn:n => `Group ${n}’s turn`, group:n => `Group ${n}`, points:n => s1(n, 'pt'), challenge:{solo:'Solo', coop:'All together'},
   win:a => a.length > 1 ? `Groups ${a.join(', ')} win` : `Group ${a[0]} wins`, draw:'No winner yet. Try again next time', all:'You found them all', notAll:'That’s all for today. Try again next time', pairs:(n, f) => `You found ${f} of ${n} pairs`, spots:(n, f) => `You found ${f} of ${n}`, spent:(m, s) => `, time ${m} min ${s} s`,
-  again:'Choose a work you want to see again and say why', close:'Close', found:'Pairs found', left:'Misses left', times:n => `${n}`, card:n => `Frame ${n}`, answered:n => `Group ${n} answered (+1 point)`, skip:'Continue without points', go:'Continue',
+  again:'Choose a work you want to see again and say why', close:'Close', found:'Pairs found', left:'Misses left', times:n => `${n}`, card:n => `Frame ${n}`, answered:n => `Group ${n} answered (+1 point)`, skip:'Continue without points', more:{h:'No misses left', p:(f, n) => `You found ${f} of ${n} pairs. Need more chances?`, yes:n => `Yes, ${n} more`, th:'Time’s up', tp:(f, n, m) => `You found ${f} of ${n} pairs. Play ${m} more minutes?`, tyes:m => `Yes, ${m} more minutes`, no:'No, finish here', sum:n => `, ${n} extra chances`}, go:'Continue',
   look:n => `Zoom ${n}`, out:'Zoom out', in:'Zoom in', story:'About this work', seeResult:'See the results', nextWork:'Next work', tags:['Original','Spot the difference'], foundSpots:'Found', misses:'Misses left', flip:'Swap with original', hint:'Hint', give:'Show answers', remember:'Remember the original', now:'Start now', foundN:'Found'
  }
 };
@@ -253,6 +253,7 @@ function clock(){
  const c = $('.clock'); if (c) c.textContent = `${Math.floor(G.left / 60)}:${String(G.left % 60).padStart(2, '0')}`;
  if (G.left === 60) stage.appendChild(el(`<div class="stamp">${X.lastMin}</div>`));
  if (G.left === 56) { const s = $('.stamp'); if (s) s.remove(); }
+ if (G.left === 0 && G.room === 'memory') return moreTime();
  if (G.left === 0) { const s = el(`<button class="stamp" style="animation:none">${X.timeUp(G.room === 'spot')}</button>`); s.onclick = () => { if (G.room === 'spot') { s.remove(); G.close(true); } else result(); }; stage.appendChild(s); }
 }
 function chrome(sub, width, idx){
@@ -277,6 +278,20 @@ function story(k, buttons){
  buttons.forEach(([t, f, solid]) => { const b = el(`<button class="btn ${solid ? 'solid' : ''}">${t}</button>`); b.onclick = () => { v.remove(); f(); }; v.querySelector('.acts').appendChild(b); });
  stage.appendChild(v);
 }
+/* out of misses or out of time: offer more, as often as they like. The clock waits while .acts is on screen */
+const MORE = 10, MORE_MIN = 5;
+function ask(title, text, yes, go){
+ const v = el(`<div class="veil more"><div class="ask"><h2>${title}</h2><p>${text}</p><div class="acts"><button class="btn solid" id="yes">${yes}</button><button class="btn" id="no">${X.more.no}</button></div></div></div>`);
+ stage.appendChild(v);
+ $('#yes').onclick = () => { v.remove(); go(); };
+ $('#no').onclick = result;
+}
+const moreChances = upd => ask(X.more.h, X.more.p(G.found, G.n), X.more.yes(MORE), () => { G.miss += MORE; G.more = (G.more || 0) + MORE; upd(); });
+function moreTime(){
+ if (G.over) return;
+ if (G.lock || $('.acts')) return later(moreTime, 300);   // let the two open cards, a story or the other question finish first
+ ask(X.more.th, X.more.tp(G.found, G.n, MORE_MIN), X.more.tyes(MORE_MIN), () => { G.left = MORE_MIN * 60; clock(); });
+}
 function result(){
  if (!G) return; G.over = true; clearAll(); store.add(G.room); if (window.countDone) countDone();
  let title, sub;
@@ -289,7 +304,7 @@ function result(){
   const ok = R === 'memory' ? G.found === G.n : G.hits >= G.total;
   title = ok ? X.all : X.notAll;
   sub = R === 'memory' ? X.pairs(G.n, G.found) : X.spots(G.total, G.hits);
-  if (solo()) sub += spent();
+  if (solo()) sub += spent() + (G.more ? X.more.sum(G.more) : '');
  }
  const ks = G.seen;
  stage.innerHTML = `<div class="abs" style="left:80px;top:70px"><h2 style="font-size:76px">${title}</h2><p class="mute">${sub}</p></div>
@@ -333,7 +348,7 @@ function memory(){
    else later(() => {
     x.b.classList.remove('up'); y.b.classList.remove('up'); G.open = []; G.lock = false;
     if (team()) next(); else G.miss--;
-    upd(); if (!team() && G.miss <= 0) result();
+    upd(); if (!team() && G.miss <= 0) moreChances(upd);
    }, 2000);
   };
   grid.appendChild(b);
