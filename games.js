@@ -826,7 +826,7 @@ window.GAMES = [
     title: "사진과 드로잉",
     subtitle: "연필로 그린 그림을 오려 주변의 사물과 잇고, 그 장면을 직접 사진으로 찍기",
     images: [
-      ["img/photo-drawing-title.jpg?v=3", ""],
+      ["img/photo-drawing-title.jpg?v=4", ""],
       ["img/photo-drawing-works1.jpg", "학생 작품 예시 · 지우개 더미를 오르는 종이 등반가, 운동장 골대를 집어 올리는 손"],
       ["img/photo-drawing-works2.jpg", "학생 작품 예시 · 프라이팬 위 녹는 얼음에 올라선 북극곰, 하늘을 색칠하는 소년"]
     ],
