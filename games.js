@@ -778,7 +778,7 @@ window.GAMES = [
     title: "와이어 드로잉",
     subtitle: "한 선으로 그린 컨투어 드로잉을 철사로 구부려 세우고, 실제 물건과 함께 놓기",
     images: [
-      ["img/wire-drawing-title.jpg?v=2", ""],
+      ["img/wire-drawing-title.jpg?v=3", ""],
       ["img/wire-drawing-works1.jpg?v=3", "학생 작품 예시 · 기타, 진짜 신발 끈을 엮은 운동화"],
       ["img/wire-drawing-works2.jpg?v=3", "학생 작품 예시 · 연필을 쥔 손, 진짜 나뭇가지를 함께 붙인 새"]
     ],
@@ -826,7 +826,7 @@ window.GAMES = [
     title: "사진과 드로잉",
     subtitle: "연필로 그린 그림을 오려 주변의 사물과 잇고, 그 장면을 직접 사진으로 찍기",
     images: [
-      ["img/photo-drawing-title.jpg?v=4", ""],
+      ["img/photo-drawing-title.jpg?v=5", ""],
       ["img/photo-drawing-works1.jpg", "학생 작품 예시 · 지우개 더미를 오르는 종이 등반가, 운동장 골대를 집어 올리는 손"],
       ["img/photo-drawing-works2.jpg", "학생 작품 예시 · 프라이팬 위 녹는 얼음에 올라선 북극곰, 하늘을 색칠하는 소년"]
     ],
