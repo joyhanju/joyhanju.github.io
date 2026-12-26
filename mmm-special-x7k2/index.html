@@ -164,7 +164,7 @@ function gdisc(key,cx,cy,d){const g=gimg(key);if(!g)return false;const k=d/Math.
 /* 바닥 무늬: 그림 한 장을 이어 붙인 무늬(pattern). 월드 좌표에 고정되어 화면이 움직여도 미끄러지지 않는다 */
 const _pat={};function gpat(key,sz){const g=gimg(key);if(!g)return null;if(!_pat[key]){_pat[key]=ctx.createPattern(g.el,'repeat');if(_pat[key]&&_pat[key].setTransform){_pat[key].setTransform(new DOMMatrix().scale(sz/g.w));}}return _pat[key];}
 function icon(id,cx,cy,s,o){
-  o=o||{};const g=gimg(id);if(id==='canvasL')s*=1.3;
+  o=o||{};const g=gimg(id);if(id==='canvasL')s*=1.3;if(id==='contR')s*=.7;
   if(g){ctx.save();ctx.translate(cx,cy);if(o.rot)ctx.rotate(o.rot);
     if(g.kind==='bld'){const bs=o.bs||1,S2=s*bs,k=Math.min(2.15*S2/g.w,1.95*S2/g.h),w=g.w*k,h=g.h*k;ctx.drawImage(g.el,-w/2,.66*s-h,w,h);}
     else{const k=Math.min(2*s/g.w,2*s/g.h)*1.06,w=g.w*k,h=g.h*k;ctx.drawImage(g.el,-w/2,-h/2,w,h);}
