@@ -20,5 +20,5 @@ function countDone(){var k='gc-done:'+location.pathname;if(countDone.d)return;co
 var n=0,iv=setInterval(function(){var g=window.goatcounter;if(g&&g.count){clearInterval(iv);g.count({path:'완료/'+document.title,title:document.title,event:true});try{sessionStorage.setItem(k,'1');}catch(e){}}else if(++n>60)clearInterval(iv);},250);}
 </script>
 </head>
-<body><main id="stage"></main><script src="diff.js?v=3"></script><script src="find.js"></script><script src="game.js?v=3"></script></body>
+<body><main id="stage"></main><script src="diff.js?v=4"></script><script src="find.js"></script><script src="game.js?v=3"></script></body>
 </html>
