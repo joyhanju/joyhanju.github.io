@@ -479,6 +479,8 @@ function drawPickup(pk){const b=Math.sin(G.t*3+pk.x)*4;ctx.fillStyle='rgba(70,50
   const r=(G.t*1.2+pk.x)%1;ctx.strokeStyle=C.mustard;ctx.globalAlpha=1-r;ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(pk.x,pk.y-24,30+r*22,30+r*22,0,0,7);ctx.stroke();ctx.globalAlpha=1;
   txt(nameOf(pk.id)[0],pk.x,pk.y+22,19,C.ink,G.lang==='ko'?FK:FE,'center','bold');
   if(pk.dropped){if(pk.n>1){ell(pk.x+22,pk.y-48+b,12,12,C.mustard,3,{lw:2.5});txt(String(pk.n),pk.x+22,pk.y-47+b,14,C.ink,FE,'center','900');}}else stamp('!',pk.x,pk.y-74+b,30,-.1);}
+/* 건물 앞을 지키는 몬스터는 건물 그림 뒤로 숨지 않게: 건물 바로 뒤쪽 120 이내, 건물 폭 안이면 건물보다 앞에 그린다 */
+function monSortY(m){let y=m.y;for(const w of G.ws){if(w.id==='board'||w.id==='beebox')continue;const bm=((gimg(w.id)||{}).kind==='bld')?BLD:1,ext=w.sz*bm*(SZM[w.id]||1)*1.3;if(Math.abs(m.x-w.x)<ext&&m.y<=w.y&&m.y>=w.y-120)y=Math.max(y,w.y+1);}return y;}
 function drawMonster(m){
   if(!m.alive){const k=clamp(m.die/1.2,0,1);if(k>=1)return;ctx.globalAlpha=1-k;for(let i=0;i<5;i++){ell(m.x+Math.cos(i*1.3)*k*60,m.y-30-k*70-i*8,26*(1-k*.4),22*(1-k*.4),C.ash,i,{lw:2.5});}ctx.globalAlpha=1;return;}
   const t=G.t,x=m.x,y=m.y,sd=91;const fl=m.flash>0;const tele=m.st==='tele',rest=m.st==='rest';
@@ -571,8 +573,8 @@ function drawWorld(){
     if(w.id==='kiln'&&G.wsState.kiln&&G.wsState.kiln.busy)kilnFx(w.x,w.y-w.sz*.62,w.sz,bm*(SZM[w.id]||1),G.t);
     if(G.wsState[w.id]&&G.wsState[w.id].result&&G.wsState[w.id].result.ok&&G.panel!==G.wsState[w.id]){stamp('!',w.x,w.y-w.sz*(1.4+(bm-1)*1.5)+Math.sin(G.t*4)*4,38,.08);}
     if(w.id==='board'&&!G.cleared&&G.t<9999&&!G.board.done.A&&!G.seen.board){const b=Math.sin(G.t*3)*4;stamp('?',w.x,w.y-w.sz*(1.5+(bm-1)*1.5)+b,34,.08);}}});
-  const m=G.monster;if(vis(m.x,m.y,200))list.push({y:m.y,f:()=>drawMonster(m)});
-  for(const mm of G.mons)if(vis(mm.x,mm.y,200))list.push({y:mm.y,f:()=>mm.kind==='mold'?drawMold(mm):mm.kind==='fader'?drawFader(mm):drawBugs(mm)});
+  const m=G.monster;if(vis(m.x,m.y,200))list.push({y:monSortY(m),f:()=>drawMonster(m)});
+  for(const mm of G.mons)if(vis(mm.x,mm.y,200))list.push({y:monSortY(mm),f:()=>mm.kind==='mold'?drawMold(mm):mm.kind==='fader'?drawFader(mm):drawBugs(mm)});
   for(const c of G.critters)if(vis(c.x,c.y,160))list.push({y:c.y,f:()=>c.kind==='goat'?drawGoat(c):drawWeasel(c)});
   {let py=G.player.y;const pp=G.player;for(const w of G.ws){const bm=((gimg(w.id)||{}).kind==='bld')?BLD:1,hw=w.sz*bm*(SZM[w.id]||1)*.9;}
   list.push({y:py,f:drawPlayer});}
