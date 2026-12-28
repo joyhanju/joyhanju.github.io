@@ -1045,8 +1045,9 @@ function evalS34(P,c,n){
   if(P.id==='brushshop'){const hg=g('hairG'),hw=g('hairW'),ba=g('bamboo');if(n-hg-hw-ba>0||ba<1||(hg>0)===(hw>0))return unk('bad');
     const h=hg||hw;if(h<2)return unk('bad');const m=Math.min(Math.floor(h/2),ba);return {ok:true,id:hg?'brushG':'brushW',n:m,consume:{[hg?'hairG':'hairW']:m*2,bamboo:m}};}
   return unk('bad');}
-/* 비어 있는 공방에서 가방에 없는 재료를 그림으로 알려 주기 (여러 개 중 하나면 됨) */
-const NEED34={gluepot:[['wheat','sap'],['water']],pastelshop:[['pigR','pigB','pigK'],['chalkpow'],['paste']],paintshop:[['pigR','pigB','pigK','chalkpow'],['gum','oilL'],['water']],
+/* 비어 있는 공방에서 가방에 없는 재료를 그림으로 알려 주기 (여러 개 중 하나면 됨)
+   한 가지 종류만 만드는 공방에만 쓴다. 빻는 곳·풀 공방·물감 공방은 만드는 것이 여러 가지라 넣지 않는다. */
+const NEED34={pastelshop:[['pigR','pigB','pigK'],['chalkpow'],['paste']],
  loom:[['flax']],canvasshop:[['log','cedar'],['linen'],['ground']],brushshop:[['hairG','hairW'],['bamboo']]};
 const ALLR3=[{ws:'mill',ins:[['chalk',1]],out:'chalkpow',n:1,ok:true},{ws:'gluepot',ins:[['wheat',1],['water',1]],out:'paste',n:1,ok:true},{ws:'gluepot',ins:[['sap',1],['water',1]],out:'gum',n:1,ok:true},
  {ws:'pastelshop',ins:[['pigR',1],['chalkpow',1],['paste',1]],out:'pastelSR',n:1,ok:true},{ws:'pastelshop',ins:[['pigB',1],['chalkpow',1],['paste',1]],out:'pastelSB',n:1,ok:true},{ws:'pastelshop',ins:[['pigK',1],['chalkpow',1],['paste',1]],out:'pastelSK',n:1,ok:true},
@@ -1950,14 +1951,13 @@ function drawCraft(P){
   for(let i=0;i<5;i++){const x=sx+i*(ss+gp);drawSlot(x,sy,ss,ss,P.slots[i]?{id:P.slots[i],n:1}:null,{ghost:ghostFor(P,i)});
     addHit(x,sy,ss,ss,{kind:'slot',tap:()=>slotTap(P,P.slots,i),drop:(id,idx)=>slotDrop(P,P.slots,i,null,id,idx)});}
   if(P.hint==='pair'||P.hint==='soil'||P.hint==='clay'){const ids=P.hint==='pair'?['log','water']:[P.hint];ids.forEach((id,i)=>{const b=Math.sin(G.t*5+i)*4;ctx.globalAlpha=.9;icon(id,sx+ss*2.5+gp*2+(i-(ids.length-1)/2)*70,sy-20+b,24);});ctx.globalAlpha=1;}
-  if((P.id==='mill'||P.id==='waxshop'||P.id==='cpshop')&&!P.busy&&P.slots.every(x=>!x)&&!P.hint){
+  if((P.id==='waxshop'||P.id==='cpshop')&&!P.busy&&P.slots.every(x=>!x)&&!P.hint){
     const has=a=>a.some(id=>bagCount(id)>0),pig=['pigR','pigB','pigK'];
     let miss=[];
-    if(P.id==='mill'){if(G.mode==='sp'){if(!has(['ocher','azurite','charcoal','chalk','perilla','flaxseed']))miss=['perilla','ocher','azurite','chalk'];}else if(G.mode==='34'){if(!has(['ocher','azurite','charcoal','chalk','flaxseed']))miss=['chalk','ocher','azurite','charcoal'];}else if(!has(['ocher','azurite','charcoal','perilla']))miss=['perilla','ocher','azurite','charcoal'];}
-    else if(P.id==='waxshop'){if(!has(pig))miss.push('pigR');if(!has(['wax']))miss.push('wax');if(!has(['oil']))miss.push('oil');}
+    if(P.id==='waxshop'){if(!has(pig))miss.push('pigR');if(!has(['wax']))miss.push('wax');if(!has(['oil']))miss.push('oil');}
     else{if(!has(pig))miss.push('pigR');if(!has(['clay']))miss.push('clay');if(!has(['wax']))miss.push('wax');if(!has(['cedar']))miss.push('cedar');}
     miss.forEach((id,i)=>{const b=Math.sin(G.t*5+i)*4;ctx.globalAlpha=.9;icon(id,sx+ss*2.5+gp*2+(i-(miss.length-1)/2)*70,sy-20+b,24);});ctx.globalAlpha=1;}
-  if(NEED34[P.id]&&!P.busy&&P.slots.every(x=>!x)&&!P.hint){const miss=[];NEED34[P.id].forEach(al=>{if(!al.some(id=>bagCount(id)>0))miss.push(al[0]);});miss.forEach((id,i)=>{const b=Math.sin(G.t*5+i)*4;ctx.globalAlpha=.9;icon(id,sx+ss*2.5+gp*2+(i-(miss.length-1)/2)*70,sy-20+b,24);});ctx.globalAlpha=1;}
+  if(NEED34[P.id]&&!(G.mode==='sp'&&P.id==='pastelshop')&&!P.busy&&P.slots.every(x=>!x)&&!P.hint){const miss=[];NEED34[P.id].forEach(al=>{if(!al.some(id=>bagCount(id)>0))miss.push(al[0]);});miss.forEach((id,i)=>{const b=Math.sin(G.t*5+i)*4;ctx.globalAlpha=.9;icon(id,sx+ss*2.5+gp*2+(i-(miss.length-1)/2)*70,sy-20+b,24);});ctx.globalAlpha=1;}
   // 보조 칸
   const ey=PY+300;
   if(P.extraKind==='stone'){for(let i=0;i<P.extra.length;i++){const x=sx+i*108;drawSlot(x,ey,96,96,P.extra[i]?{id:'stone',n:1}:null,{fill:'#EFE3C2'});
@@ -2247,7 +2247,8 @@ function openWorkshop(id){
 function colDrop(card,i,id,idx,g){const B=G.board;if(B.done[card])return false;const arr=B.col[card];
   if(!g.ok(id,arr,i)){if(g.slot){const need=g.slot.filter(x=>!arr.includes(x)).map(x=>nameOf(x)[0]).join(' / ');pop((G.lang==='ko'?need+' 필요':need+' needed'),640,300,'s');return false;}if(ITEMS[id]&&(ITEMS[id].prod||id==='charcoal'))pop('Oops!',640,300,'s');else pop('?',640,300,'s');return false;}
   if(arr[i])return false;arr[i]=id;removeFromBag(idx,1);
-  if(arr.every(Boolean)){B.done[card]=true;pop('Wow!',640,300,'s');sfxRing(640,300,C.sageDd);checkClear();}return true;}
+  if(arr.every(Boolean)){B.done[card]=true;const [wx,wy]=cardAt(card);pop('Wow!',wx,wy,'s');sfxRing(wx,wy,C.sageDd);checkClear();}return true;}
+function cardAt(k){const gs=goals(),N=gs.length,i=gs.findIndex(g=>g.k===k),w=N===3?320:N===4?240:N===5?190:N===6?156:134,x=PX+34+i*(N===3?336:N===4?252:N===5?200:N===6?164:141);return [x+w/2,PY+230];} // 카드 가운데 (drawBoard와 같은 배치)
 function colBack(card,i){const B=G.board;if(B.done[card])return;const arr=B.col[card];const id=arr[i];if(!id)return;if(canAdd([[id,1]])){addItem(id,1);arr[i]=null;}else pop('Oops!',640,300,'s');}
 function drawBoard(){
   panelFrame('board');const B=G.board,gs=goals(),N=gs.length,W6=N>=6,Q=N>=7?.7:N===6?.8:1;
