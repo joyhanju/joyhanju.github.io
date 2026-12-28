@@ -217,6 +217,9 @@ function bldBox(w){const g=gimg(w.id);if(!g||g.kind!=='bld')return null;const S2
 function bldHit(x,y,only){for(const w of G.ws){const b=bldBox(w);if(b&&x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1)return only?w:true;}return false;}
 function freeM(x,y){if(!free(x,y))return false;if(!bldHit(x,y))return true;return bldHit(G.player.x,G.player.y);}
 function bldDetour(p,nx,ny){const w=bldHit(nx,ny,1);if(!w)return false;const b=bldBox(w),ox=p.tx,oy=p.ty,cx=(b.x0+b.x1)/2,edge=p.x<cx?b.x0-40:b.x1+40;
+  if(oy>=b.y0&&(ox-cx)*(p.x-cx)<0){/* 건물 반대편으로 가는데 목적지가 건물 높이 안이면 윗길로 돌아간다 */
+    const far=p.x<cx?b.x1+40:b.x0-40,top=b.y0-34;p.path=[[far,top],[ox,oy]].concat(p.path||[]);
+    if(Math.abs(p.x-edge)<4){p.tx=edge;p.ty=top;}else{p.path.unshift([edge,top]);p.tx=edge;p.ty=p.y;}return true;}
   if(Math.abs(p.x-edge)<4)return false;
   if(oy<b.y0){p.path=[[edge,oy],[ox,oy]].concat(p.path||[]);}else p.path=[[ox,oy]].concat(p.path||[]);
   p.tx=edge;p.ty=p.y;return true;}
@@ -726,7 +729,7 @@ function updateWorld(dt){if(dt>0&&G.scene==='play'&&!G.cleared&&G.sT)G.sT[G.sess
     else p.keyMove=false;}
   if(p.act){if(p.act.to){const k=Math.min(1,dt*9);p.x+=(p.act.to[0]-p.x)*k;p.y+=(p.act.to[1]-p.y)*k;p.tx=p.x;p.ty=p.y;}p.act.t+=dt;if(p.act.t>=p.act.dur)finishAct();p.walk*=.9;}
   else{const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy);
-    if(d>3){const step=Math.min(d,(p.panic>0?300:205*SPDM())*dt);const nx=p.x+dx/d*step,ny=p.y+dy/d*step;if(freeM(nx,ny)){p.x=nx;p.y=ny;}else if(freeM(nx,p.y)&&Math.abs(dx)>6)p.x=nx;else if(freeM(p.x,ny))p.y=ny;else if(!bldDetour(p,nx,ny)){p.tx=p.x;p.ty=p.y;p.path=[];}p.walk+=dt*11;if(Math.abs(dx)>5)p.dir=dx>0?1:-1;p.face=faceOf(dx,dy);}
+    if(d>3){const step=Math.min(d,(p.panic>0?300:205*SPDM())*dt);const nx=p.x+dx/d*step,ny=p.y+dy/d*step;if(freeM(nx,ny)){p.x=nx;p.y=ny;}else if(freeM(nx,p.y)&&Math.abs(dx)>6)p.x=nx;else if(freeM(p.x,ny)&&Math.abs(dy)>6)p.y=ny;else if(!bldDetour(p,nx,ny)){p.tx=p.x;p.ty=p.y;p.path=[];}p.walk+=dt*11;if(Math.abs(dx)>5)p.dir=dx>0?1:-1;p.face=faceOf(dx,dy);}
     else if(p.path&&p.path.length){const n=p.path.shift();p.tx=n[0];p.ty=n[1];}
     if(p.target){const o=p.target;if(dist(p.x,p.y,o.x,o.y)<=o.reach){p.target=null;p.tx=p.x;p.ty=p.y;if(!G.panel)interact(o);}}}
   if(G.mode==='sp')for(const n of G.nodes)if(n.spRe&&G.t>=n.spRe){n.spRe=0;n.dead=false;n.reviveAt=0;n.readyAt=0;n.cutAt=0;if(n.max!==undefined)n.uses=n.max;burst(n.x,n.y-40,C.sage,8);}
@@ -1449,6 +1452,8 @@ function buildSP(){
   ['pulpyard','mill','waxshop','cpshop','gluepot','pastelshop','paintshop','loom','canvasshop','brushshop'].forEach(id=>G.wsState[id]=blankWS(id));
   G.wsState.papershop=blankWS('papershop',{extraKind:'stone',extra:[null,null]});
   G.wsState.kiln=blankWS('kiln',{extraKind:'fuel',extra:[null,null],time:2});
+  /* 연못 안에 들어간 나무·풀은 연못 가장자리 밖으로 옮긴다 */
+  for(const n of G.nodes){if(n.kind==='water')continue;for(const pd of G.ponds){let g=0;while(inPond(n.x,n.y,1.25)&&g++<40){const a=Math.atan2(n.y-pd.y,n.x-pd.x)||0.1;n.x=Math.round(n.x+Math.cos(a)*20);n.y=Math.round(n.y+Math.sin(a)*20);}}}
   /* 장식 */
   const keep=[[0,0,300],...G.ponds.map(pd=>[pd.x,pd.y,pd.rx*1.25]),...G.ws.map(w=>[w.x,w.y,120]),...G.nodes.map(n=>[n.x,n.y,50]),...G.critters.map(c=>[c.x,c.y,80]),...G.mons.map(m=>[m.x,m.y,100])];
   for(let i=0;i<2000;i++){const x=(rnd(i*3+8101)*2-1)*4300,y=-3900+rnd(i*5+8102)*7400;if(!spInShape(x,y)||(x*x+y*y<250*250))continue;
