@@ -1690,13 +1690,17 @@ function goalCard2(g,i,x,y,B,done){
 function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
 function fsCan(){const e=document.documentElement;return !!(e.requestFullscreen||e.webkitRequestFullscreen);}
 function fsToggle(){try{let r;if(fsOn())r=(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const e=document.documentElement;r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);}if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+/* 가로로 긴 단추: 왼쪽 그림 + 오른쪽 글자. 그림은 단추 왼쪽 칸(높이 h의 정사각형)의 가운데에 그린다. */
+function rowBtn(x,y,w,h,label,drawIco,kind,tap){
+  if(!pap('ui_pbtn',x,y,w,h,null,{sb:22,db:Math.min(14,h*.32)}))rect(x,y+2,w,h-4,C.paper,24+x%7,{lw:3});
+  drawIco(x+h*.58,y+h/2);
+  txt(label,x+h*1.08+(w-h*1.08)/2-7,y+h/2+1,G.lang==='ko'?16:15,C.ink,G.lang==='ko'?FK:FE,'center','bold');
+  addHit(x,y,w,h,{kind,tap});}
+function icoPause(cx,cy){rect(cx-8,cy-9,6,18,C.ink,5,{stroke:false,dx:0,dy:0});rect(cx+2,cy-9,6,18,C.ink,6,{stroke:false,dx:0,dy:0});}
+function icoFs(on){return (cx,cy)=>{ctx.save();ctx.strokeStyle=C.ink;ctx.lineWidth=3.5;ctx.lineCap='square';ctx.lineJoin='miter';const R=on?5:9,L=on?5:6,sg=on?1:-1;
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([dx,dy])=>{const px=cx+dx*R,py=cy+dy*R;ctx.beginPath();ctx.moveTo(px+sg*dx*L,py);ctx.lineTo(px,py);ctx.lineTo(px,py+sg*dy*L);ctx.stroke();});ctx.restore();};}
 function fsBtn(x,y){if(!fsCan())return;const ko=G.lang==='ko',on=fsOn();
-  const W=58;if(!pap('ui_pbtn',x,y,W,56,null,{sb:22,db:14}))rect(x,y+4,W,52,C.paper,24+x%7,{lw:3});
-  ctx.save();ctx.strokeStyle=C.ink;ctx.lineWidth=4;ctx.lineCap='square';ctx.lineJoin='miter';const cx=x+W/2,cy=y+21,R=on?5:9,L=on?5:6,sg=on?1:-1;
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([dx,dy])=>{const px=cx+dx*R,py=cy+dy*R;ctx.beginPath();ctx.moveTo(px+sg*dx*L,py);ctx.lineTo(px,py);ctx.lineTo(px,py+sg*dy*L);ctx.stroke();});
-  ctx.restore();
-  txt(on?(ko?'원래대로':'Exit'):(ko?'전체화면':'Full'),x+W/2,y+43,ko?12:11,C.ink,ko?FK:FE,'center','bold');
-  addHit(x,y,W,56,{kind:'fs',tap:fsToggle});}
+  rowBtn(x,y,108,42,on?(ko?'원래대로':'Exit'):(ko?'전체화면':'Full screen'),icoFs(on),'fs',fsToggle);}
 function drawHUD(){
   ctx.fillStyle='#E6D7B2';ctx.fillRect(0,598,VW,122);if(!gimg('ui_bar')){ctx.fillStyle=C.ink;ctx.fillRect(0,596,VW,4);}else{ctx.drawImage(barWide(),0,590,VW,142);}
   if(G.exp&&!G.panel)drawMinimap();
@@ -1715,10 +1719,9 @@ function drawHUD(){
   {const TL=['axe','shovel','bucket','pickaxe'].concat(G.mode==='sp'?['net','comb']:G.mode==='34'?(G.session>=4?['comb']:[]):(G.session>=2?['net']:[]));TL.forEach((id,i)=>{const SZ=TL.length>5?62:76,x=1179+(76-SZ),y=(TL.length>5?106:114)+i*(TL.length>5?68:86),own=G.tools.includes(id);
     drawSlot(x,y,SZ,SZ,own?{id,n:1}:null,{ghost:id,sel:G.hand===id&&own,fill:own?C.paper:'#EFE6CB'});
     addHit(x,y,SZ,SZ,{kind:'tool',tap:()=>{if(!own)return;G.hand=G.hand===id?null:id;}});});}
-  if(!G.panel)fsBtn(1106,540);
-  if(!G.panel){const ko=G.lang==='ko';[[1172,'pause',ko?'멈춤':'Pause'],[1222,'quit',ko?'끝내기':'Quit']].forEach(([x,k,lb])=>{if(!pap('ui_pbtn',x,540,46,56,null,{sb:22,db:14}))rect(x,544,46,52,C.paper,24+x%7,{lw:3});
-      if(k==='pause'){rect(x+14,552,6,18,C.ink,5,{stroke:false,dx:0,dy:0});rect(x+26,552,6,18,C.ink,6,{stroke:false,dx:0,dy:0});}else icon('xmark',x+23,561,10);
-      txt(lb,x+23,583,ko?12:11,C.ink,ko?FK:FE,'center','bold');addHit(x,540,46,56,{kind:k,tap:()=>{if(!G.panel)G.panel={type:k};}});});}
+  if(!G.panel){const ko=G.lang==='ko';fsBtn(1154,454);
+    rowBtn(1154,504,108,42,ko?'멈춤':'Pause',icoPause,'pause',()=>{if(!G.panel)G.panel={type:'pause'};});
+    rowBtn(1154,554,108,42,ko?'끝내기':'Quit',(cx,cy)=>icon('xmark',cx,cy,10),'quit',()=>{if(!G.panel)G.panel={type:'quit'};});}
   if(!G.panel){if(gimg('btn_pill')){const g=gimg('btn_pill');ctx.drawImage(g.el,1190,609,76,34);}else rect(1192,611,72,30,C.paper,23,{lw:2.8});txt('Language',1228,627,12.5,C.ink,FE,'center','900');addHit(1192,611,72,30,{kind:'lang',tap:()=>{if(!G.panel)G.panel={type:'lang'};}});}
   if(!G.panel){if(!gdisc('ui_btn',1228,676,60))rect(1200,648,56,56,C.paper,21,{lw:3});icon('gear',1228,676,17);addHit(1200,648,56,56,{kind:'gear',tap:()=>{if(!G.panel)G.panel={type:'gear',stage:'pin',pin:''};}});}
   if(G.handFlash&&G.t-G.handFlash<3&&!G.panel){ctx.globalAlpha=.55+.45*Math.sin(G.t*9);ctx.strokeStyle=C.mustard;ctx.lineWidth=7;ctx.strokeRect(18,606,108,108);ctx.globalAlpha=1;}
@@ -2486,10 +2489,10 @@ function frame(now){
   if(winH>winW*1.1){ctx.setTransform(dpr,0,0,dpr,0,0);const k=Math.min(winW,winH)/VH;ctx.save();ctx.translate(winW/2,winH/2);ctx.scale(k*.6,k*.6);ctx.translate(-VW/2,-VH/2);drawRotate();ctx.restore();requestAnimationFrame(frame);return;}
   ctx.setTransform(dpr*S,0,0,dpr*S,offX*dpr,offY*dpr);ctx.save();ctx.beginPath();ctx.rect(0,0,VW,VH);ctx.clip();
   if(G.scene==='info')layoutInfo();
-  if(G.scene==='title'){drawTitle();fsBtn(1204,14);}
+  if(G.scene==='title'){drawTitle();fsBtn(1154,16);}
   else if(G.scene==='info')drawInfoBg();
   else if(G.scene==='resume')drawResume();
-  else if(G.scene==='select'){if(!G.inSel){G.inSel=1;G.kind=null;}drawSelect();fsBtn(1204,36);}
+  else if(G.scene==='select'){if(!G.inSel){G.inSel=1;G.kind=null;}drawSelect();fsBtn(1154,16);}
   else if(G.scene==='play'&&!gOK){drawLoading();}
   else if(G.scene==='play'){
     if(G.hitstop>0)G.hitstop-=dt;if(!G.panel||G.panel.type==='book'||true)updateWorld((G.hitstop>0||G.intro||G.howto)?0:dt);
