@@ -1711,7 +1711,7 @@ function drawHUD(){
   if(G.junk&&G.t-G.junk.t<8&&G.bag[G.junk.idx]&&G.bag[G.junk.idx].id===G.junk.id){const ko=G.lang==='ko',fade=Math.min(1,(8-(G.t-G.junk.t))*2),bw=ko?800:720,bx=160+(10*102-bw)/2,by=540+Math.sin(G.t*5)*2;
     ctx.save();ctx.globalAlpha=fade;rect(bx,by,bw,46,C.paper,91,{lw:3});
     txt(ko?'가방이 가득 찼어요! 깜빡이는 칸의 물건을 땅에 끌어다 놓아 버리거나, 먼저 써 보세요.':'Bag is full! Drag the blinking item to the ground to drop it, or use it first.',bx+bw/2,by+24,ko?19:17,C.ink,ko?FK:FE,'center','bold');ctx.restore();}
-  {const TL=['axe','shovel','bucket','pickaxe'].concat(G.mode==='sp'?['net','comb']:G.mode==='34'?(G.session>=4?['comb']:[]):(G.session>=2?['net']:[]));TL.forEach((id,i)=>{const SZ=TL.length>5?52:TL.length>4?64:76,x=1179+(76-SZ),y=(TL.length>5?106:TL.length>4?108:114)+i*(TL.length>5?57:TL.length>4?69:86),own=G.tools.includes(id);
+  {const TL=['axe','shovel','bucket','pickaxe'].concat(G.mode==='sp'?['net','comb']:G.mode==='34'?(G.session>=4?['comb']:[]):(G.session>=2?['net']:[]));TL.forEach((id,i)=>{const SZ=TL.length>5?58:TL.length>4?70:76,x=1179+(76-SZ),y=(TL.length>5?106:TL.length>4?108:114)+i*(TL.length>5?64:TL.length>4?76:86),own=G.tools.includes(id);
     drawSlot(x,y,SZ,SZ,own?{id,n:1}:null,{ghost:id,sel:G.hand===id&&own,fill:own?C.paper:'#EFE6CB'});
     addHit(x,y,SZ,SZ,{kind:'tool',tap:()=>{if(!own)return;G.hand=G.hand===id?null:id;}});});}
   if(!G.panel){const ko=G.lang==='ko',FF=ko?15:14;
