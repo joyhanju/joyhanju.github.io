@@ -1715,10 +1715,10 @@ function drawHUD(){
     drawSlot(x,y,SZ,SZ,own?{id,n:1}:null,{ghost:id,sel:G.hand===id&&own,fill:own?C.paper:'#EFE6CB'});
     addHit(x,y,SZ,SZ,{kind:'tool',tap:()=>{if(!own)return;G.hand=G.hand===id?null:id;}});});}
   if(!G.panel){const ko=G.lang==='ko',FF=ko?15:14;
-    textBtn(1179,456,76,32,'Language','lang',()=>{if(!G.panel)G.panel={type:'lang'};},13);
     fsBtn(1179,492);
     textBtn(1179,528,76,32,ko?'멈춤':'Pause','pause',()=>{if(!G.panel)G.panel={type:'pause'};},FF);
     textBtn(1179,564,76,32,ko?'끝내기':'Quit','quit',()=>{if(!G.panel)G.panel={type:'quit'};},FF);}
+  if(!G.panel){if(gimg('btn_pill')){const g=gimg('btn_pill');ctx.drawImage(g.el,1190,609,76,34);}else rect(1192,611,72,30,C.paper,23,{lw:2.8});txt('Language',1228,627,12.5,C.ink,FE,'center','900');addHit(1192,611,72,30,{kind:'lang',tap:()=>{if(!G.panel)G.panel={type:'lang'};}});}
   if(!G.panel){if(!gdisc('ui_btn',1228,676,60))rect(1200,648,56,56,C.paper,21,{lw:3});icon('gear',1228,676,17);addHit(1200,648,56,56,{kind:'gear',tap:()=>{if(!G.panel)G.panel={type:'gear',stage:'pin',pin:''};}});}
   if(G.handFlash&&G.t-G.handFlash<3&&!G.panel){ctx.globalAlpha=.55+.45*Math.sin(G.t*9);ctx.strokeStyle=C.mustard;ctx.lineWidth=7;ctx.strokeRect(18,606,108,108);ctx.globalAlpha=1;}
   drawNudge();
