@@ -1,8 +1,8 @@
-@font-face{font-family:Batang;src:url(font/batang700.woff2?v=2);font-weight:700}
-@font-face{font-family:Pre;src:url(font/pre400.woff2?v=2);font-weight:400}
-@font-face{font-family:Batang;src:url(font/batang400.woff2?v=2);font-weight:400}
-@font-face{font-family:Pre;src:url(font/pre600.woff2?v=2);font-weight:600}
-@font-face{font-family:Batang;src:url(font/batang-latin.woff2?v=2);font-weight:400;unicode-range:U+0020-007E}
+@font-face{font-family:Batang;src:url(font/batang700.woff2?v=3);font-weight:700}
+@font-face{font-family:Pre;src:url(font/pre400.woff2?v=3);font-weight:400}
+@font-face{font-family:Batang;src:url(font/batang400.woff2?v=3);font-weight:400}
+@font-face{font-family:Pre;src:url(font/pre600.woff2?v=3);font-weight:600}
+@font-face{font-family:Batang;src:url(font/batang-latin.woff2?v=3);font-weight:400;unicode-range:U+0020-007E}
 :root{--wall:#15302a;--wall2:#21493e;--paper:#ece7dc;--ink:#1b1715;--brass:#cfae6c;--mute:#b3c0b6;--line:rgba(236,231,220,.2);--pencil:#e0432b}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{height:100%;overflow:hidden;background:var(--wall)}
@@ -166,3 +166,19 @@ header.works{height:auto;align-content:start;display:grid;grid-template-columns:
 .ask p{font-size:36px;margin:26px 0 48px}
 .ask .acts{display:flex;gap:24px;justify-content:center}
 .ask .btn{height:96px;padding:0 44px;font-size:36px;white-space:nowrap}
+.pass{width:100%;margin-top:24px;min-height:84px;font-size:30px;border-width:2px;color:#f0d9a2}
+.now{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+.now .pass{width:auto;margin:0;min-height:72px;padding:0 26px;font-size:28px}
+.turn .score{height:54px}
+.pass{margin-top:18px;min-height:76px}
+.now{margin:-22px 0 2px}
+.now .pass{min-height:68px}
+.now .pass{min-width:140px}
+/* the group whose turn it is */
+.turn .me{color:#ffd84d;font-weight:600;font-size:1.3em;animation:turn 1.3s ease-in-out infinite}
+.turn .score.me{font-size:39px;border-bottom-color:#ffd84d}
+:root:lang(en) .turn .score.me{font-size:35px}
+@keyframes turn{0%,100%{color:#ffd84d;text-shadow:0 0 0 rgba(255,216,77,0)}50%{color:#fff8d6;text-shadow:0 0 20px rgba(255,216,77,.95),0 0 6px rgba(255,216,77,.8)}}
+@media (prefers-reduced-motion:reduce){.turn .me{animation:none}}
+.tally{align-items:baseline}
+.tally .me{line-height:1.12}

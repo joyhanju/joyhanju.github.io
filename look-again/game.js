@@ -51,11 +51,11 @@ const TEXT = {
   credits:'모두 저작권 보호기간이 끝난 작품입니다. 틀린그림의 오른쪽 그림은 원작을 고친 수업용 변형 이미지이며, 〈서당〉, 〈그랑드 자트 섬의 일요일 오후〉, 〈아르놀피니 부부의 초상〉, 〈아를의 침실〉, 〈아이들의 놀이〉는 구글 나노바나나 3으로 고쳤습니다. 표지는 원작을 바탕으로 AI로 만들고 다시 편집한 그림입니다. 서체: 고운바탕, 프리텐다드, 나눔명조, EB Garamond (모두 SIL OFL)<br>© 명지중학교 미술과 · CC BY-NC 4.0 · joyhanju.github.io',
   rules:{memory:['액자 두 개를 눌러 같은 작품의 짝을 찾아요.','짝을 찾으면 작품 이야기를 나눠요.'],
    spot:['위에서 그림 제목을 누르면 그 작품부터 시작해요.','원작을 먼저 잘 봐 두세요. 확대는 4초만 볼 수 있고, 답은 원래 크기에서 눌러요.','두 그림에서 다른 곳을 눌러요. 오른쪽 그림은 원작과 조금씩 달라요.','마지막에는 〈아이들의 놀이〉 원작에서 보기의 놀이를 찾아 눌러요.']},
-  goal:{memory:{coop:(c, n) => `실수 기회 ${c}번 안에 ${n}쌍을 모두 찾으면 이겨요.`, solo:(c, n) => `실수 기회 ${c}번 안에 혼자서 ${n}쌍을 모두 찾아요.`, team:() => '짝을 찾으면 1점과 한 번 더! 질문에 답하면 1점을 더 받아요.'},
-   spot:{coop:n => `작품마다 찾을 것이 많게는 ${n}개예요. 틀릴 기회는 5번, 모두 함께 찾아요.`, solo:n => `작품마다 찾을 것이 많게는 ${n}개예요. 틀릴 기회는 5번, 혼자서 찾아요.`, team:n => `작품마다 찾을 것이 많게는 ${n}개예요. 모둠이 번갈아 한 번씩 누르고, 맞히면 1점이에요.`}},
+  goal:{memory:{coop:(c, n) => `실수 기회 ${c}번 안에 ${n}쌍을 모두 찾으면 이겨요.`, solo:(c, n) => `실수 기회 ${c}번 안에 혼자서 ${n}쌍을 모두 찾아요.`, team:() => '짝을 찾으면 1점과 한 번 더! 질문에 답하면 1점을 더 받아요. 모르면 PASS를 눌러 넘어가요.'},
+   spot:{coop:n => `작품마다 찾을 것이 많게는 ${n}개예요. 틀릴 기회는 5번, 모두 함께 찾아요.`, solo:n => `작품마다 찾을 것이 많게는 ${n}개예요. 틀릴 기회는 5번, 혼자서 찾아요.`, team:n => `작품마다 찾을 것이 많게는 ${n}개예요. 모둠이 번갈아 한 번씩 누르고, 맞히면 1점이에요. 모르면 PASS를 눌러 넘어가요.`}},
   modeName:{solo:() => '개인 도전', coop:() => '학급 협동', team:n => `${n}모둠 대항`}, note:['힌트와 10초 미리 보기','힌트 없이 5초 미리 보기'], noteMemory:(n, m) => `그림 ${n}점, ${m}분`, first:'첫 작품부터 시작',
   lastMin:'마감 1분', timeUp:s => `시간 끝. 눌러서 ${s ? '정답 보기' : '정리하기'}`, pause:'멈춤', resume:'다시', finish:'마치기',
-  turn:n => `${n}모둠 차례`, group:n => `${n}모둠`, points:n => `${n}점`, challenge:{solo:'개인 도전', coop:'함께 도전'},
+  pass:'PASS 넘어가기', turn:n => `${n}모둠 차례`, group:n => `${n}모둠`, points:n => `${n}점`, challenge:{solo:'개인 도전', coop:'함께 도전'},
   win:a => `${a.join(', ')}모둠, 오늘의 승자`, draw:'다음 시간에 승부를 가려요', all:'모두 찾았어요', notAll:'오늘은 여기까지, 다음에 다시', pairs:(n, f) => `${n}쌍 가운데 ${f}쌍을 찾았어요`, spots:(n, f) => `찾아야 할 ${n}개 가운데 ${f}개를 찾았어요`, spent:(m, s) => `, 걸린 시간 ${m}분 ${s}초`,
   again:'다시 보고 싶은 작품을 고르고 이유를 말해 보세요', close:'닫기', found:'찾은 짝', left:'남은 기회', times:n => `${n}번`, card:n => `${n}번 액자`, answered:n => `${n}모둠이 질문에 답했어요 (1점 더)`, skip:'점수 없이 계속', more:{h:'기회를 모두 썼어요', p:(f, n) => `${n}쌍 가운데 ${f}쌍을 찾았어요. 기회를 더 줄까요?`, yes:n => `네, ${n}번 더`, th:'시간이 끝났어요', tp:(f, n, m) => `${n}쌍 가운데 ${f}쌍을 찾았어요. ${m}분 더 할까요?`, tyes:m => `네, ${m}분 더`, no:'아니요, 여기서 마치기', sum:n => `, 추가 기회 ${n}번`}, go:'이야기 끝, 계속하기',
   look:n => `확대 보기 ${n}초`, out:'축소', in:'확대', story:'작품 이야기', seeResult:'결과 보기', nextWork:'다음 작품', tags:['원작','틀린그림 찾기 그림'], foundSpots:'찾은 곳', misses:'틀릴 기회', flip:'원작과 바꿔 보기', hint:'힌트', give:'정답 보기', remember:'원작을 눈에 담아요', now:'바로 찾기', foundN:'찾은 것'
@@ -68,11 +68,11 @@ const TEXT = {
   credits:'All of these works are out of copyright. The right-hand pictures are versions altered for class. <i>Seodang</i>, <i>A Sunday on La Grande Jatte</i>, <i>The Arnolfini Portrait</i>, <i>Bedroom in Arles</i> and <i>Children’s Games</i> were altered with Google Nano Banana 3. The cover was made with AI from the original works and then edited. Fonts: Gowun Batang, Pretendard, Nanum Myeongjo, EB Garamond (all SIL OFL)<br>© Art Department, Myongji Middle School · CC BY-NC 4.0 · joyhanju.github.io',
   rules:{memory:['Tap two frames to find a matching pair.','When you find a pair, talk about the work.'],
    spot:['Tap a title above to start from that work.','Study the original first. Zoom lasts only 4 seconds, and you answer at normal size.','Tap what is different. The picture on the right has small changes.','At the end, find the games hidden in the original <i>Children’s Games</i>.']},
-  goal:{memory:{coop:(c, n) => `Find all ${n} pairs with no more than ${c} misses to win.`, solo:(c, n) => `Find all ${n} pairs by yourself with no more than ${c} misses.`, team:() => 'A pair earns 1 point and another turn. Answer the question for 1 more point.'},
-   spot:{coop:n => `Up to ${n} things to find in each work. You can miss 5 times. Work together.`, solo:n => `Up to ${n} things to find in each work. You can miss 5 times.`, team:n => `Up to ${n} things to find in each work. Groups take turns, one tap each. A hit is 1 point.`}},
+  goal:{memory:{coop:(c, n) => `Find all ${n} pairs with no more than ${c} misses to win.`, solo:(c, n) => `Find all ${n} pairs by yourself with no more than ${c} misses.`, team:() => 'A pair earns 1 point and another turn. Answer the question for 1 more point. Not sure? Tap Pass.'},
+   spot:{coop:n => `Up to ${n} things to find in each work. You can miss 5 times. Work together.`, solo:n => `Up to ${n} things to find in each work. You can miss 5 times.`, team:n => `Up to ${n} things to find in each work. Groups take turns, one tap each. A hit is 1 point. Not sure? Tap Pass.`}},
   modeName:{solo:() => 'Solo', coop:() => 'Whole class', team:n => `${n} groups`}, note:['hints and a 10-second preview','no hints and a 5-second preview'], noteMemory:(n, m) => `${n} works, ${m} minutes`, first:'Start from the first work',
   lastMin:'1 minute left', timeUp:s => `Time’s up. Tap to ${s ? 'see the answers' : 'see the results'}`, pause:'Pause', resume:'Resume', finish:'Finish',
-  turn:n => `Group ${n}’s turn`, group:n => `Group ${n}`, points:n => s1(n, 'pt'), challenge:{solo:'Solo', coop:'All together'},
+  pass:'Pass', turn:n => `Group ${n}’s turn`, group:n => `Group ${n}`, points:n => s1(n, 'pt'), challenge:{solo:'Solo', coop:'All together'},
   win:a => a.length > 1 ? `Groups ${a.join(', ')} win` : `Group ${a[0]} wins`, draw:'No winner yet. Try again next time', all:'You found them all', notAll:'That’s all for today. Try again next time', pairs:(n, f) => `You found ${f} of ${n} pairs`, spots:(n, f) => `You found ${f} of ${n}`, spent:(m, s) => `, time ${m} min ${s} s`,
   again:'Choose a work you want to see again and say why', close:'Close', found:'Pairs found', left:'Misses left', times:n => `${n}`, card:n => `Frame ${n}`, answered:n => `Group ${n} answered (+1 point)`, skip:'Continue without points', more:{h:'No misses left', p:(f, n) => `You found ${f} of ${n} pairs. Need more chances?`, yes:n => `Yes, ${n} more`, th:'Time’s up', tp:(f, n, m) => `You found ${f} of ${n} pairs. Play ${m} more minutes?`, tyes:m => `Yes, ${m} more minutes`, no:'No, finish here', sum:n => `, ${n} extra chances`}, go:'Continue',
   look:n => `Zoom ${n}`, out:'Zoom out', in:'Zoom in', story:'About this work', seeResult:'See the results', nextWork:'Next work', tags:['Original','Spot the difference'], foundSpots:'Found', misses:'Misses left', flip:'Swap with original', hint:'Hint', give:'Show answers', remember:'Remember the original', now:'Start now', foundN:'Found'
@@ -88,7 +88,7 @@ function setLang(g){
 }
 const langs = style => `<div class="abs langs" style="${style}">${[['ko','한국어'],['en','English']].map(([v, t]) => `<button data-lang="${v}" lang="${v}" class="${cfg.lang === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
 const bindLangs = again => stage.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { setLang(b.dataset.lang); again(); });
-const ORDER = ['ssireum','seodang','seurat','arnolfini','bedroom','bruegel','bruegel'];
+const ORDER = ['seodang','ssireum','bedroom','arnolfini','seurat','bruegel','bruegel'];   // easiest first
 const isFind = i => i === ORDER.length - 1;
 const spotCount = () => cfg.mode === 'team' ? cfg.teams * 2 : cfg.hard ? 12 : 8;
 const pool = k => k === 'find' ? window.FIND_DATA.d : DIFF[k].lv ? DIFF[k].lv[cfg.hard] : DIFF[k].d;
@@ -266,9 +266,12 @@ function chrome(sub, width, idx){
 }
 function panel(extra){
  $('.turn').innerHTML = team()
-  ? `<h3 style="margin-bottom:18px">${X.turn(G.turn + 1)}</h3>${G.scores.map((s, i) => `<div class="score ${i === G.turn ? 'on' : ''}"><span>${X.group(i + 1)}</span><span>${X.points(s)}</span></div>`).join('')}`
+  ? `<h3 style="margin-bottom:18px">${X.turn(G.turn + 1)}</h3>${G.scores.map((s, i) => `<div class="score ${i === G.turn ? 'on me' : ''}"><span>${X.group(i + 1)}</span><span>${X.points(s)}</span></div>`).join('')}<button class="btn pass">${X.pass}</button>`
   : `<h3 style="margin-bottom:18px">${X.challenge[mode()]}</h3>${extra.map(([a, b]) => `<div class="score on"><span>${a}</span><span>${b}</span></div>`).join('')}`;
 }
+/* groups only: a group that is not sure hands the turn on. A second tap right after the first is ignored, so two groups are never skipped at once */
+let passed = 0;
+const passTurn = f => { const b = $('.pass'); if (b) b.onclick = () => { if (G.lock || G.done || halted() || Date.now() - passed < 700) return; passed = Date.now(); next(); f(); }; };
 const halted = () => G.paused || G.left <= 0;   // taps do not count while paused or after time is up
 const next = () => { G.turn = (G.turn + 1) % cfg.teams; };
 function story(k, buttons){
@@ -322,7 +325,7 @@ function memory(){
  const cards = shuffle(keys.flatMap(k => [{k, d:false}, {k, d:!!cfg.zoom}]));
  chrome(`${X.kinds[cfg.zoom]}, ${X.level[cfg.hard]}`, 340);
  const cw = (1340 - 20 * (cols - 1)) / cols, grid = el(`<div class="grid" style="grid-template-columns:repeat(${cols},${cw}px)"></div>`); stage.appendChild(grid);
- const upd = () => panel([[X.found, `${G.found} / ${n}`], [X.left, X.times(G.miss)]]);
+ const upd = () => { panel([[X.found, `${G.found} / ${n}`], [X.left, X.times(G.miss)]]); passTurn(() => { G.open.forEach(o => o.b.classList.remove('up')); G.open = []; upd(); }); };
  cards.forEach((c, i) => {
   const f = W[c.k].f;
   const bg = c.d ? `background-size:cover;background-image:none` : `background-image:url(${small(c.k)})`;
@@ -427,10 +430,10 @@ function spot(){
    tags.forEach((g, i) => { g.style.cssText = `left:${x0 + i * (pw + 64)}px;top:${y0 + ph + 22}px;width:${pw}px`; });
   };
   view();
-  const upd = () => panel([[X.foundSpots, `${found.size} / ${n}`], [X.misses, X.times(5 - wrong)]]);
+  const upd = () => { panel([[X.foundSpots, `${found.size} / ${n}`], [X.misses, X.times(5 - wrong)]]); passTurn(upd); };
   const mark = (d, p) => ring(d.h, p, s);
   const close = reveal => {
-   if (lock) return; lock = true; G.rec[idx].end = true; G.done = true; stage.querySelectorAll('.stamp').forEach(s => s.remove());
+   if (lock) return; lock = true; G.rec[idx].end = true; G.done = true; stage.querySelectorAll('.stamp,.pass').forEach(s => s.remove());
    if (reveal) { view(); } if (reveal) diffs.forEach((d, j) => { if (!found.has(j)) pics.forEach(p => mark(d, p)); });
    const b = $('.bottom'); b.innerHTML = '';
    const flip = el(`<button class="btn">${X.flip}</button>`); let on = true;
@@ -481,11 +484,11 @@ function find(idx, round){
  const clues = el(`<div class="clues ${cfg.hard ? 'hard' : ''}">${list.map(d => `<figure><img src="img/f/${d.id}.webp" alt=""><figcaption>${cfg.hard ? '' : d.n}</figcaption></figure>`).join('')}</div>`);
  $('aside').insertBefore(clues, $('.bottom')); $('.bottom').classList.add('row');
  const upd = () => { $('.turn').innerHTML = team()
-   ? `<h3>${X.turn(G.turn + 1)}</h3><p class="tally">${G.scores.map((v, i) => `<span class="${i === G.turn ? 'on' : ''}">${X.group(i + 1)} ${v}</span>`).join('')}</p>`
-   : `<h3>${X.challenge[mode()]}</h3><p class="tally"><span class="on">${X.foundN} ${found.size} / ${n}</span><span>${X.misses} ${X.times(5 - wrong)}</span></p>`; };
+   ? `<div class="now"><h3>${X.turn(G.turn + 1)}</h3><button class="btn pass">${X.pass}</button></div><p class="tally">${G.scores.map((v, i) => `<span class="${i === G.turn ? 'on me' : ''}">${X.group(i + 1)} ${v}</span>`).join('')}</p>`
+   : `<h3>${X.challenge[mode()]}</h3><p class="tally"><span class="on">${X.foundN} ${found.size} / ${n}</span><span>${X.misses} ${X.times(5 - wrong)}</span></p>`; passTurn(upd); };
  const show = j => { const f = clues.children[j]; f.classList.add('got'); f.querySelector('figcaption').textContent = list[j].n; };
  const close = reveal => {
-  if (lock) return; lock = true; G.rec[idx].end = true; G.done = true; stage.querySelectorAll('.stamp').forEach(s => s.remove());
+  if (lock) return; lock = true; G.rec[idx].end = true; G.done = true; stage.querySelectorAll('.stamp,.pass').forEach(s => s.remove());
   if (reveal) L.by(-9); if (reveal) list.forEach((d, j) => { if (!found.has(j)) { ring(d.r, p, s); show(j); } });
   const b = $('.bottom'); b.innerHTML = ''; b.append(...L.buttons(), goNext('bruegel', idx, round));
  };
